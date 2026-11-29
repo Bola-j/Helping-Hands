@@ -75,7 +75,6 @@ export function CharityReferralWorkspace({ request, user }) {
   }
 
   return <><header className="charity-referrals-heading"><div><p className="charity-referrals-eyebrow">Charity workspace</p><h1>Assigned referrals</h1><p>Record delivery and send a report with private evidence for coordinator review.</p></div><span>Signed in as {user.displayName}</span></header>
-    <nav className="charity-referrals-nav" aria-label="Charity workspaces"><a href="/charity/services">Services and capacity</a><a href="/charity/referrals">Assigned referrals</a></nav>
     {error && <p role="alert" className="charity-referrals-alert">{error}</p>}{notice && <p role="status" className="charity-referrals-notice">{notice}</p>}
     <div className="charity-referrals-layout"><ReferralQueue referrals={referrals} selectedId={selectedId} loading={loading} onSelect={choose} onRefresh={() => void refresh(selectedId)} />
       <section className="charity-referrals-detail" aria-live="polite">{loading && !referrals.length && <p role="status">Loading your assigned referrals…</p>}

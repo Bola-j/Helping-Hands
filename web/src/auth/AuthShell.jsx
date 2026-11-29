@@ -32,7 +32,6 @@ export function AuthShell({ active, children }) {
         <a className="auth-brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
         <nav aria-label="Main navigation">
           <a href="/how-it-works">How it works</a>
-          <a href="/demo">Demo</a>
         </nav>
       </header>
       <main className="auth-main">

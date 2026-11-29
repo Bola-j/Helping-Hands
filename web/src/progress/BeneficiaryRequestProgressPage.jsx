@@ -1,11 +1,12 @@
 import { useSession } from '../session/SessionProvider';
 import { BeneficiaryRequestProgressWorkspace } from './BeneficiaryRequestProgressWorkspace.jsx';
+import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
 
 export function BeneficiaryRequestProgressPage() {
   const { state, request } = useSession();
   const beneficiary = state.status === 'authenticated' && state.user.roles.includes('Beneficiary');
   return <main className="request-progress-page">
-    <header className="request-progress-topbar"><a className="request-progress-brand" href="/">Helping Hands</a><nav><a href="/requests/new">New request</a><a href="/login">Account</a></nav></header>
+    <WorkspaceTopbar />
     <section className="request-progress-content">
       {state.status === 'loading' && <p role="status">Checking your session…</p>}
       {state.status === 'unavailable' && <p role="alert" className="request-progress-error">The session service is unavailable. Try again when it is running.</p>}

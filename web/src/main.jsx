@@ -32,7 +32,7 @@ function HomePage() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
         <nav aria-label="Main navigation">
-          <a href="/how-it-works">How it works</a> <a href="/demo">Demo</a> <a href="/login">Sign in</a>
+          <a href="/how-it-works">How it works</a> <a href="/login">Sign in</a>
         </nav>
       </header>
       <section className="hero">
@@ -62,7 +62,7 @@ function HowItWorksPage() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
         <nav aria-label="Main navigation">
-          <a href="/">Home</a> <a href="/demo">Demo</a> <a href="/login">Sign in</a>
+          <a href="/login">Sign in</a>
         </nav>
       </header>
       <section className="content">

@@ -138,7 +138,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
         page.get_by_label("Email").fill(COORDINATOR["email"])
         page.get_by_role("textbox", name="Password").fill("FictionalPassword1!")
         page.get_by_role("button", name="Sign in").click()
-        expect(page.get_by_role("heading", name="You are signed in")).to_be_visible()
+        expect(page.get_by_role("heading", name="Welcome, Fictional Coordinator")).to_be_visible()
         expect(page.get_by_role("link", name="Follow-up and closure")).to_have_attribute("href", "/coordinator/follow-up")
         expect(page.get_by_role("link", name="Match and refer")).to_be_visible()
         login = next(item for item in api.calls if item["method"] == "POST" and item["path"] == "/api/v1/auth/login")
@@ -189,16 +189,16 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
 
     def test_role_specific_navigation_and_forbidden_workspace(self):
         scenarios = [
-            (BENEFICIARY, "Make a support request", "Manage services and capacity"),
-            (CHARITY, "Review assigned referrals", "Manage services and standards"),
-            (COORDINATOR, "Follow-up and closure", "Make a support request"),
+            (BENEFICIARY, "Request support", "Services and capacity"),
+            (CHARITY, "Assigned referrals", "Service standards"),
+            (COORDINATOR, "Follow-up and closure", "Request support"),
         ]
         for user, visible, hidden in scenarios:
             with self.subTest(role=user["roles"][0]):
                 api = BrowserApi(user)
                 context, page = self.page_for(api)
                 page.goto(self.base + "/login", wait_until="networkidle")
-                expect(page.get_by_role("heading", name="You are signed in")).to_be_visible()
+                expect(page.get_by_role("heading", name=f"Welcome, {user['displayName']}")).to_be_visible()
                 expect(page.get_by_role("link", name=visible)).to_be_visible()
                 self.assertEqual(page.get_by_role("link", name=hidden).count(), 0)
                 if user is BENEFICIARY:

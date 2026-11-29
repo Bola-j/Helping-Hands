@@ -178,7 +178,7 @@ class EmailValidationTests(unittest.TestCase):
     def test_login_email_field(self):
         self._check_email_field(
             '/login', 'Email', [('Password', 'FictionalPassword123!')],
-            'Sign in', '/api/v1/auth/login', 'email', 'You are signed in',
+            'Sign in', '/api/v1/auth/login', 'email', 'Welcome, Fictional User',
         )
 
 

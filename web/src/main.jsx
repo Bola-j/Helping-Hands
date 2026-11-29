@@ -24,6 +24,7 @@ import { BeneficiaryRequestProgressPage } from './progress/BeneficiaryRequestPro
 import './progress/request-progress.css';
 import { CharityReferralPage } from './charity-referrals/CharityReferralPage.jsx';
 import './charity-referrals/charity-referrals.css';
+import './navigation/workspace-navigation.css';
 import './ui-system.css';
 
 function HomePage() {

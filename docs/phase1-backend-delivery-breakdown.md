@@ -2,7 +2,7 @@
 
 Planning date: 11 November 2026 (Africa/Cairo). Target: **12 November 2026**, subject to team capacity and dependency availability. This is a high-risk forecast, not a commitment or evidence of completion. It covers the complete Phase 1 backend scope, local infrastructure and API CI in the [demo roadmap](api-demo-scrum-roadmap.md); production deployment and the separate web implementation remain later work. API CI is pulled forward from [P2-DEP-02](https://github.com/Bola-j/Helping-Hands/issues/50). Existing tickets remain the tracking items; no duplicate tickets are implied.
 
-**Reconciliation — 22 November 2026:** the backend API-client rehearsal (P1-58) is complete and documented in [the dated evidence record](p1-58-backend-rehearsal.md). This closes the backend rehearsal deliverable only; P1-47 browser rehearsal and P1-48 evaluation evidence remain separate.
+**Reconciliation — 22 November 2026:** the backend API-client rehearsal (P1-58) is complete and documented in [the dated evidence record](p1-58-backend-rehearsal.md). P1-47 browser rehearsal and P1-48 evaluation evidence were separately completed per owner confirmation on 2 December 2026; see the [Phase 1 evidence record](phase1-web-test-record-2026-12-01.md).
 
 ## Current starting point
 

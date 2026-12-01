@@ -13,7 +13,7 @@ public static partial class DemoEndpoints
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
         var request = await LockRequest(database, id, cancellationToken);
         if (request is null) return Results.NotFound();
-        if (request.Version != input.Version || request.Status is not ("Open" or "Completed")) return Conflict("Request changed or cannot be closed.");
+        if (request.Version != input.Version || (request.Status is not ("Open" or "Completed") && !(request.IsMultiNeed && request.Status == "FullyAccepted"))) return Conflict("Request changed or cannot be closed.");
         if (!await AllRequiredNeedsFulfilled(database, request, cancellationToken)) return Conflict("Every required need must be fulfilled and accepted before closure.");
         if (await database.DecisionHistory.AnyAsync(item => item.RequestId == id && item.Action == "RequestClosed", cancellationToken)) return Conflict("Request is already closed.");
         var now = DateTimeOffset.UtcNow;

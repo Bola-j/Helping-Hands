@@ -1,7 +1,6 @@
 # Local environment
 .env
 .env.*
-!.env.example
 .venv/
 venv/
 node_modules/

@@ -49,7 +49,7 @@ internal static class ReminderLockOrderScenario
         using var client = fixture.Client();
         var email = $"reminder-lock-{Guid.NewGuid():N}@example.test";
         using var registration = await WorkflowDbFixture.RegisterCharityAsync(client, "Lock order", email,
-            fixture.Password, "Fictional charity", "Fictional contact", "REG-LOCK");
+            fixture.Password, "Fictional charity", "contact@example.test", "REG-LOCK");
         Assert.Equal(HttpStatusCode.Created, registration.StatusCode);
         using var login = await WorkflowDbFixture.LoginRegisteredAsync(client, email, fixture.Password);
         Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);

@@ -34,8 +34,14 @@ public sealed partial class WorkflowDbTests
         using var client = fixture.Client();
         var email = $"charity-{Guid.NewGuid():N}@example.test";
         var password = $"{Guid.NewGuid():N}Aa1!";
-        using var response = await WorkflowDbFixture.RegisterCharityAsync(client, "Fictional representative", email, password, "Fictional charity", "Fictional contact");
+        using var response = await WorkflowDbFixture.RegisterCharityAsync(client, "Fictional representative", $" {email} ", password, "Fictional charity", " charity-contact@example.test ");
         await AssertPendingCharitySignupAsync(client, response, email, password);
+        var charity = await response.Content.ReadFromJsonAsync<JsonElement>();
+        var recipientId = charity.GetProperty("recipientId").GetGuid();
+        using var scope = fixture.Factory.Services.CreateScope();
+        var database = scope.ServiceProvider.GetRequiredService<HelpingHandsDbContext>();
+        var contact = await database.Recipients.Where(item => item.Id == recipientId).Select(item => item.ContactDetails).SingleAsync();
+        Assert.Equal("charity-contact@example.test", contact);
     }
 
 }

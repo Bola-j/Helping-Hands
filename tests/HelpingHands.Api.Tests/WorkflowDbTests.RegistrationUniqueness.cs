@@ -14,7 +14,7 @@ public sealed partial class WorkflowDbTests
         using var first = await WorkflowDbFixture.RegisterBeneficiaryAsync(firstClient, "Fictional person", email, $"{Guid.NewGuid():N}Aa1!");
         Assert.Equal(HttpStatusCode.Created, first.StatusCode);
         using var secondClient = fixture.Client();
-        using var second = await WorkflowDbFixture.RegisterCharityAsync(secondClient, "Fictional representative", email.ToUpperInvariant(), $"{Guid.NewGuid():N}Aa1!", "Fictional charity", "Fictional contact");
+        using var second = await WorkflowDbFixture.RegisterCharityAsync(secondClient, "Fictional representative", email.ToUpperInvariant(), $"{Guid.NewGuid():N}Aa1!", "Fictional charity", "contact@example.test");
         Assert.Equal(HttpStatusCode.BadRequest, second.StatusCode);
     }
 
@@ -27,7 +27,7 @@ public sealed partial class WorkflowDbTests
             using var client = fixture.Client();
             return index == 0
                 ? await WorkflowDbFixture.RegisterBeneficiaryAsync(client, "Fictional person", email, $"{Guid.NewGuid():N}Aa1!")
-                : await WorkflowDbFixture.RegisterCharityAsync(client, "Fictional representative", email, $"{Guid.NewGuid():N}Aa1!", "Fictional charity", "Fictional contact");
+                : await WorkflowDbFixture.RegisterCharityAsync(client, "Fictional representative", email, $"{Guid.NewGuid():N}Aa1!", "Fictional charity", "contact@example.test");
         });
         var results = await Task.WhenAll(attempts);
         Assert.Single(results, result => result.StatusCode == HttpStatusCode.Created);

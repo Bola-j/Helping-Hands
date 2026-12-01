@@ -12,7 +12,7 @@ public sealed partial class EvidenceFlowFixture
             Email = email,
             Password,
             OrganizationName = "Fictional charity",
-            ContactDetails = "Fictional contact",
+            ContactDetails = "fictional-contact@example.test",
             RegistrationInformation = "Fictional registration"
         }, HttpStatusCode.Created);
         await LoginAsync(client, email);

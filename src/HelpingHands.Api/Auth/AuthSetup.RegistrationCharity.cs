@@ -27,7 +27,7 @@ public static partial class AuthSetup
         request.OrganizationName is not null && request.ContactDetails is not null &&
         IsValidRegistration(request.RepresentativeDisplayName, request.Email, request.Password) &&
         !string.IsNullOrWhiteSpace(request.OrganizationName) && request.OrganizationName.Trim().Length <= 200 &&
-        !string.IsNullOrWhiteSpace(request.ContactDetails) && request.ContactDetails.Trim().Length <= 500 && (request.RegistrationInformation?.Length ?? 0) <= 1000;
+        IsValidEmail(request.ContactDetails) && request.ContactDetails!.Trim().Length <= 500 && (request.RegistrationInformation?.Length ?? 0) <= 1000;
 
     private static async Task<Recipient> NewPendingCharityAsync(CharitySignupRequest request, Guid userId, HelpingHandsDbContext database, CancellationToken cancellationToken)
     {

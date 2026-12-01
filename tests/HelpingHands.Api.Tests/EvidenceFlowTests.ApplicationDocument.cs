@@ -16,7 +16,7 @@ public sealed partial class EvidenceFlowTests
         await fixture.RegisterAndLoginAsync(outsider, $"outsider-{Guid.NewGuid():N}@example.test");
         var email = $"document-{Guid.NewGuid():N}@example.test";
         var signup = await EvidenceFlowFixture.PostJsonAsync(applicant, "/api/v1/auth/register/charity", new
-        { RepresentativeDisplayName = "Fictional", Email = email, fixture.Password, OrganizationName = "Fictional", ContactDetails = "Fictional", RegistrationInformation = (string?)null }, HttpStatusCode.Created);
+        { RepresentativeDisplayName = "Fictional", Email = email, fixture.Password, OrganizationName = "Fictional", ContactDetails = "fictional-contact@example.test", RegistrationInformation = (string?)null }, HttpStatusCode.Created);
         await fixture.LoginAsync(applicant, email);
         var id = signup.GetProperty("recipientId").GetGuid();
         var attachment = await EvidenceFlowFixture.UploadApplicationAsync(applicant, id);

@@ -16,6 +16,7 @@ public sealed partial class WorkflowDbTests
         var charity = (await response.Content.ReadFromJsonAsync<JsonElement>())!;
         Assert.Equal("Pending", charity.GetProperty("approvalStatus").GetString());
         Assert.False(charity.GetProperty("active").GetBoolean());
+        Assert.Equal(email, charity.GetProperty("email").GetString());
         Assert.StartsWith("REC-", charity.GetProperty("reference").GetString());
         Assert.DoesNotContain(password, charity.GetRawText());
         using var login = await WorkflowDbFixture.LoginRegisteredAsync(client, email, password);

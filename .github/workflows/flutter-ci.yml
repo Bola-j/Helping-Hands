@@ -2,6 +2,8 @@ name: Flutter checks
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 permissions:
@@ -24,6 +26,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            mobile/pubspec.lock
+            mobile/android/**/*.gradle*
+            mobile/android/gradle.properties
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2.23.0

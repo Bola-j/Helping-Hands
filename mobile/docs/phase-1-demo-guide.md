@@ -51,7 +51,7 @@ dotnet dev-certs https -ep .local/mobile-demo-https/dev.crt --format PEM --no-pa
 dotnet dev-certs https --trust
 ```
 
-Start the isolated dependencies, apply migrations to this stack, and start the API. No seed account is required; create the beneficiary in the app during the demo.
+Start the isolated dependencies, apply migrations to this stack, and start the API. Registration needs the account roles, which only the demo seed command creates. Add distinct fictional `DemoSeed__AdminEmail`, `DemoSeed__AdminPassword`, `DemoSeed__CoordinatorEmail` and `DemoSeed__CoordinatorPassword` values to `.env.mobile-demo` (passwords must satisfy the ASP.NET Identity policy), and run the seed once after the API image is built. You still create the beneficiary in the app during the demo.
 
 ```sh
 docker compose --env-file .env.mobile-demo -p hh-mobile-demo up -d --wait postgres
@@ -60,6 +60,7 @@ docker compose --env-file .env.mobile-demo -p hh-mobile-demo up -d storage stora
 docker compose --env-file .env.mobile-demo -p hh-mobile-demo ps -a
 pwsh ./scripts/run-api.ps1 -EnvironmentFile .env.mobile-demo -Migrate
 docker compose --env-file .env.mobile-demo -p hh-mobile-demo up -d --build api
+docker compose --env-file .env.mobile-demo -p hh-mobile-demo run --rm api --seed-demo
 ```
 
 Confirm the API reports healthy before opening the app:

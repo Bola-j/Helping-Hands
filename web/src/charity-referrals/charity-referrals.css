@@ -8,8 +8,6 @@
 .charity-referrals-heading h1 { margin:.2rem 0; font-size:clamp(2rem,4vw,3rem); }
 .charity-referrals-heading p:last-child,.charity-referrals-heading > span { color:#53666a; }
 .charity-referrals-eyebrow { margin:0; color:#1d6a66; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-.charity-referrals-nav { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.25rem 0; }
-.charity-referrals-nav a { padding:.48rem .75rem; border:1px solid #c7d7d2; border-radius:999px; color:#215d54; background:white; font-size:.82rem; font-weight:700; text-decoration:none; }
 .charity-referrals-layout { display:grid; grid-template-columns:minmax(250px,330px) minmax(0,1fr); gap:1rem; align-items:start; }
 .charity-referrals-queue,.charity-referrals-card { min-width:0; padding:1rem; border:1px solid #ccd9d5; border-radius:10px; background:white; }
 .charity-referrals-queue { position:sticky; top:1rem; }

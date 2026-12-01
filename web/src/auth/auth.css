@@ -130,6 +130,26 @@
 .auth-identity { display: grid; gap: 0.15rem; margin: 0; }
 .auth-identity span { color: var(--muted); }
 
+.auth-workspace-page { min-height: 100vh; }
+.auth-workspace-page .auth-topbar { max-width: none; }
+.auth-workspace-page .auth-topbar nav { align-items: center; flex-wrap: wrap; }
+.auth-workspace-page .auth-nav-signout {
+  min-height: 2.35rem; padding: .45rem .85rem; border: 1px solid var(--line);
+  border-radius: 999px; background: #fff; color: var(--pine-dark); font: inherit;
+  font-size: .88rem; font-weight: 700; cursor: pointer;
+}
+.auth-workspace-page .auth-nav-signout:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.auth-workspace-page .auth-nav-signout:disabled { opacity: .6; cursor: progress; }
+.auth-workspace-content { width: min(100% - 2rem, 1100px); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) 0; }
+.auth-workspace-eyebrow { margin: 0 0 .5rem; color: var(--pine); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.auth-workspace-content > h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.04em; }
+.auth-workspace-intro { margin: .8rem 0 2rem; color: var(--muted); font-size: 1.05rem; }
+.auth-workspace-account { max-width: 620px; padding: 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgb(19 50 56 / 6%); }
+.auth-workspace-account h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+.auth-workspace-account p { margin: .35rem 0; color: var(--muted); }
+.auth-workspace-account p strong { color: var(--ink); }
+.auth-workspace-account .auth-account-signout { margin-top: 1rem; }
+
 /* Reference slip: the result of a signup */
 .auth-slip {
   position: relative; padding: 1.5rem 1.5rem 1.75rem 1.75rem;
@@ -167,4 +187,6 @@
   .auth-tabs a { border-bottom: 1px solid var(--line); margin-bottom: 0; text-align: left; padding-left: 1.25rem; }
   .auth-tabs a[aria-current="page"] { border-bottom-color: var(--line); box-shadow: inset 4px 0 0 var(--pine); }
   .auth-card-body { padding: 1.25rem; }
+  .auth-workspace-page .auth-topbar { align-items: flex-start; }
+  .auth-workspace-page .auth-topbar nav { justify-content: flex-start; }
 }

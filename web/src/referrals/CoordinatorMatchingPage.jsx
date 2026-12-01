@@ -1,11 +1,12 @@
 import { useSession } from '../session/SessionProvider';
 import { CoordinatorMatchingWorkspace } from './CoordinatorMatchingWorkspace.jsx';
+import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
 
 export function CoordinatorMatchingPage() {
   const { state, request } = useSession();
   const allowed = state.status === 'authenticated' && state.user.roles.some(role => ['Coordinator', 'Administrator'].includes(role));
   return <main className="matching-page">
-    <header className="matching-topbar"><a className="matching-brand" href="/">Helping Hands</a><a href="/login">Account</a></header>
+    <WorkspaceTopbar />
     <section className="matching-content">
       <p className="matching-eyebrow">Coordinator workspace</p>
       {state.status === 'loading' && <p role="status">Checking your session…</p>}

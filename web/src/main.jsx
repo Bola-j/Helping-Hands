@@ -24,6 +24,7 @@ import { BeneficiaryRequestProgressPage } from './progress/BeneficiaryRequestPro
 import './progress/request-progress.css';
 import { CharityReferralPage } from './charity-referrals/CharityReferralPage.jsx';
 import './charity-referrals/charity-referrals.css';
+import './navigation/workspace-navigation.css';
 import './ui-system.css';
 
 function HomePage() {
@@ -32,7 +33,7 @@ function HomePage() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
         <nav aria-label="Main navigation">
-          <a href="/how-it-works">How it works</a> <a href="/demo">Demo</a> <a href="/login">Sign in</a>
+          <a href="/how-it-works">How it works</a> <a href="/login">Sign in</a>
         </nav>
       </header>
       <section className="hero">
@@ -62,7 +63,7 @@ function HowItWorksPage() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
         <nav aria-label="Main navigation">
-          <a href="/">Home</a> <a href="/demo">Demo</a> <a href="/login">Sign in</a>
+          <a href="/login">Sign in</a>
         </nav>
       </header>
       <section className="content">

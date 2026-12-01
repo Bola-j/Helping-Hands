@@ -4,19 +4,19 @@ import { CatalogServicePanel } from './CatalogServicePanel';
 import { CatalogStandardsPanel } from './CatalogStandardsPanel';
 import { CatalogHistoryPanel } from './CatalogHistoryPanel';
 import { CatalogVersionPanel } from './CatalogVersionPanel';
+import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
 
-export function CoordinatorStandardsWorkspace({ request, user }) {
+export function CoordinatorStandardsWorkspace({ request }) {
   const [category, setCategory] = useState(null);
   const [service, setService] = useState(null);
   const [standard, setStandard] = useState(null);
   const [version, setVersion] = useState(null);
   return (
     <main className="catalog-page">
-      <header className="catalog-topbar"><a href="/" className="catalog-brand">Helping Hands</a><span>Signed in as {user.displayName}</span></header>
+      <WorkspaceTopbar />
       <section className="catalog-content">
         <p className="catalog-eyebrow">Coordinator workspace</p><h1>Services and standards</h1>
         <p className="catalog-lead">Create service categories, define unit standards and keep earlier published versions available for history.</p>
-        <nav className="workspace-nav" aria-label="Coordinator workspaces"><a href="/coordinator/requests">Review requests</a><a href="/coordinator/matching">Match and refer</a><a href="/coordinator/applications">Charity applications</a><a href="/coordinator/follow-up">Follow-up and closure</a></nav>
         <div className="catalog-grid">
           <CatalogCategoryPanel request={request} selected={category?.id} onSelect={item => { setCategory(item); setService(null); setStandard(null); setVersion(null); }} />
           {category && <CatalogServicePanel key={category.id} request={request} category={category} selected={service?.id} onSelect={item => { setService(item); setStandard(null); setVersion(null); }} />}

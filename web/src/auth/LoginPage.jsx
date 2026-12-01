@@ -4,6 +4,7 @@ import { Field, FormAlert, PasswordField, SubmitButton } from './fields';
 import { validEmail } from './validation';
 import { useSession } from '../session/SessionProvider';
 import { authErrorMessage } from '../session/authErrorMessage';
+import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
 
 export function LoginPage() {
   const { state, login, logout } = useSession();
@@ -12,6 +13,19 @@ export function LoginPage() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  async function onSignOut() {
+    if (busy) return;
+    setBusy(true);
+    setFormError('');
+    try {
+      await logout();
+    } catch {
+      setFormError('Sign out did not complete. Try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function onSubmit(event) {
     event.preventDefault();
@@ -35,47 +49,29 @@ export function LoginPage() {
     }
   }
 
-  async function onSignOut() {
-    setBusy(true);
-    setFormError('');
-    try {
-      await logout();
-    } catch {
-      setFormError('Signing out did not complete. Try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
   let body;
   if (state.status === 'loading') {
     body = <p>Checking your session…</p>;
   } else if (state.status === 'authenticated') {
-    body = (
-      <section aria-labelledby="signedin-heading">
-        <h2 id="signedin-heading">You are signed in</h2>
-        <p className="auth-identity">
-          <strong>{state.user.displayName}</strong>
-          <span>{state.user.email}</span>
-          {state.user.roles.length > 0 && <span>Role: {state.user.roles.join(', ')}</span>}
-        </p>
-        <FormAlert>{formError}</FormAlert>
-        <div className="auth-actions">
-          <a className="auth-button" href="/demo">Open the demo</a>
-          {state.user.roles.includes('Beneficiary') && <a className="auth-button auth-button-quiet" href="/requests/new">Make a support request</a>}
-          {state.user.roles.some(role => ['Coordinator', 'Administrator'].includes(role)) && <a className="auth-button auth-button-quiet" href="/coordinator/standards">Manage services and standards</a>}
-          {state.user.roles.includes('RecipientRepresentative') && <a className="auth-button auth-button-quiet" href="/charity/application">View charity application</a>}
-          {state.user.roles.includes('RecipientRepresentative') && <a className="auth-button auth-button-quiet" href="/charity/services">Manage services and capacity</a>}
-          {state.user.roles.includes('RecipientRepresentative') && <a className="auth-button auth-button-quiet" href="/charity/referrals">Review assigned referrals</a>}
-          {state.user.roles.some(role => ['Coordinator', 'Administrator'].includes(role)) && <a className="auth-button auth-button-quiet" href="/coordinator/applications">Review charity applications</a>}
-          {state.user.roles.some(role => ['Coordinator', 'Administrator'].includes(role)) && <a className="auth-button auth-button-quiet" href="/coordinator/requests">Review assistance requests</a>}
-          {state.user.roles.some(role => ['Coordinator', 'Administrator'].includes(role)) && <a className="auth-button auth-button-quiet" href="/coordinator/matching">Match and refer</a>}
-          {state.user.roles.some(role => ['Coordinator', 'Administrator'].includes(role)) && <a className="auth-button auth-button-quiet" href="/coordinator/follow-up">Follow-up and closure</a>}
-          <button type="button" className="auth-button auth-button-quiet" onClick={onSignOut} disabled={busy}>
-            {busy ? 'Signing out…' : 'Sign out'}
-          </button>
-        </div>
-      </section>
+    return (
+      <main className="auth-page auth-workspace-page">
+        <WorkspaceTopbar />
+        <section className="auth-workspace-content" aria-labelledby="signedin-heading">
+          <p className="auth-workspace-eyebrow">Your workspace</p>
+          <h1 id="signedin-heading">Welcome, {state.user.displayName}</h1>
+          <p className="auth-workspace-intro">Choose a service from the navigation to continue.</p>
+          <article className="auth-workspace-account">
+            <h2>Account</h2>
+            <p><strong>{state.user.displayName}</strong></p>
+            <p>{state.user.email}</p>
+            {state.user.roles.length > 0 && <p>Role: {state.user.roles.join(', ')}</p>}
+            <button type="button" className="auth-button auth-button-quiet auth-account-signout" onClick={onSignOut} disabled={busy}>
+              {busy ? 'Signing out…' : 'Sign out'}
+            </button>
+          </article>
+          <FormAlert>{formError}</FormAlert>
+        </section>
+      </main>
     );
   } else {
     body = (

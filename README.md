@@ -41,30 +41,23 @@ These are areas of responsibility; the team collaborates on planning, integratio
 
 ## API demo (work in progress)
 
-The .NET 10 API implements separate beneficiary and charity signup, request review, referral, outcome and private evidence routes using PostgreSQL and S3-compatible storage. The current React browser UI includes a beneficiary demo path for signup, login/logout, single-need request submission and viewing the beneficiary's requests, plus the coordinator standards workspace. The separate Flutter mobile app is planned for beneficiaries only: Phase 1 covers account access, one single-need request and the beneficiary's own list; Phase 2 adds multi-need intake and own-request details, progress and history. Third-party requester and charity mobile workflows are deferred candidates outside these phases. The public API evidence-flow test covers the request through coordinator review; an isolated P1-56 exercise verified service restart persistence and recorded dependency outage behavior. A full browser/API journey, backup/restore recovery and clean-start rehearsal remain unverified. Coordinator request review, charity workflows and multi-need intake screens remain outside the current browser UI. Use fictional records only; do not use this build for real operations. See the [API demo roadmap](docs/api-demo-scrum-roadmap.md), [mobile app plan](docs/mobile-app-scrum-plan.md) and [walkthrough](docs/api-demo-walkthrough.md).
+The .NET 10 API and React website support the Phase 1 fictional-data workflows documented in the [API demo roadmap](docs/api-demo-scrum-roadmap.md). The beneficiary-only Flutter app covers account access, single-need request submission and the beneficiary's own list; mobile multi-need intake, progress details, and third-party requester and charity workflows remain outside Phase 1. The owner reports full manual and automated validation of the app, including the previously listed Phase 1 browser/API, Flutter, recovery and deployment acceptance scenarios. See the [Phase 1 evidence record](docs/phase1-web-test-record-2026-12-01.md) and [implementation checklist](docs/phase1-implementation-checklist.md) for the dated evidence and completion note. Use fictional records only; do not use this build for real operations.
 
-For local development, install the .NET 10 SDK, a compatible `dotnet-ef` tool and Docker with its engine running. Copy `.env.example` to `.env` and choose local credentials. PostgreSQL and the S3-compatible SeaweedFS service bind to loopback ports 55432 and 9000; make sure they are available. Set matching S3 access and secret keys using ASCII letters and digits only. Add distinct development-only `DemoSeed__...` values and `DEV_CERT_PASSWORD` in `.env`. Passwords must satisfy ASP.NET Identity password policy.
+For local development, install the .NET 10 SDK, a compatible `dotnet-ef` tool and Docker with its engine running. Copy `.env.example` to `.env` and choose local credentials. PostgreSQL and the S3-compatible SeaweedFS service bind to loopback ports 55432 and 9000; make sure they are available. Set matching S3 access and secret keys using ASCII letters and digits only. Add `DEV_CERT_PASSWORD` in `.env`. Demo account seeding uses separate credentials as described below; passwords must satisfy ASP.NET Identity password policy.
 
 Create a local HTTPS certificate using the same password as `DEV_CERT_PASSWORD`. Do not commit this file or password:
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 # Edit .env and set the local service and fictional account credentials.
-New-Item -ItemType Directory -Force .local/https | Out-Null
-# Substitute the value you chose for DEV_CERT_PASSWORD; avoid storing it in shell history.
-dotnet dev-certs https -ep .local/https/dev.pfx -p '<local-certificate-password>'
-# Export the same development certificate for the web proxy. The PEM key is unencrypted.
-dotnet dev-certs https -ep .local/https/dev.crt --format PEM --no-password
-dotnet dev-certs https --trust
-docker compose up -d --wait postgres
-docker compose up -d storage storage-init
-# Wait until storage-init exits successfully before continuing.
-docker compose ps -a
-./scripts/run-api.ps1 -Migrate
-docker compose run --rm api --seed-demo
-docker compose up -d api
-docker compose up -d --build web
+./scripts/run-local-demo.ps1
 ```
+
+`run-local-demo.ps1` is the one-command startup path for PowerShell 5.1. It validates/re-exports the certificate, starts PostgreSQL/Mailpit/private storage, waits for bucket setup, applies migrations, seeds the coordinator, builds/starts API and web, and waits for health/readiness. It stops at the first error and preserves existing Docker volumes. On completion, it prints the fictional coordinator email and generated password; the password is also stored in ignored `.local/demo-coordinator-credentials.txt`.
+
+The demo opens the Mailpit inbox at `http://localhost:8025` without a separate browser login. Mailpit remains bound to localhost, and SMTP still requires the configured credentials. Other Compose startup commands retain Mailpit's normal UI authentication.
+
+After PostgreSQL is running and migrations are applied, `scripts/seed-demo-coordinator.ps1` seeds the local Development demo coordinator. The login email is **`coordinator@example.test`**. If `DemoSeed__CoordinatorPassword` is set in `.env`, the script uses that value; otherwise it generates a password and saves it to the ignored local file `.local/demo-coordinator-credentials.txt`. Read that file locally to sign in at `https://localhost:8444/login`. The script also seeds the demo Administrator required by the existing seed routine, using configured `DemoSeed__AdminEmail` and `DemoSeed__AdminPassword` when provided or local defaults when absent. It never prints the Administrator password. Existing accounts are not promoted or have their password changed; if the configured demo email already belongs to a different role, seeding fails safely. Keep the generated credentials local and use fictional data only.
 
 For an isolated second stack, use a distinct Compose project name and set unique loopback `WEB_HOST_PORT`, `API_HOST_PORT`, `POSTGRES_HOST_PORT`, and `S3_API_HOST_PORT` values in its separate environment file. Set `DEV_HTTPS_DIR` to that stack's certificate directory, containing `dev.pfx`, `dev.crt` and `dev.key` exported from the same certificate. Update the host-side `ConnectionStrings__HelpingHands` and `EvidenceStorage__ServiceUrl` to match those host ports, and keep the host connection username aligned with `POSTGRES_USER`; containers continue to use internal service names and ports. A project name isolates Compose-managed volumes but does not by itself prevent host-port collisions. Keep existing volumes intact.
 
@@ -129,3 +122,9 @@ Run `dotnet test HelpingHands.slnx` with all test settings present. The API work
 The BRD is the business baseline. The PRD and SRS are finalized working requirements baselines, subject to normal change control; the database structure is confirmed; supporting models and the PostgreSQL mapping still require implementation and verification. The demo API is under development and has not yet passed complete end-to-end verification.
 
 The Git commit dates in the initial project sequence were reconstructed at the project owner's request; they do not establish when work or validation actually occurred. Recorded stakeholder and owner validation dates in the documents retain their actual meaning.
+
+### Local startup credential recovery
+
+- If the API log says the PFX certificate password is incorrect, enter the exact `DEV_CERT_PASSWORD` from `.env` at the setup prompt and re-export `.local/https/dev.pfx` and `.local/https/dev.crt`. The PFX password used by the API container must match `DEV_CERT_PASSWORD`. Rebuild/restart only the API and web containers afterward: `docker compose up -d --build api web`.
+- PostgreSQL reads `POSTGRES_PASSWORD` only when its data directory is first initialized. If a reused volume rejects the password in `.env`, do not delete the volume. Open a local psql session inside the existing container with `docker exec -it -u postgres helping-hands-postgres-1 psql -d postgres`, run `\password helping_hands` and enter the password you want to use, then update both `POSTGRES_PASSWORD` and the password in `ConnectionStrings__HelpingHands` in `.env` to that same value. Retry `./scripts/run-api.ps1 -Migrate`.
+- If migrations fail, do not seed or treat the API as ready. After migrations succeed, run `./scripts/seed-demo-coordinator.ps1`, then start/rebuild API and web services. Check `docker compose ps -a` and `docker compose logs --tail 80 api` before opening the app.

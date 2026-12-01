@@ -74,7 +74,7 @@ export function CoordinatorFollowUpClosureWorkspace({ request, user }) {
   }
 
   async function closeRequest() {
-    if (!details || !closureReadiness(progress, details.status).ready) return;
+    if (!details || !closureReadiness(progress, details.status, details.isMultiNeed).ready) return;
     if (!window.confirm(`Close request ${details.reference}? This records a coordinator closure in the request history.`)) return;
     setBusy(true); setError(''); setNotice('');
     try {
@@ -88,7 +88,7 @@ export function CoordinatorFollowUpClosureWorkspace({ request, user }) {
     finally { setBusy(false); }
   }
 
-  const readiness = closureReadiness(progress, details?.status);
+  const readiness = closureReadiness(progress, details?.status, details?.isMultiNeed);
   return <>
     <p className="follow-up-eyebrow">Coordinator workspace</p>
     <h1>Follow-up and closure</h1>
@@ -110,7 +110,7 @@ export function CoordinatorFollowUpClosureWorkspace({ request, user }) {
             <div className="follow-up-heading"><div><p className="follow-up-eyebrow">{details.reference}</p><h2>{details.status}</h2></div><span className="follow-up-pill">{details.isMultiNeed ? 'Multi-need' : 'Single-need'}</span></div>
             <p className="follow-up-description">{details.description}</p>
             <h3>Needs, assignments and reported work</h3>
-            {progress.needs?.map((need, index) => <NeedFollowUp key={need.needId ?? `legacy-${index}`} need={need} requestStatus={details.status} busy={busy} onReview={reviewOutcome} />)}
+            {progress.needs?.map((need, index) => <NeedFollowUp key={need.needId ?? `legacy-${index}`} need={need} requestStatus={details.status} isMultiNeed={details.isMultiNeed} busy={busy} onReview={reviewOutcome} />)}
           </article>
           <article className="follow-up-card">
             <div className="follow-up-heading"><h2>Closure check</h2><span className={`follow-up-pill ${readiness.ready ? 'follow-up-ready' : ''}`}>{details.status === 'Completed' ? 'Already completed' : readiness.ready ? 'Ready to close' : 'Cannot close yet'}</span></div>
@@ -129,7 +129,7 @@ export function CoordinatorFollowUpClosureWorkspace({ request, user }) {
   </>;
 }
 
-function NeedFollowUp({ need, requestStatus, busy, onReview }) {
+function NeedFollowUp({ need, requestStatus, isMultiNeed, busy, onReview }) {
   return <section className="follow-up-need">
     <div className="follow-up-heading"><h4>{need.service || 'Assistance need'}{need.standard ? ` · ${need.standard}` : ''}</h4><span className="follow-up-pill">{need.status || 'Status unavailable'}</span></div>
     <dl className="follow-up-quantities"><div><dt>Requested</dt><dd>{formatQuantity(need.requiredQuantity)}</dd></div><div><dt>Assigned</dt><dd>{formatQuantity(need.assignedQuantity)}</dd></div><div><dt>Accepted</dt><dd>{formatQuantity(need.acceptedQuantity)}</dd></div><div><dt>Still needed</dt><dd>{formatQuantity(need.remainingQuantity)}</dd></div></dl>
@@ -139,13 +139,14 @@ function NeedFollowUp({ need, requestStatus, busy, onReview }) {
       <p>{assignment.scopeDescription || 'No assignment description provided.'}</p>
       <p><strong>Assigned:</strong> {formatQuantity(assignment.assignedQuantity)} · <strong>Accepted:</strong> {formatQuantity(assignment.acceptedQuantity)}</p>
       {!assignment.outcomes?.length && <p className="follow-up-help">No delivery report has been submitted for this assignment.</p>}
-      {assignment.outcomes?.map(outcome => <OutcomeReport key={outcome.id} outcome={outcome} requestStatus={requestStatus} busy={busy} onReview={onReview} />)}
+      {assignment.outcomes?.map(outcome => <OutcomeReport key={outcome.id} outcome={outcome} requestStatus={requestStatus} isMultiNeed={isMultiNeed} busy={busy} onReview={onReview} />)}
     </article>)}
   </section>;
 }
 
-function OutcomeReport({ outcome, requestStatus, busy, onReview }) {
-  const canReview = outcome.status === 'Submitted' && requestStatus === 'Open';
+function OutcomeReport({ outcome, requestStatus, isMultiNeed, busy, onReview }) {
+  const reviewable = requestStatus === 'Open' || (isMultiNeed && ['InReview', 'Clarification', 'FullyAccepted', 'PartiallyAccepted'].includes(requestStatus));
+  const canReview = outcome.status === 'Submitted' && reviewable;
   return <section className="follow-up-outcome">
     <div className="follow-up-heading"><strong>{outcome.reference}</strong><span className="follow-up-pill">{outcome.status}</span></div>
     <p>{outcome.description}</p>
@@ -159,9 +160,9 @@ function OutcomeReport({ outcome, requestStatus, busy, onReview }) {
   </section>;
 }
 
-function closureReadiness(progress, requestStatus) {
+function closureReadiness(progress, requestStatus, isMultiNeed) {
   const blockers = [];
-  if (requestStatus !== 'Open' && requestStatus !== 'Completed') blockers.push(`Request status is ${requestStatus || 'unknown'}; the API only allows closure from Open.`);
+  if (requestStatus !== 'Open' && requestStatus !== 'Completed' && !(isMultiNeed && requestStatus === 'FullyAccepted')) blockers.push(`Request status is ${requestStatus || 'unknown'}; this request cannot be closed yet.`);
   if (!progress?.needs?.length) blockers.push('No required needs are recorded.');
   for (const need of progress?.needs ?? []) {
     const label = need.service || 'Assistance need';

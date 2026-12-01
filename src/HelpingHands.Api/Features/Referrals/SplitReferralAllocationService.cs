@@ -366,7 +366,8 @@ public sealed partial class SplitReferralAllocationService(
         var totalAllocatedAfter = alreadyAssigned + requestedTotal;
         var remainingAfter = decimal.Round(targetQuantity.Value - totalAllocatedAfter, 3);
 
-        request.Status = "Open";
+        if (!request.IsMultiNeed || request.Status is not ("InReview" or "Clarification"))
+            request.Status = "Open";
         request.Version = Guid.NewGuid();
 
         await database.SaveChangesAsync(cancellationToken);

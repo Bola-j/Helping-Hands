@@ -20,6 +20,7 @@ public sealed partial class WorkflowDbTests
         Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
         using var allocated = await WorkflowDbFixture.PostAsync(coordinator, path, new { Version = version, Allocations = legs });
         var body = await WorkflowDbFixture.JsonAsync(allocated, HttpStatusCode.Created);
+        Assert.Equal("Open", body.GetProperty("requestStatus").GetString());
         Assert.Equal(2, body.GetProperty("legs").GetArrayLength());
         var ids = body.GetProperty("legs").EnumerateArray().Select(leg =>
         {

@@ -11,7 +11,7 @@ public static partial class AuthSetup
 {
     private static async Task<IResult> Login(LoginRequest request, UserManager<AppUser> users, SignInManager<AppUser> signIn)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrEmpty(request.Password))
+        if (!IsValidEmail(request.Email) || string.IsNullOrEmpty(request.Password))
             return Results.Unauthorized();
         var user = await users.FindByEmailAsync(request.Email.Trim());
         if (user is null || user.AccountStatus != "Active")

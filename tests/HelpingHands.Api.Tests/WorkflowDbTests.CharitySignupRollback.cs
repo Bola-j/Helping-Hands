@@ -16,7 +16,7 @@ public sealed partial class WorkflowDbTests
         await RegistrationFailureFixture.InstallAsync(database, "RecipientMember");
         try
         {
-            using var response = await WorkflowDbFixture.RegisterCharityAsync(fixture.Client(), "Fictional representative", email, $"{Guid.NewGuid():N}Aa1!", organization, "Fictional contact");
+            using var response = await WorkflowDbFixture.RegisterCharityAsync(fixture.Client(), "Fictional representative", email, $"{Guid.NewGuid():N}Aa1!", organization, "contact@example.test");
             Assert.True(response.StatusCode == HttpStatusCode.InternalServerError, await response.Content.ReadAsStringAsync());
             Assert.False(await database.Users.AnyAsync(user => user.Email == email));
             Assert.False(await database.Recipients.AnyAsync(item => item.DisplayName == organization));

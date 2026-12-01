@@ -98,15 +98,17 @@ class HelpingHandsApp extends StatelessWidget {
                 child: _signInPage(context),
               ),
               AppRoutes.sessionExpired: (_) => const SessionExpiredPage(),
-              AppRoutes.profile: (context) => BlocProvider(
-                create: (context) => SessionBloc(
-                  context.read<SessionRepository>(),
-                  initialUser:
-                      ModalRoute.of(context)?.settings.arguments
-                          as SessionUser?,
-                ),
-                child: const ProfilePage(),
-              ),
+              AppRoutes.profile: (context) {
+                final initialUser =
+                    ModalRoute.of(context)?.settings.arguments as SessionUser?;
+                return BlocProvider(
+                  create: (context) => SessionBloc(
+                    context.read<SessionRepository>(),
+                    initialUser: initialUser,
+                  ),
+                  child: const ProfilePage(),
+                );
+              },
               AppRoutes.home: (context) =>
                   _requestsPage(context, _homePage(context)),
               AppRoutes.requests: (context) => _requestsPage(

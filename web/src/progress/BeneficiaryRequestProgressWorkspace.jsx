@@ -10,6 +10,7 @@ export function BeneficiaryRequestProgressWorkspace({ request, user }) {
   const [progress, setProgress] = useState(null);
   const [listError, setListError] = useState('');
   const [progressError, setProgressError] = useState('');
+  const [notice, setNotice] = useState('');
   const [listLoading, setListLoading] = useState(true);
   const [progressLoading, setProgressLoading] = useState(false);
   const selectionGeneration = useRef(0);
@@ -42,6 +43,7 @@ export function BeneficiaryRequestProgressWorkspace({ request, user }) {
   return <>
     <div className="request-progress-heading"><div><p className="request-progress-eyebrow">Beneficiary workspace</p><h1>Your request progress</h1><p>Follow each request and see how its needs are being fulfilled.</p></div><span>Signed in as {user.displayName}</span></div>
     {listError && <p role="alert" className="request-progress-error">{listError}</p>}
+    {notice && <p role="status">{notice}</p>}
     <div className="request-progress-layout">
       <aside className="request-progress-sidebar">
         <div className="request-progress-list-heading"><h2>Your requests</h2><button type="button" onClick={() => void refreshRequests(selectedId)} disabled={listLoading}>{listLoading ? 'Refreshing…' : 'Refresh'}</button></div>
@@ -52,7 +54,7 @@ export function BeneficiaryRequestProgressWorkspace({ request, user }) {
       <section className="request-progress-main" aria-live="polite">
         {progressLoading && <p role="status" className="request-progress-card">Loading request progress…</p>}
         {progressError && <div className="request-progress-error-box"><p role="alert">{progressError}</p><button type="button" onClick={() => void selectRequest(selectedId)}>Try again</button></div>}
-        {progress && <RequestProgressDetails progress={progress} />}
+        {progress && <RequestProgressDetails progress={progress} request={request} onSubmitted={id => { setNotice('Your clarification was sent to the coordinator.'); void refreshRequests(id); }} />}
         {!listLoading && !listError && !requests.length && <p className="request-progress-empty-hint">Submitted requests will appear here.</p>}
         {!progress && !progressLoading && !progressError && !!requests.length && <RequestProgressDetails progress={null} />}
       </section>

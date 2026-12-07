@@ -360,6 +360,65 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .process-steps li { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .75rem; padding: .9rem; }
 }
 
+/* Shared responsive safeguards for every browser workflow. */
+:is(.page, .auth-page, .application-page, .catalog-page, .beneficiary-request-page, .request-review-page, .follow-up-page, .matching-page, .charity-referrals-page, .charity-services-page, .request-progress-page) {
+  max-width: 100%;
+}
+
+:is(.page, .auth-page, .application-page, .catalog-page, .beneficiary-request-page, .request-review-page, .follow-up-page, .matching-page, .charity-referrals-page, .charity-services-page, .request-progress-page) :is(main, section, article, aside, form, fieldset, ul, ol, dl) {
+  min-width: 0;
+}
+
+:is(.page, .auth-page, .application-page, .catalog-page, .beneficiary-request-page, .request-review-page, .follow-up-page, .matching-page, .charity-referrals-page, .charity-services-page, .request-progress-page) :is(h1, h2, h3, h4, h5, p, label, li, dd, dt, a) {
+  overflow-wrap: anywhere;
+}
+
+:is(.page, .auth-page, .application-page, .catalog-page, .beneficiary-request-page, .request-review-page, .follow-up-page, .matching-page, .charity-referrals-page, .charity-services-page, .request-progress-page) :is(input, select, textarea, button) {
+  max-width: 100%;
+}
+
+:is(.page, .auth-page, .application-page, .catalog-page, .beneficiary-request-page, .request-review-page, .follow-up-page, .matching-page, .charity-referrals-page, .charity-services-page, .request-progress-page) :is(img, svg, video, canvas) {
+  max-width: 100%;
+}
+
+:is(.topbar nav, .auth-topbar nav, .workspace-topbar nav, .application-topbar nav, .catalog-topbar nav, .beneficiary-request-topbar nav, .request-review-topbar nav, .follow-up-topbar nav, .matching-topbar nav, .charity-referrals-topbar nav, .charity-services-topbar nav, .request-progress-topbar nav) a,
+.workspace-topbar nav button {
+  min-height: 2.75rem;
+}
+
+.follow-up-evidence a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.application-files li { min-width: 0; flex-wrap: wrap; }
+.application-files li > * { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .workspace-topbar { align-items: stretch; }
+  .workspace-brand { align-self: flex-start; }
+  .workspace-topbar nav { justify-content: flex-start; }
+  .workspace-topbar nav a { white-space: normal; text-align: center; }
+  .auth-tabs a { min-height: 2.75rem; }
+  .application-actions { display: grid; grid-template-columns: 1fr; }
+  .application-actions button { width: 100%; }
+  .catalog-list li, .catalog-components-list li { align-items: stretch; flex-direction: column; }
+  .catalog-row-actions { width: 100%; }
+  .catalog-row-actions button { flex: 1 1 auto; }
+}
+
+@media (max-width: 360px) {
+  :is(.topbar, .auth-topbar, .application-topbar, .catalog-topbar, .beneficiary-request-topbar, .request-review-topbar, .follow-up-topbar, .matching-topbar, .charity-referrals-topbar, .charity-services-topbar, .request-progress-topbar) {
+    padding-right: .75rem;
+    padding-left: .75rem;
+  }
+  :is(.workspace-nav, .matching-workspace-nav, .charity-referrals-nav) a { flex: 1 1 100%; justify-content: flex-start; }
+  .follow-up-quantities { grid-template-columns: 1fr; }
+  .request-progress-metrics { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

@@ -166,13 +166,39 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
         self.assertTrue(submitted["body"]["authorityConfirmed"] and submitted["body"]["sharingAgreed"])
         context.close()
 
+    def test_beneficiary_request_primary_flow_at_phone_tablet_and_desktop(self):
+        for width, height in ((375, 812), (768, 1024), (1280, 800)):
+            with self.subTest(width=width):
+                api = BrowserApi(BENEFICIARY)
+                context = self.browser.new_context(viewport={"width": width, "height": height},
+                                                   is_mobile=width < 600, has_touch=width < 600)
+                page = context.new_page()
+                page.route("**/api/v1/**", api.handle)
+                page.goto(self.base + "/requests/new", wait_until="networkidle")
+                expect(page.get_by_role("heading", name="Request support")).to_be_visible()
+                page.get_by_label("What support do you need?").fill("Fictional food support for one household.")
+                page.get_by_label("Service and unit standard").select_option("99999999-9999-4999-8999-999999999999")
+                page.get_by_label("I have permission to submit this request for the beneficiary.").check()
+                page.get_by_label("I agree that the request details can be shared with coordinators and suitable charities.").check()
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                page.get_by_role("button", name="Submit request").focus()
+                page.keyboard.press("Enter")
+                expect(page.get_by_role("heading", name="Request submitted")).to_be_visible()
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                context.close()
+
     def test_coordinator_reviews_evidence_and_closes_only_when_complete(self):
         api = BrowserApi(COORDINATOR)
-        context, page = self.page_for(api)
+        context = self.browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
+        page = context.new_page()
+        page.route("**/api/v1/**", api.handle)
         page.on("dialog", lambda dialog: dialog.accept())
         page.goto(self.base + "/coordinator/follow-up", wait_until="networkidle")
         expect(page.get_by_role("heading", name="Follow-up and closure")).to_be_visible()
-        expect(page.get_by_role("link", name="fictional receipt.pdf")).to_be_visible()
+        evidence_link = page.get_by_role("link", name="fictional receipt.pdf")
+        expect(evidence_link).to_be_visible()
+        self.assertGreaterEqual(evidence_link.evaluate("element => element.getBoundingClientRect().height"), 44)
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 375)
         expect(page.get_by_text("1 quantity remains unfulfilled")).to_be_visible()
         self.assertFalse(any(item["path"].endswith("/closure") for item in api.calls))
         page.get_by_role("button", name="Accept reported quantity").click()
@@ -234,6 +260,21 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
                         "links => links.filter(link => link.getBoundingClientRect().height < 44).map(link => link.textContent)")
                     self.assertEqual(short_targets, [])
                     context.close()
+
+    def test_api_failure_state_reflows_at_phone_tablet_and_desktop(self):
+        for width, height in ((375, 812), (768, 1024), (1280, 800)):
+            with self.subTest(width=width):
+                api = BrowserApi(COORDINATOR)
+                api.forbid_request_list = True
+                context = self.browser.new_context(viewport={"width": width, "height": height},
+                                                   is_mobile=width < 600, has_touch=width < 600)
+                page = context.new_page()
+                page.route("**/api/v1/**", api.handle)
+                page.goto(self.base + "/coordinator/requests", wait_until="networkidle")
+                expect(page.get_by_role("heading", name="Assistance requests")).to_be_visible()
+                expect(page.get_by_role("alert")).to_contain_text("Coordinator or Administrator access is required")
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                context.close()
 
     def test_unavailable_session_and_api_forbidden_states(self):
         unavailable = BrowserApi()

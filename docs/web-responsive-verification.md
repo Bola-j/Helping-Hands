@@ -15,7 +15,7 @@ The role-workflow browser tests cover the beneficiary request and progress pages
 
 ## Execution record
 
-The production web build passed locally on 8 December 2026. All 55 web session tests passed. The local Playwright driver did not finish starting, so the viewport browser checks have **not** been executed locally. Run the `Web checks` workflow on the pull request and record its result here before treating browser coverage as passed.
+The production web build passed locally on 8 December 2026. All 55 web session tests passed. The first CI run completed the 5 navigation tests successfully and ran 13 role-workflow tests, but 4 viewport subcases failed because the test expected the text “Match and refer” while the actual page heading is “Match & refer.” The assertion is corrected; rerun the `Web checks` workflow and update this record with its result before treating browser coverage as passed. The Playwright driver did not finish starting in the local environment, so the viewport checks remain unverified locally.
 
 ## Known gaps
 

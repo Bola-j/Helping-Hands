@@ -335,7 +335,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
             (CHARITY, "/charity/services", "Services and capacity"),
             (CHARITY, "/charity/referrals", "Assigned referrals"),
             (COORDINATOR, "/coordinator/requests", "Assistance requests"),
-            (COORDINATOR, "/coordinator/matching", "Match and refer"),
+            (COORDINATOR, "/coordinator/matching", "Match & refer"),
             (COORDINATOR, "/coordinator/follow-up", "Follow-up and closure"),
             (COORDINATOR, "/coordinator/standards", "Services and standards"),
             (COORDINATOR, "/coordinator/applications", "Charity applications"),

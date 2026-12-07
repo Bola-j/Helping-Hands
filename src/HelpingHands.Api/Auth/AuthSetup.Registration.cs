@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using HelpingHands.Api.Data;
 using Microsoft.AspNetCore.Identity;
 
@@ -8,8 +7,7 @@ public static partial class AuthSetup
 {
     private static bool IsValidRegistration(string displayName, string email, string password) =>
         !string.IsNullOrWhiteSpace(displayName) && displayName.Trim().Length <= 200 &&
-        !string.IsNullOrWhiteSpace(email) && email.Length <= 320 &&
-        new EmailAddressAttribute().IsValid(email) && !string.IsNullOrEmpty(password);
+        IsValidEmail(email) && !string.IsNullOrEmpty(password);
 
     private static AppUser NewUser(string email, string displayName) => new()
     {

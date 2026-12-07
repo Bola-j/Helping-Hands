@@ -9,18 +9,20 @@ namespace HelpingHands.Api.Tests;
 
 public sealed partial class WorkflowDbTests
 {
-    private async Task AssertPendingCharitySignupAsync(HttpClient client, HttpResponseMessage response, string email, string password)
+    private async Task<Guid> AssertPendingCharitySignupAsync(HttpClient client, HttpResponseMessage response, string email, string password)
     {
         Assert.True(response.StatusCode == HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
         WorkflowDbFixture.AssertNoAuthenticationCookie(response);
         var charity = (await response.Content.ReadFromJsonAsync<JsonElement>())!;
         Assert.Equal("Pending", charity.GetProperty("approvalStatus").GetString());
         Assert.False(charity.GetProperty("active").GetBoolean());
+        Assert.Equal(email, charity.GetProperty("email").GetString());
         Assert.StartsWith("REC-", charity.GetProperty("reference").GetString());
         Assert.DoesNotContain(password, charity.GetRawText());
         using var login = await WorkflowDbFixture.LoginRegisteredAsync(client, email, password);
         Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
         await AssertCharityRecordsAsync(charity);
+        return charity.GetProperty("recipientId").GetGuid();
     }
 
     private async Task AssertCharityRecordsAsync(JsonElement charity)

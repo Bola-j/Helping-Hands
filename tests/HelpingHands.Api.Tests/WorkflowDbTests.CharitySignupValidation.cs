@@ -9,10 +9,12 @@ namespace HelpingHands.Api.Tests;
 public sealed partial class WorkflowDbTests
 {
     [Theory]
-    [InlineData("Fictional representative", "bad-email", "FictionalPassword123!", "Fictional charity", "Fictional contact")]
-    [InlineData("Fictional representative", "valid@example.test", "weak", "Fictional charity", "Fictional contact")]
-    [InlineData("Fictional representative", "valid@example.test", "FictionalPassword123!", "", "Fictional contact")]
+    [InlineData("Fictional representative", "bad-email", "FictionalPassword123!", "Fictional charity", "contact@example.test")]
+    [InlineData("Fictional representative", "", "FictionalPassword123!", "Fictional charity", "contact@example.test")]
+    [InlineData("Fictional representative", "valid@example.test", "weak", "Fictional charity", "contact@example.test")]
+    [InlineData("Fictional representative", "valid@example.test", "FictionalPassword123!", "", "contact@example.test")]
     [InlineData("Fictional representative", "valid@example.test", "FictionalPassword123!", "Fictional charity", "")]
+    [InlineData("Fictional representative", "valid@example.test", "FictionalPassword123!", "Fictional charity", "not-an-email")]
     public async Task CharitySignup_RejectsInvalidRequiredFields(string name, string email, string password, string organization, string contact)
     {
         using var client = fixture.Client();

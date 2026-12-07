@@ -32,6 +32,11 @@
 .request-progress-need h3 { margin:0; }
 .request-progress-need h4 { margin:.8rem 0 .35rem; }
 .request-progress-standard { margin:.15rem 0 .8rem; color:#52666a; }
+.request-clarification { display:grid; gap:.6rem; margin-top:1rem; padding:.8rem; border:1px solid #c8d5d3; border-radius:5px; background:white; }
+.request-clarification h4,.request-clarification p { margin:0; }
+.request-clarification label { display:grid; gap:.3rem; }
+.request-clarification textarea { min-height:5rem; padding:.5rem; font:inherit; }
+.request-clarification button { justify-self:start; }
 .request-progress-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
 .request-progress-metrics div { display:grid; gap:.1rem; padding:.55rem; border-radius:5px; background:#f1f6f4; }
 .request-progress-metrics span { color:#52666a; font-size:.82rem; }

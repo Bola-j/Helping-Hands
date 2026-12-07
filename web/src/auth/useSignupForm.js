@@ -42,7 +42,12 @@ export function useSignupForm({ initial, validate, submit }) {
     } catch (error) {
       setFormError(authErrorMessage(error, 'signup'));
       if (error instanceof ApiError && error.kind === 'invalid') {
-        setErrors(await readServerFieldErrors(error));
+        const serverErrors = await readServerFieldErrors(error);
+        setErrors(serverErrors);
+        if (serverErrors.registration) setFormError(serverErrors.registration);
+        focusFirstInvalid(form);
+      } else if (error instanceof ApiError && error.kind === 'conflict') {
+        setErrors({ email: 'An account with this email may already exist.' });
         focusFirstInvalid(form);
       }
     } finally {

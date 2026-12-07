@@ -51,7 +51,7 @@ dotnet dev-certs https -ep .local/mobile-demo-https/dev.crt --format PEM --no-pa
 dotnet dev-certs https --trust
 ```
 
-Start the isolated dependencies, apply migrations to this stack, and start the API. No seed account is required; create the beneficiary in the app during the demo.
+Start the isolated dependencies, apply migrations to this stack, and start the API. Registration needs the account roles, which only the demo seed command creates. Add distinct fictional `DemoSeed__AdminEmail`, `DemoSeed__AdminPassword`, `DemoSeed__CoordinatorEmail` and `DemoSeed__CoordinatorPassword` values to `.env.mobile-demo` (passwords must satisfy the ASP.NET Identity policy), and run the seed once after the API image is built. You still create the beneficiary in the app during the demo.
 
 ```sh
 docker compose --env-file .env.mobile-demo -p hh-mobile-demo up -d --wait postgres
@@ -60,6 +60,7 @@ docker compose --env-file .env.mobile-demo -p hh-mobile-demo up -d storage stora
 docker compose --env-file .env.mobile-demo -p hh-mobile-demo ps -a
 pwsh ./scripts/run-api.ps1 -EnvironmentFile .env.mobile-demo -Migrate
 docker compose --env-file .env.mobile-demo -p hh-mobile-demo up -d --build api
+docker compose --env-file .env.mobile-demo -p hh-mobile-demo run --rm api --seed-demo
 ```
 
 Confirm the API reports healthy before opening the app:
@@ -157,7 +158,7 @@ This record is a partial manual UI attempt, not a completed end-to-end demo. `No
 - **What worked:** Flutter dependencies resolved with `flutter pub get --enforce-lockfile`; the Android debug app built and opened; the Android Welcome language switch and Create Account required-field validation were exercised. On iOS, a Flutter integration test drove the actual app on the iPhone 16 Pro Max simulator against the isolated API. It created a fictional beneficiary (`BEN-00000004`), signed in separately, observed the empty own-list state, submitted a fictional single-need request with both required confirmations, received `REQ-00000004` with status `Submitted`, and verified that record in the beneficiary's list. The isolated local API returned HTTP 200 from `/health` and `/ready`. PR #195's already-recorded Flutter CI checks passed.
 - **What was not demonstrated:** Android did not complete registration, sign-in, submission, or its own-request list. The iOS flow was automated through Flutter's integration test harness, not manually tapped end to end. The iOS account/request references are from the isolated fictional-data database and do not establish behavior against a shared or production API.
 - **Project / issue / CI evidence:** Issue #157 is open. PR #195 and its successful Flutter workflow can be shown. Project #4 was opened in Codex, but its fields could not be verified: the available GitHub credential lacks the `read:project` scope. No owner/status/priority/estimate values are asserted here.
-- **Limitations:** The Android emulator became unstable and its restart reported insufficient disk space. iOS manual tap-through remains incomplete even though the full app/API flow passed under UI integration automation. The live Project fields remain unverified.
-- **Follow-up:** Free enough disk space to restart the Android emulator and run its full visible flow. If the course review requires a person-driven iOS rehearsal, repeat the already-verified iOS path manually and record it separately. Grant the GitHub connection Project read access or verify the live fields in the browser and record their actual values. Keep #157 open until the required platform and board evidence is reviewed.
+- **Historical limitation (earlier run):** The Android emulator became unstable and its restart reported insufficient disk space; iOS manual tap-through and live Project fields were then unverified. The owner reports completing manual and automated validation afterward (2 December 2026); this guide's earlier run notes are retained as historical context.
+- **Follow-up at that time:** Free enough disk space to restart the Android emulator and run its full visible flow. If the course review requires a person-driven iOS rehearsal, repeat the already-verified iOS path manually and record it separately. Grant the GitHub connection Project read access or verify the live fields in the browser and record their actual values. These follow-ups are historical; the owner reports completing the remaining Phase 1 validation on 2 December 2026.
 
-The screenshots are partial evidence only. Full Phase 1 manual acceptance is not met by this rehearsal.
+The screenshots are partial evidence only and this dated rehearsal alone did not meet full Phase 1 manual acceptance. The owner reports that the full manual and automated acceptance was completed later; see the [Phase 1 completion record](../../docs/phase1-web-test-record-2026-12-01.md#completion-update--2-december-2026).

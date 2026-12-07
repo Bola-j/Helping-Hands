@@ -1,0 +1,4 @@
+services:
+  mailpit:
+    environment:
+      MP_UI_AUTH: ""

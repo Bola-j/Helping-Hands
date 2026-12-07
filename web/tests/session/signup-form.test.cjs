@@ -64,3 +64,44 @@ test('server weak-password validation is attached to the password field', async 
   assert.equal(mounted.form.result, null);
   await React.act(async () => mounted.view.unmount());
 });
+
+test('Identity signup errors are shown on their matching fields', async () => {
+  const mounted = await mount(async () => {
+    const response = Response.json({ Errors: [
+      { Code: 'PasswordTooShort', Description: 'Password is too short.' },
+      { Code: 'DuplicateEmail', Description: 'Email is already registered.' },
+    ] }, { status: 400 });
+    throw new ApiError('invalid', 400, response);
+  });
+  await enterValidValues(mounted.form);
+  await React.act(async () => mounted.form.onSubmit(submitEvent()));
+
+  assert.equal(mounted.form.errors.password, 'Password is too short.');
+  assert.equal(mounted.form.errors.email, 'Email is already registered.');
+  await React.act(async () => mounted.view.unmount());
+});
+
+test('registration validation is shown directly in the form alert', async () => {
+  const mounted = await mount(async () => {
+    const response = Response.json({ errors: { registration: ['Email is already registered.'] } }, { status: 400 });
+    throw new ApiError('invalid', 400, response);
+  });
+  await enterValidValues(mounted.form);
+  await React.act(async () => mounted.form.onSubmit(submitEvent()));
+
+  assert.equal(mounted.form.formError, 'Email is already registered.');
+  await React.act(async () => mounted.view.unmount());
+});
+
+test('duplicate email from registration validation is attached to the email field', async () => {
+  const mounted = await mount(async () => {
+    const response = Response.json({ errors: { DuplicateEmail: ['Email is already registered.'] } }, { status: 400 });
+    throw new ApiError('invalid', 400, response);
+  });
+  await enterValidValues(mounted.form);
+  await React.act(async () => mounted.form.onSubmit(submitEvent()));
+
+  assert.equal(mounted.form.errors.email, 'Email is already registered.');
+  assert.equal(mounted.form.formError, 'Check the fields below and try again.');
+  await React.act(async () => mounted.view.unmount());
+});

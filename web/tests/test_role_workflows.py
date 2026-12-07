@@ -207,6 +207,34 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
                     self.assertFalse(any(item["path"] == "/api/v1/catalog/current" for item in api.calls))
                 context.close()
 
+    def test_core_workflows_reflow_without_horizontal_overflow(self):
+        scenarios = [
+            (BENEFICIARY, "/requests/new", "Request support"),
+            (BENEFICIARY, "/requests/progress", "Your request progress"),
+            (CHARITY, "/charity/application", "Your application"),
+            (CHARITY, "/charity/services", "Services and capacity"),
+            (CHARITY, "/charity/referrals", "Assigned referrals"),
+            (COORDINATOR, "/coordinator/requests", "Assistance requests"),
+            (COORDINATOR, "/coordinator/matching", "Match and refer"),
+            (COORDINATOR, "/coordinator/follow-up", "Follow-up and closure"),
+            (COORDINATOR, "/coordinator/standards", "Services and standards"),
+            (COORDINATOR, "/coordinator/applications", "Charity applications"),
+        ]
+        for width, height in ((320, 740), (375, 812), (768, 1024), (1280, 800)):
+            for user, path, heading in scenarios:
+                with self.subTest(width=width, path=path):
+                    context = self.browser.new_context(viewport={"width": width, "height": height},
+                                                       is_mobile=width < 600, has_touch=width < 600)
+                    page = context.new_page()
+                    page.route("**/api/v1/**", BrowserApi(user).handle)
+                    page.goto(self.base + path, wait_until="networkidle")
+                    expect(page.get_by_role("heading", name=heading)).to_be_visible()
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                    short_targets = page.locator("[aria-label='Workspace services'] a").evaluate_all(
+                        "links => links.filter(link => link.getBoundingClientRect().height < 44).map(link => link.textContent)")
+                    self.assertEqual(short_targets, [])
+                    context.close()
+
     def test_unavailable_session_and_api_forbidden_states(self):
         unavailable = BrowserApi()
         unavailable.unavailable.add("/api/v1/auth/me")

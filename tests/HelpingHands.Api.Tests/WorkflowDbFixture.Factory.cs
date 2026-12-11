@@ -14,10 +14,10 @@ public sealed partial class WorkflowDbFixture
             builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["ConnectionStrings:HelpingHands"] = connection,
-                ["EvidenceStorage:ServiceUrl"] = "http://127.0.0.1:1",
-                ["EvidenceStorage:Bucket"] = "workflow-test",
-                ["EvidenceStorage:AccessKey"] = "fictional",
-                ["EvidenceStorage:SecretKey"] = "fictional",
+                ["EvidenceStorage:ServiceUrl"] = Environment.GetEnvironmentVariable("P1_TEST_S3_URL") ?? "http://127.0.0.1:1",
+                ["EvidenceStorage:Bucket"] = Environment.GetEnvironmentVariable("P1_TEST_S3_BUCKET") ?? "workflow-test",
+                ["EvidenceStorage:AccessKey"] = Environment.GetEnvironmentVariable("P1_TEST_S3_ACCESS_KEY") ?? "fictional",
+                ["EvidenceStorage:SecretKey"] = Environment.GetEnvironmentVariable("P1_TEST_S3_SECRET_KEY") ?? "fictional",
                 ["RateLimiting:AuthPermitLimit"] = "1000"
             }));
         });

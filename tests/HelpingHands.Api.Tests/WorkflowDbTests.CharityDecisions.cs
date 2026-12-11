@@ -42,14 +42,20 @@ public sealed partial class WorkflowDbTests
     }
 
     [Fact]
-    public async Task CharityApproval_RequiresRegistrationInformationOrDocument()
+    public async Task CharityApproval_RequiresUploadedSupportingDocumentEvenWithRegistrationInformation()
     {
         using var applicant = await fixture.LoginAsync("RecipientRepresentative");
         using var coordinator = await fixture.LoginAsync("Coordinator");
         using var response = await WorkflowDbFixture.PostAsync(applicant, "/api/v1/recipients", new
-        { DisplayName = "Fictional", ContactDetails = "Fictional", RegistrationInformation = (string?)null });
+        { DisplayName = "Fictional", ContactDetails = "Fictional", RegistrationInformation = "Fictional registration note, not a supporting document." });
         var charity = await WorkflowDbFixture.JsonAsync(response, HttpStatusCode.Created);
-        using var decision = await DecideAsync(coordinator, charity.GetProperty("id").GetGuid(), charity.GetProperty("version").GetGuid(), "Approved", null);
+        var id = charity.GetProperty("id").GetGuid();
+        using var decision = await DecideAsync(coordinator, id, charity.GetProperty("version").GetGuid(), "Approved", null);
         Assert.Equal(HttpStatusCode.BadRequest, decision.StatusCode);
+        using var detailResponse = await applicant.GetAsync($"/api/v1/recipients/{id}");
+        var detail = await WorkflowDbFixture.JsonAsync(detailResponse, HttpStatusCode.OK);
+        Assert.Equal("Pending", detail.GetProperty("approvalStatus").GetString());
+        Assert.False(detail.GetProperty("active").GetBoolean());
+        Assert.Empty(detail.GetProperty("decisions").EnumerateArray());
     }
 }

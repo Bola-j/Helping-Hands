@@ -4,6 +4,8 @@
 
 **Initial review snapshot:** 1 December 2026. Source inspection was performed in the current checkout. The then-current runtime status and subsequent isolated run are preserved in the [dated browser test record](phase1-web-test-record-2026-12-01.md#continuation-isolated-phase-1-web-and-reminder-run). **Completion update:** 2 December 2026. The owner reports that the remaining manual and automated acceptance scenarios listed in this checklist have since been exercised and validated. Per-run artifacts were not supplied with this update; see the completion statement in the dated record.
 
+The remaining administrative closure, evidence reconciliation and feedback review are sequenced in the [Phase 1 closure and Phase 2 delivery plan](phase1-closure-and-phase2-plan.md). A–D acceptance completion is reported; it does not by itself close every open issue or resolve documentation follow-up.
+
 ## Scope boundary
 
 Phase 1 has two client deliverables with different coverage:

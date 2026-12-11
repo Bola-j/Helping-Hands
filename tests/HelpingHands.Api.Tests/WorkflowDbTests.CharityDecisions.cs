@@ -32,6 +32,7 @@ public sealed partial class WorkflowDbTests
         var charity = await WorkflowDbFixture.RecipientAsync(applicant);
         var id = charity.GetProperty("id").GetGuid();
         var version = charity.GetProperty("version").GetGuid();
+        await EvidenceFlowFixture.UploadApplicationAsync(applicant, id);
         var responses = await Task.WhenAll(DecideAsync(coordinator, id, version, "Approved", null),
             DecideAsync(admin, id, version, "Rejected", "Fictional reason"));
         try { Assert.Equal(new[] { HttpStatusCode.OK, HttpStatusCode.Conflict }, responses.Select(x => x.StatusCode).Order().ToArray()); }

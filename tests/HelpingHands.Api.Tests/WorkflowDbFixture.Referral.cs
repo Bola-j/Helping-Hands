@@ -12,7 +12,7 @@ public sealed partial class WorkflowDbFixture
         HttpClient applicant, HttpClient admin, HttpClient coordinator, HttpClient beneficiary)
     {
         var charity = await RecipientAsync(applicant);
-        await ApproveAsync(admin, charity);
+        await ApproveAsync(admin, charity, applicant);
         var profile = await BeneficiaryAsync(beneficiary);
         var request = await RequestAsync(beneficiary, profile.GetProperty("id").GetGuid());
         return (charity, await AcceptAsync(coordinator, request));

@@ -32,7 +32,7 @@ public static partial class DemoEndpoints
         if (recipient is null) return Results.NotFound();
         if (recipient.Version != input.Version || recipient.ApprovalStatus != "Pending") return Conflict("Application changed or is no longer pending.");
         var charity = await database.Charities.SingleAsync(item => item.RecipientId == id, cancellationToken);
-        if (input.Decision == "Approved" && string.IsNullOrWhiteSpace(charity.RegistrationInformation) && !await database.ApplicationAttachments.AnyAsync(item => item.RecipientId == id, cancellationToken)) return Bad("Registration information or an attachment is required.");
+        if (input.Decision == "Approved" && !await database.ApplicationAttachments.AnyAsync(item => item.RecipientId == id, cancellationToken)) return Bad("An uploaded supporting document is required for approval.");
         recipient.ApprovalStatus = input.Decision;
         recipient.Active = input.Decision == "Approved";
         recipient.Version = Guid.NewGuid();

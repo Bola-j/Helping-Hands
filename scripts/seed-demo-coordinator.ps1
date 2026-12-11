@@ -39,7 +39,7 @@ try {
     }
 
     Set-ProcessSetting 'ASPNETCORE_ENVIRONMENT' 'Development'
-    Set-ProcessSetting 'DemoSeed__CoordinatorEmail' 'coordinator@example.test'
+    Set-ProcessSetting 'DemoSeed__CoordinatorEmail' 'coordinator@hh.org'
     $coordinatorPassword = [Environment]::GetEnvironmentVariable('DemoSeed__CoordinatorPassword', 'Process')
     if ([string]::IsNullOrWhiteSpace($coordinatorPassword)) {
         $credentialFile = Join-Path $PSScriptRoot '../.local/demo-coordinator-credentials.txt'

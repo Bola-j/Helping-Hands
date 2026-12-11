@@ -63,7 +63,7 @@ public sealed partial class WorkflowDbTests
         var adminClient = CreateHttpsClient(customFactory);
         Assert.Equal(HttpStatusCode.NoContent,
             (await WorkflowDbFixture.LoginRegisteredAsync(adminClient, fixture.Emails["Administrator"], fixture.Password)).StatusCode);
-        await WorkflowDbFixture.ApproveAsync(adminClient, charity);
+        await WorkflowDbFixture.ApproveAsync(adminClient, charity, repClient);
 
         // Login as Coordinator
         var coordinatorClient = CreateHttpsClient(customFactory);

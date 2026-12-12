@@ -5,9 +5,10 @@ namespace HelpingHands.Api.Tests;
 
 public sealed partial class WorkflowDbFixture
 {
-    public static async Task<JsonElement> ApproveAsync(HttpClient admin, JsonElement recipient)
+    public static async Task<JsonElement> ApproveAsync(HttpClient admin, JsonElement recipient, HttpClient applicant)
     {
         var id = recipient.GetProperty("id").GetGuid();
+        await EvidenceFlowFixture.UploadApplicationAsync(applicant, id);
         using var response = await PostAsync(admin, $"/api/v1/recipients/{id}/decisions", new
         { Decision = "Approved", Reason = (string?)null, Version = recipient.GetProperty("version").GetGuid() });
         return await JsonAsync(response, HttpStatusCode.OK);

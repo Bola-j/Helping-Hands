@@ -35,7 +35,7 @@ public sealed partial class WorkflowDbTests
         Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
         var charity = await WorkflowDbFixture.RecipientAsync(representative);
         using var administrator = await fixture.LoginAsync("Administrator");
-        await WorkflowDbFixture.ApproveAsync(administrator, charity);
+        await WorkflowDbFixture.ApproveAsync(administrator, charity, representative);
         var charityId = charity.GetProperty("id").GetGuid();
         database.CharityServices.Add(new CharityService
         { CharityId = charityId, ServiceVersionId = service.Id, StandardVersionId = standard.Id });

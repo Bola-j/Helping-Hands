@@ -1,16 +1,18 @@
 # Helping Hands Mobile App — Scrum Plan, Product Requirements, and GitHub Issue Samples
 
-**Status:** Proposed mobile-sector plan for discussion with the project leader and team. It does not create or assign GitHub issues or represent approved assignments.
+**Status:** Planning companion for the live Phase 1/Phase 2 backlogs. Phase 2 includes third-party requester workflows in Flutter (#142), beneficiary multi-need and progress/history (#146–#147), mobile CI/builds (#145), accessibility/RTL (#158), requirements/models (#159), and applying the agreed brand identity across Flutter (#211). Current assignments and milestones live in GitHub Project #5; refine estimates and dates with the team.
+
+For cross-client Phase 1 closure, Phase 2 sequencing, delivery gates and open team decisions, see the [consolidated closure and Phase 2 plan](phase1-closure-and-phase2-plan.md). The mobile tickets below remain subject to team refinement and live Project #5 scheduling.
 
 ## 1. Product summary
 
 ### Product vision
 
-Give beneficiaries a clear, private mobile way to request assistance and follow the status of their own requests.
+Give beneficiaries and third-party requesters a clear, private mobile way to request assistance and follow only the requests they are authorized to submit or view.
 
 ### Mobile app boundary
 
-The Flutter app is for **beneficiaries only** and targets **both Android and iOS**. Charity representatives, coordinators, administrators, donors, and contributors are outside the mobile app's role scope. Their workflows remain in the wider Helping Hands product and existing web/API work.
+The Flutter app targets **both Android and iOS**. Beneficiary account and single-need flows are Phase 1. Phase 2 adds third-party requester workflows alongside beneficiary multi-need intake and progress/history. Charity capacity, referral and outcome workflows remain on the web. Coordinator and administrator workflows remain on the web; donors and contributors are outside the mobile scope.
 
 The mobile app is an additional client of the shared Helping Hands API. It does not replace the current Expo/React Native Web client, change API ownership, or add a second implementation of backend business rules.
 
@@ -21,6 +23,7 @@ Helping Hands records and coordinates assistance; charities or contributors arra
 | User | Need | Mobile value |
 |---|---|---|
 | Beneficiary | Request assistance and understand what is happening with their own request | Submit a request, keep its reference, see status/progress, and receive clear explanations of required actions or errors |
+| Third-party requester | Submit a request for another person and follow only requests they submitted | Confirm authority and necessary sharing, receive a reference, and track their submitted request without exposing unrelated beneficiary information |
 
 ### Product goals
 
@@ -33,7 +36,8 @@ Helping Hands records and coordinates assistance; charities or contributors arra
 ### Out of scope
 
 - Charity, coordinator, administrator, donor, or contributor screens.
-- Third-party/on-behalf-of intake, public browsing of requests, payment, aid custody/delivery, or charity inventory/accounting.
+- Public browsing of requests, payment, aid custody/delivery, or charity inventory/accounting.
+- Third-party intake before Phase 2; Phase 2 scope is tracked by issue #142.
 - Offline writes or a claim that a request succeeded when the API response is unknown.
 - Backend/database changes inside a Flutter feature. Raise API gaps as separate dependencies for the API owner and team to plan.
 
@@ -53,6 +57,7 @@ All requirements below are proposed and should be traced into the team's product
 | MPR-08 | Safe failure handling | Both | Validation, unauthorized access, expired sessions, conflicts, timeouts, and unavailable API responses are shown clearly. An uncertain write is not automatically resubmitted as if it had never happened. |
 | MPR-09 | Accessible mobile interaction | Both | Core flows support screen readers, clear labels, sufficient contrast, text scaling, keyboard navigation where applicable, and touch-sized controls. |
 | MPR-10 | Cross-platform behavior | Both | The agreed core flows work on Android and iOS. Platform-specific limitations are documented and tested on available devices/simulators. |
+| MPR-11 | Third-party requester workflow | 2 | A requester submits and follows only requests they created for another person, confirms authority and necessary sharing, sees safe validation/status, and cannot access unrelated records or private evidence. |
 
 Use fictional people, accounts, requests, and attachments in demonstrations and automated tests. Do not include sensitive beneficiary data in logs, analytics, screenshots, crash reports, or local caches.
 
@@ -93,7 +98,7 @@ This is a proposed structure, not an implemented project. Avoid adding layers or
 
 ### 3.3 Visual design and tone
 
-Carry the existing web app's calm, clear visual language into native layouts; adapt it for small screens rather than copying desktop page layouts.
+Apply the latest agreed Helping Hands brand identity from its approved source; adapt it for native layouts rather than copying desktop page layouts. [#211](https://github.com/Bola-j/Helping-Hands/issues/211) tracks the logo, palette, typography/fonts, iconography, components, app icon and splash/loading treatment. The values below describe the current mobile theme and are a comparison baseline, not a substitute for the approved brand source.
 
 | Token | Existing web value | Proposed mobile use |
 |---|---|---|
@@ -156,14 +161,17 @@ If the complete beneficiary flow works on only one platform, Phase 1's cross-pla
 
 ### Phase 2 — Comprehensive engineering, Agile, and DevOps
 
-**Sprint goal:** deliver at least two complete beneficiary features through feature-first branches, comprehensive tests, system models/specification, automated CI/CD, and live distribution/deployment evidence for Android and iOS.
+**Sprint goal:** after the web UI/UX redesign is approved as the Phase 2 entry gate, deliver the agreed beneficiary and third-party requester features through feature-first branches, apply the approved web design, and provide comprehensive tests, system models/specification, automated CI/CD, and release/distribution evidence for Android and iOS.
 
-**Required feature-first rule:** one dedicated branch per feature; complete and verify the feature; open a linked PR for team review; merge into main only after required review and checks. The student must personally implement at least two features. The two proposed mobile features are MOB-P2-F1 and MOB-P2-F2.
+**Required feature-first rule:** one dedicated branch per feature; complete and verify the feature; open a linked PR for team review; merge into main only after required review and checks. The student must personally implement at least two features. Candidate Flutter features are MOB-P2-F1, MOB-P2-F2 and MOB-P2-F3; the redesign is a separate web planning/delivery dependency.
 
 **Phase 2 backlog candidates:**
 
 - Feature 1: catalog-based multi-need request composer.
 - Feature 2: beneficiary request details, progress, and history.
+- Feature 3: third-party requester submission and own-submission follow-up, tracked by #142.
+- Brand update: apply the current approved identity across mobile logo/wordmark, fonts, colors, icons and app launch assets in #211.
+- Phase 2 entry prerequisite: approve the new web UI/UX redesign in [#209](https://github.com/Bola-j/Helping-Hands/issues/209) before starting Phase 2; implement the approved redesign under [#210](https://github.com/Bola-j/Helping-Hands/issues/210). Responsive issue #141 does not replace this redesign.
 - Supporting issues: full test suite, requirements/UML models, Android+iOS CI builds, release/distribution, and final rehearsal.
 
 **Relative iterations (dates set with the project team):**
@@ -183,7 +191,7 @@ A mobile issue is Done when its acceptance criteria are demonstrated; the implem
 
 ## 5. Sample technical GitHub issues
 
-The items below are **issue drafts** with proposed keys for discussion. They have no GitHub issue numbers, assignees, estimates, or due dates yet. Link them to the existing requirements and shared project backlog only after the team accepts the plan.
+The feature outlines below are acceptance references for the mobile workstreams. Phase 1 tickets #139, #140 and #151–#157 are tracked in Project #4. Phase 2 feature outlines map to live issues #142 and #146–#147; supporting work maps to #145 and #158–#159, plus brand alignment #211. Current issue descriptions, labels, assignments and milestones on GitHub are authoritative. Estimates and due dates remain unset pending team refinement.
 
 ### Phase 1 issue drafts
 
@@ -259,9 +267,9 @@ The items below are **issue drafts** with proposed keys for discussion. They hav
 - The student's own code contribution is visible in commits and linked feature branch/PR evidence.
 - Review note states what was demonstrated, actual checks, platform/device coverage, limitations, and follow-up work.
 
-### Phase 2 feature issue drafts
+### Phase 2 feature issue references
 
-#### MOB-P2-F1 — Build catalog-based multi-need request composer
+#### MOB-P2-F1 — Build catalog-based multi-need request composer (#146)
 
 **Type:** Feature · **Priority:** High · **Estimate/owner/due date:** team to set · **Dedicated branch:** `phase2/mobile-multi-need-intake` · **Dependencies:** MOB-P1-04, verified catalog and multi-need API contracts.
 
@@ -275,7 +283,7 @@ The items below are **issue drafts** with proposed keys for discussion. They hav
 - Unit/widget/API-contract tests cover the normal and failure paths; only the beneficiary's own request is shown.
 - Feature is complete and reviewed on its dedicated branch before merging.
 
-#### MOB-P2-F2 — Show beneficiary request progress and history
+#### MOB-P2-F2 — Show beneficiary request progress and history (#147)
 
 **Type:** Feature · **Priority:** High · **Estimate/owner/due date:** team to set · **Dedicated branch:** `phase2/mobile-request-progress` · **Dependencies:** MOB-P1-04, verified progress/history projections.
 
@@ -289,49 +297,46 @@ The items below are **issue drafts** with proposed keys for discussion. They hav
 - Unit/widget/integration tests cover successful and denied/unavailable access.
 - Feature is complete and reviewed on its dedicated branch before merging.
 
-### Phase 2 supporting issue drafts
+#### MOB-P2-F3 — Support third-party requester workflows (#142)
 
-#### MOB-P2-03 — Complete mobile test suite for core beneficiary workflows
+**Type:** Feature · **Priority:** High · **Estimate/owner/due date:** team to set · **Dedicated branch:** team to set · **Dependencies:** approved third-party requirements, requester API contract, and any required backend authorization work.
 
-**Type:** Quality · **Dependencies:** MOB-P2-F1 and MOB-P2-F2.
+**Description:** Let a requester submit an assistance request on behalf of another person and follow only requests they submitted, without exposing unrelated beneficiary information.
 
-Acceptance: unit, widget, and safe integration tests cover authentication/session, single and multi-need requests, progress/history, validation, ownership, failure states, and accessibility-relevant semantics. Test layers and any unverified cases are documented.
+**Acceptance criteria:**
+- Third-party requester access is distinct from beneficiary self-service and follows the approved API contract.
+- Requester confirms authority and necessary sharing before submission and can follow only requests they submitted.
+- Unrelated beneficiary details and private evidence are not exposed.
+- Validation, session expiry, denied/unrelated-record access, API conflict and unavailable-service states are clear and never presented as success.
+- Tests cover submission and ownership/authorization failures using isolated fictional data.
+- Missing backend capability is tracked separately with explicit authorization criteria before the mobile feature depends on it.
+- Feature is complete and reviewed on its dedicated branch before merging.
 
-#### MOB-P2-04 — Add mobile requirements and UML/system models
+### Phase 2 supporting issue references
 
-**Type:** Documentation/design · **Dependencies:** agreed feature behavior.
+#### Flutter CI, tests and release evidence (#145)
 
-Acceptance: mobile stories and functional/non-functional requirements trace to the shared PRD/SRS; deliver/use current use-case, request sequence, component/deployment, and relevant class/domain models; diagrams match implemented behavior and retain broader product roles outside Flutter.
+Cover the beneficiary and third-party requester flows, important failure paths, configured Android/iOS checks, safe release configuration, and actual build/distribution evidence. Record platform gaps rather than implying untested coverage.
 
-#### MOB-P2-05 — Build cross-platform CI pipeline
+#### Accessibility and Arabic/RTL review (#158)
 
-**Type:** CI/CD · **Dependencies:** MOB-P1-05.
+Review core mobile screens for screen-reader labels, contrast, text scaling, touch use and English/Arabic direction/layout. Record actual platform coverage and unsupported behavior.
 
-Acceptance: GitHub Actions runs analysis, tests, and Android build; iOS build runs on macOS where available; release signing secrets are not committed; build artifacts and failure results are retained/linked according to team policy.
+#### Mobile requirements and system models (#159)
 
-#### MOB-P2-06 — Release Flutter app for Android and iOS
-
-**Type:** Deployment/release · **Dependencies:** MOB-P2-03, MOB-P2-05, live API deployment and approved signing/distribution access.
-
-Acceptance: release artifacts are produced for Android and iOS with version information; app connects to the approved live API using production-safe configuration; a real distribution path is demonstrated and documented (for example, Play internal testing and TestFlight if the team has required accounts). Confirm with the instructor whether beta distribution satisfies the course's mandatory live-deployment criterion. Do not claim app-store publication without an approved release and successful store process.
-
-#### MOB-P2-07 — Rehearse final mobile demo and record sprint outcomes
-
-**Type:** Release readiness · **Dependencies:** features, test suite, models, CI, and distribution issues.
-
-Acceptance: run the agreed Android/iOS demo path with fictional accounts; show Project/Issues, feature branches/PR reviews, CI, test evidence, models/specifications, and distribution; record actual results, feedback, and unresolved gaps in repository meeting notes after team approval.
+Trace beneficiary and third-party requester flows to shared requirements and API projections. Keep use-case, sequence, component/deployment and relevant domain models consistent with implemented behavior; identify missing API capabilities separately.
 
 ## 6. Dependencies and open decisions
 
 | Decision/dependency | Proposed handling |
 |---|---|
 | Flutter SDK and package choices | Agree versions/dependencies during refinement; prefer the smallest set needed and document why each nonstandard dependency is used. |
-| Native cookie + antiforgery support | Treat MOB-P1-02 as an early blocking spike for both platforms. Escalate API-origin/config changes to backend owner. |
-| Arabic and right-to-left support | Confirm whether required for course evaluation; if required, include localization and RTL acceptance early, not as a final cosmetic task. |
+| Native cookie + antiforgery support | MOB-P1-02 was the Phase 1 native session spike. Recheck its evidence when changing API origins or deployment; track any backend contract change separately. |
+| Arabic and right-to-left support | Included in Phase 2 review issue #158; agree Arabic content review and record the actual device/simulator coverage. |
 | Android/iOS test availability | Identify real devices/simulators and CI runner limits. Record tested platform versions; do not imply parity without evidence. |
 | Live deployment definition | Confirm API hosting plus mobile beta distribution vs app-store release. Obtain signing/accounts through the team; never put secrets in the repository. |
-| Estimates, assignees, milestone dates | Set jointly on the existing GitHub Project. Do not treat this draft as an assignment or commitment. |
-| Existing React Native Web scope | Flutter is an additional mobile client. Coordinate shared user flow/API behavior with web owners to avoid incompatible terminology/contracts. |
+| Estimates and target dates | Refine jointly on Project #5; no calendar commitments are set in this plan. Current assignees, labels, statuses and milestones on the live board are authoritative. |
+| Shared API dependencies | Confirm authorization projections and contracts for beneficiary and third-party requester workflows; track required backend changes separately from Flutter implementation. |
 
 ## 7. Project references
 
@@ -342,9 +347,12 @@ Acceptance: run the agreed Android/iOS demo path with fictional accounts; show P
 - [Full-app Scrum roadmap](https://github.com/Bola-j/Helping-Hands/blob/main/docs/scrum-roadmap.md)
 - [API v1 plan](https://github.com/Bola-j/Helping-Hands/blob/main/docs/api-v1-plan.md)
 - [API demo walkthrough](https://github.com/Bola-j/Helping-Hands/blob/main/docs/api-demo-walkthrough.md)
-- [Current web theme tokens](https://github.com/Bola-j/Helping-Hands/blob/main/web/src/components/styles.ts)
+- [Current Flutter color tokens](../mobile/lib/core/theme/app_colors.dart)
+- [Current Flutter text theme](../mobile/lib/core/theme/app_theme.dart)
+- [Current Flutter logo/icon asset](../mobile/assets/icons/helping-hands.svg)
 - [Phase 1 GitHub Project](https://github.com/users/Bola-j/projects/4)
+- [Phase 2 GitHub Project](https://github.com/users/Bola-j/projects/5)
 
 ## 8. Handoff
 
-This draft is for the mobile contributor and project leader to brainstorm and refine. Once accepted by the team, merge its workstream into the master Scrum backlog, add approved issues and estimates to GitHub Projects, confirm requirements/API dependencies, and record the agreed milestone/sprint schedule. No GitHub issue or assignment has been created from this plan. This file remains an uncommitted local change; no commit, push, PR, or deployment was performed.
+Use this plan alongside the live GitHub issues and Project #5. The approved Phase 2 mobile scope and milestone mapping are tracked there; confirm any further changes with the team, refine estimates and dates, and record the agreed sprint schedule. This document is a local planning reference; no commit, push, PR, or deployment was performed.

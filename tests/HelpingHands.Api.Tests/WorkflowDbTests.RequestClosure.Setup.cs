@@ -13,7 +13,7 @@ public sealed partial class WorkflowDbTests
         using var applicant = await fixture.LoginAsync("RecipientRepresentative");
         using var admin = await fixture.LoginAsync("Administrator");
         var charity = await WorkflowDbFixture.RecipientAsync(applicant);
-        await WorkflowDbFixture.ApproveAsync(admin, charity);
+        await WorkflowDbFixture.ApproveAsync(admin, charity, applicant);
         request.Status = "Open";
         request.Version = Guid.NewGuid();
         var needs = await CreateClosureNeedsAsync(database, request);

@@ -18,11 +18,11 @@ public sealed partial class WorkflowDbTests(WorkflowDbFixture fixture) : IClassF
         var id = charity.GetProperty("id").GetGuid();
         using var hidden = await unrelated.GetAsync($"/api/v1/recipients/{id}");
         Assert.Equal(HttpStatusCode.NotFound, hidden.StatusCode);
-        var approved = await WorkflowDbFixture.ApproveAsync(coordinator, charity);
+        var approved = await WorkflowDbFixture.ApproveAsync(coordinator, charity, applicant);
         Assert.Equal("Approved", approved.GetProperty("approvalStatus").GetString());
         Assert.True(approved.GetProperty("active").GetBoolean());
         var secondCharity = await WorkflowDbFixture.RecipientAsync(applicant);
-        var adminApproved = await WorkflowDbFixture.ApproveAsync(admin, secondCharity);
+        var adminApproved = await WorkflowDbFixture.ApproveAsync(admin, secondCharity, applicant);
         Assert.Equal("Approved", adminApproved.GetProperty("approvalStatus").GetString());
         using var exact = await admin.GetAsync("/api/v1/recipients?reference=" + charity.GetProperty("reference").GetString());
         var matches = await exact.Content.ReadFromJsonAsync<JsonElement>();

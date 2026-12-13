@@ -53,12 +53,12 @@ class _LanguageSwitch extends StatelessWidget {
       label: AppLocalizations.of(context).switchLanguage,
       child: Material(
         color: AppColors.white,
-        shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
+        shape: const StadiumBorder(side: BorderSide(color: AppColors.line)),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: () => context.read<LocaleCubit>().select(nextLocale),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: SizedBox(
               height: 40,
               child: Row(
@@ -68,15 +68,12 @@ class _LanguageSwitch extends StatelessWidget {
                   Text(
                     AppLocalizations.of(context).switchLanguage,
                     style: const TextStyle(
-                      color: AppColors.navy,
-                      fontFamily: 'Cabin',
+                      color: AppColors.ink,
+                      fontFamily: 'DMSans',
                       fontSize: 13,
                       height: 18 / 13,
                       letterSpacing: 0.2,
-                      fontVariations: [
-                        FontVariation('wght', 600),
-                        FontVariation('wdth', 75),
-                      ],
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -100,7 +97,7 @@ class _PhaseBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        color: AppColors.phaseBadge,
+        color: AppColors.peach,
         borderRadius: BorderRadius.all(Radius.circular(9999)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -112,15 +109,12 @@ class _PhaseBadge extends StatelessWidget {
             text,
             textAlign: TextAlign.right,
             style: const TextStyle(
-              color: AppColors.phaseText,
-              fontFamily: 'Cabin',
+              color: AppColors.ink,
+              fontFamily: 'DMSans',
               fontSize: 12,
               height: 16 / 12,
               letterSpacing: 0.2,
-              fontVariations: [
-                FontVariation('wght', 500),
-                FontVariation('wdth', 75),
-              ],
+              fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(width: 6),
@@ -128,7 +122,7 @@ class _PhaseBadge extends StatelessWidget {
             width: 8,
             height: 8,
             decoration: const BoxDecoration(
-              color: AppColors.teal,
+              color: AppColors.persimmon,
               shape: BoxShape.circle,
             ),
           ),

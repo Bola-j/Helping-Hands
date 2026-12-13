@@ -23,26 +23,26 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = variant == AppButtonVariant.primary;
-    final foreground = primary ? AppColors.white : AppColors.teal;
+    final foreground = primary ? AppColors.white : AppColors.action;
     return SizedBox(
       width: double.infinity,
       height: 48,
       child: OutlinedButton(
         onPressed: isEnabled && !isLoading ? onPressed : null,
         style: OutlinedButton.styleFrom(
-          backgroundColor: primary ? AppColors.teal : AppColors.white,
+          backgroundColor: primary ? AppColors.action : AppColors.white,
           foregroundColor: foreground,
           disabledBackgroundColor: primary
-              ? AppColors.teal.withValues(alpha: 0.55)
+              ? AppColors.action.withValues(alpha: 0.55)
               : AppColors.white,
           disabledForegroundColor: foreground.withValues(alpha: 0.65),
-          side: BorderSide(color: AppColors.teal, width: primary ? 0 : 1),
+          side: BorderSide(color: AppColors.action, width: primary ? 0 : 1),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(12)),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16),
           textStyle: const TextStyle(
-            fontFamily: 'Cabin',
+            fontFamily: 'DMSans',
             fontFamilyFallback: ['NotoSansArabic'],
             fontSize: 16,
             height: 24 / 16,

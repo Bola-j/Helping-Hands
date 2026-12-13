@@ -11,6 +11,15 @@ flutter pub get
 flutter run
 ```
 
+## Brand identity
+
+The approved Helping Hands identity is defined in
+[`../docs/references/helping-hands-brand-kit/brand-identity.md`](../docs/references/helping-hands-brand-kit/brand-identity.md).
+Flutter colors and typography are centralized in `lib/core/theme/`; the
+approved mark is in `assets/brand/`. Manrope and DM Sans use their OFL notices;
+Noto Sans Arabic remains the Arabic fallback. Source and license attribution is
+recorded in [`docs/brand-asset-attribution.md`](docs/brand-asset-attribution.md).
+
 Configure the API base URL for the target environment:
 
 ```sh
@@ -74,7 +83,7 @@ explicitly trusted, never against a shared or production service.
 - `lib/features/auth/`: beneficiary registration DTOs, API data source, repository, BLoC and Create Account screen, alongside the session contract and API repository.
 - `lib/features/requests/`: typed request summaries, cursor-aware API repository/BLoC, Home and My Requests screens, and API-state rendering.
 - `lib/l10n/`: English and Arabic strings; Arabic uses RTL through Flutter localization.
-- `assets/icons/` and `assets/fonts/`: Figma-exported SVG assets and the Figma typography families, with their licenses.
+- `assets/brand/`, `assets/icons/`, and `assets/fonts/`: approved Helping Hands brand assets, reusable interface icons, Manrope/DM Sans/Noto Sans Arabic fonts, and their license notices.
 
 The Welcome & Language, beneficiary Create Account, Sign In, Session Expired, Home, My Requests List, and Profile/Sign Out flows are implemented. Sign-in verifies the current user has the Beneficiary role before opening Home. Home and My Requests call `GET /api/v1/requests`; the API applies beneficiary authorization and returns an array plus optional `X-Next-Cursor`. The client requests 25 per page and distinguishes successful empty results from expired, denied, unavailable, and unexpected outcomes. Request status labels do not imply that aid was delivered. The API must be reachable over trusted HTTPS from the selected Android/iOS device. Never disable TLS verification or put credentials in source.
 

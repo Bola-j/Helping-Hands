@@ -519,4 +519,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noProfileForAccount =>
       'No single matching beneficiary profile was found.';
+
+  @override
+  String get multiNeedPhase => 'Phase 2 · Multiple needs';
+
+  @override
+  String get multiNeedTitle => 'Choose needs from the current catalog';
+
+  @override
+  String get multiNeedSubtitle =>
+      'Choose distinct standards. The catalog may change before you submit.';
+
+  @override
+  String get multiNeedCatalog => 'Catalog';
+
+  @override
+  String get multiNeedQuantities => 'Quantities';
+
+  @override
+  String get multiNeedReview => 'Review';
+
+  @override
+  String get multiNeedSelected => 'Selected needs';
+
+  @override
+  String get multiNeedQuantity => 'Quantity';
+
+  @override
+  String get multiNeedDescription => 'Request description';
+
+  @override
+  String get multiNeedDescriptionHint =>
+      'Share only what is needed to understand your request';
+
+  @override
+  String get multiNeedDescriptionRequired =>
+      'Add a short description before continuing.';
+
+  @override
+  String get multiNeedAdd => 'Add';
+
+  @override
+  String get multiNeedRemove => 'Remove';
+
+  @override
+  String get multiNeedContinue => 'Continue';
+
+  @override
+  String get multiNeedNoSelection => 'Select at least one catalog standard.';
+
+  @override
+  String get multiNeedInvalidLine =>
+      'Enter a positive quantity with up to three decimal places for each need.';
+
+  @override
+  String get multiNeedLimit => 'You can select up to 50 distinct needs.';
+
+  @override
+  String get multiNeedCatalogEmpty =>
+      'There are no current catalog choices available.';
+
+  @override
+  String get multiNeedCatalogUnavailable =>
+      'The current catalog is unavailable.';
+
+  @override
+  String get multiNeedCatalogStale =>
+      'A selected standard is no longer current. Refresh and choose its current version; your quantities are retained.';
+
+  @override
+  String get multiNeedRefreshCatalog => 'Refresh catalog';
+
+  @override
+  String get multiNeedConfirmAuthority =>
+      'I confirm I am authorized to submit this request for myself or my family.';
+
+  @override
+  String get multiNeedConfirmSharing =>
+      'I agree to share necessary request details with participating charities.';
+
+  @override
+  String get multiNeedSubmit => 'Submit request now';
+
+  @override
+  String get multiNeedConfirmationsRequired =>
+      'Confirm both statements before submitting.';
+
+  @override
+  String get multiNeedProgress => 'Submitting your request…';
+
+  @override
+  String get multiNeedWait =>
+      'Please wait while the service records your request.';
+
+  @override
+  String get multiNeedSuccess => 'Your request was submitted';
+
+  @override
+  String get multiNeedReference => 'Reference number';
+
+  @override
+  String get multiNeedStatus => 'Current status';
+
+  @override
+  String get multiNeedOutcomeUnknown =>
+      'We couldn\'t confirm the result. The request may have been recorded. Check My requests before trying again; this app will not resubmit automatically.';
+
+  @override
+  String get multiNeedFailure =>
+      'The request was not confirmed. Your selections remain available for review.';
+
+  @override
+  String get multiNeedDenied =>
+      'This account is not allowed to submit this request.';
+
+  @override
+  String get multiNeedProfileMissing =>
+      'We could not identify your beneficiary profile.';
+
+  @override
+  String get multiNeedUnavailable =>
+      'The service is unavailable. Check My requests before resubmitting.';
+
+  @override
+  String get multiNeedGoRequests => 'Check My requests';
+
+  @override
+  String get multiNeedTryAgain => 'Try again';
 }

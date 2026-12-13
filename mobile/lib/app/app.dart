@@ -30,6 +30,11 @@ import '../features/requests/application/single_need_submission_bloc.dart';
 import '../features/requests/presentation/single_need_request_page.dart';
 import '../features/requests/presentation/beneficiary_home_page.dart';
 import '../features/requests/presentation/my_requests_page.dart';
+import '../features/requests/application/multi_need_bloc.dart';
+import '../features/requests/data/multi_need_remote_data_source.dart';
+import '../features/requests/data/multi_need_repository_impl.dart';
+import '../features/requests/domain/multi_need_request.dart';
+import '../features/requests/presentation/multi_need_request_page.dart';
 import '../features/welcome/presentation/welcome_page.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'app_routes.dart';
@@ -69,6 +74,12 @@ class HelpingHandsApp extends StatelessWidget {
         RepositoryProvider<SingleNeedSubmissionRepository>(
           create: (context) => SingleNeedSubmissionRepositoryImpl(
             SingleNeedRemoteDataSource(context.read<Dio>()),
+            context.read<SessionRepository>(),
+          ),
+        ),
+        RepositoryProvider<MultiNeedRepository>(
+          create: (context) => MultiNeedRepositoryImpl(
+            MultiNeedRemoteDataSource(context.read<Dio>()),
             context.read<SessionRepository>(),
           ),
         ),
@@ -125,6 +136,17 @@ class HelpingHandsApp extends StatelessWidget {
                     context.read<SingleNeedSubmissionRepository>(),
                   ),
                   child: SingleNeedRequestPage(
+                    user: arguments.user,
+                    profileHint: arguments.profileHint,
+                  ),
+                );
+              },
+              AppRoutes.multiNeed: (context) {
+                final arguments = _homeArguments(context);
+                return BlocProvider(
+                  create: (context) =>
+                      MultiNeedBloc(context.read<MultiNeedRepository>()),
+                  child: MultiNeedRequestPage(
                     user: arguments.user,
                     profileHint: arguments.profileHint,
                   ),

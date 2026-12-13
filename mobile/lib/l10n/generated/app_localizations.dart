@@ -1015,6 +1015,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No single matching beneficiary profile was found.'**
   String get noProfileForAccount;
+
+  /// No description provided for @multiNeedPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase 2 · Multiple needs'**
+  String get multiNeedPhase;
+
+  /// No description provided for @multiNeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose needs from the current catalog'**
+  String get multiNeedTitle;
+
+  /// No description provided for @multiNeedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose distinct standards. The catalog may change before you submit.'**
+  String get multiNeedSubtitle;
+
+  /// No description provided for @multiNeedCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog'**
+  String get multiNeedCatalog;
+
+  /// No description provided for @multiNeedQuantities.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantities'**
+  String get multiNeedQuantities;
+
+  /// No description provided for @multiNeedReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get multiNeedReview;
+
+  /// No description provided for @multiNeedSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected needs'**
+  String get multiNeedSelected;
+
+  /// No description provided for @multiNeedQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get multiNeedQuantity;
+
+  /// No description provided for @multiNeedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Request description'**
+  String get multiNeedDescription;
+
+  /// No description provided for @multiNeedDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share only what is needed to understand your request'**
+  String get multiNeedDescriptionHint;
+
+  /// No description provided for @multiNeedDescriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short description before continuing.'**
+  String get multiNeedDescriptionRequired;
+
+  /// No description provided for @multiNeedAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get multiNeedAdd;
+
+  /// No description provided for @multiNeedRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get multiNeedRemove;
+
+  /// No description provided for @multiNeedContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get multiNeedContinue;
+
+  /// No description provided for @multiNeedNoSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one catalog standard.'**
+  String get multiNeedNoSelection;
+
+  /// No description provided for @multiNeedInvalidLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive quantity with up to three decimal places for each need.'**
+  String get multiNeedInvalidLine;
+
+  /// No description provided for @multiNeedLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can select up to 50 distinct needs.'**
+  String get multiNeedLimit;
+
+  /// No description provided for @multiNeedCatalogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no current catalog choices available.'**
+  String get multiNeedCatalogEmpty;
+
+  /// No description provided for @multiNeedCatalogUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The current catalog is unavailable.'**
+  String get multiNeedCatalogUnavailable;
+
+  /// No description provided for @multiNeedCatalogStale.
+  ///
+  /// In en, this message translates to:
+  /// **'A selected standard is no longer current. Refresh and choose its current version; your quantities are retained.'**
+  String get multiNeedCatalogStale;
+
+  /// No description provided for @multiNeedRefreshCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh catalog'**
+  String get multiNeedRefreshCatalog;
+
+  /// No description provided for @multiNeedConfirmAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm I am authorized to submit this request for myself or my family.'**
+  String get multiNeedConfirmAuthority;
+
+  /// No description provided for @multiNeedConfirmSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to share necessary request details with participating charities.'**
+  String get multiNeedConfirmSharing;
+
+  /// No description provided for @multiNeedSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit request now'**
+  String get multiNeedSubmit;
+
+  /// No description provided for @multiNeedConfirmationsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm both statements before submitting.'**
+  String get multiNeedConfirmationsRequired;
+
+  /// No description provided for @multiNeedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting your request…'**
+  String get multiNeedProgress;
+
+  /// No description provided for @multiNeedWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait while the service records your request.'**
+  String get multiNeedWait;
+
+  /// No description provided for @multiNeedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was submitted'**
+  String get multiNeedSuccess;
+
+  /// No description provided for @multiNeedReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference number'**
+  String get multiNeedReference;
+
+  /// No description provided for @multiNeedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Current status'**
+  String get multiNeedStatus;
+
+  /// No description provided for @multiNeedOutcomeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm the result. The request may have been recorded. Check My requests before trying again; this app will not resubmit automatically.'**
+  String get multiNeedOutcomeUnknown;
+
+  /// No description provided for @multiNeedFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not confirmed. Your selections remain available for review.'**
+  String get multiNeedFailure;
+
+  /// No description provided for @multiNeedDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not allowed to submit this request.'**
+  String get multiNeedDenied;
+
+  /// No description provided for @multiNeedProfileMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not identify your beneficiary profile.'**
+  String get multiNeedProfileMissing;
+
+  /// No description provided for @multiNeedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The service is unavailable. Check My requests before resubmitting.'**
+  String get multiNeedUnavailable;
+
+  /// No description provided for @multiNeedGoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Check My requests'**
+  String get multiNeedGoRequests;
+
+  /// No description provided for @multiNeedTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get multiNeedTryAgain;
 }
 
 class _AppLocalizationsDelegate

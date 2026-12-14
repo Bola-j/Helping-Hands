@@ -83,7 +83,7 @@ void main() {
 
     expect(repository.submitted.single.isFamily, isTrue);
     expect(repository.submitted.single.email, 'person@example.test');
-    expect(find.text('Beneficiary reference: BEN-00000001'), findsOneWidget);
+    expect(find.textContaining('BEN-00000001'), findsOneWidget);
     expect(
       find.textContaining('Continue to sign in with your email'),
       findsOneWidget,

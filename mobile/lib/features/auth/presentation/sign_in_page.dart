@@ -42,7 +42,7 @@ class _SignInPageState extends State<SignInPage> {
       body: SafeArea(
         child: Column(
           children: [
-            FlowScreenHeader(phaseLabel: strings.phaseSignIn),
+            const FlowScreenHeader(),
             Expanded(
               child: BlocListener<SessionBloc, SessionState>(
                 listenWhen: (_, state) =>
@@ -77,7 +77,7 @@ class _SignInPageState extends State<SignInPage> {
                       children: [
                         Text(
                           strings.signInTitle,
-                          textAlign: TextAlign.end,
+                          textAlign: TextAlign.start,
                           style: const TextStyle(
                             color: AppColors.navy,
                             fontSize: 24,
@@ -88,7 +88,7 @@ class _SignInPageState extends State<SignInPage> {
                         const SizedBox(height: 4),
                         Text(
                           strings.signInSubtitle,
-                          textAlign: TextAlign.end,
+                          textAlign: TextAlign.start,
                           style: const TextStyle(
                             color: AppColors.supportingText,
                             fontSize: 13,
@@ -114,6 +114,7 @@ class _SignInPageState extends State<SignInPage> {
                                     label: strings.email,
                                     labelAbove: true,
                                     keyboardType: TextInputType.emailAddress,
+                                    textDirection: TextDirection.ltr,
                                     textInputAction: TextInputAction.next,
                                     autofillHints: const [
                                       AutofillHints.username,
@@ -133,6 +134,7 @@ class _SignInPageState extends State<SignInPage> {
                                     enabled: state is! SessionSubmitting,
                                     label: strings.password,
                                     labelAbove: true,
+                                    textDirection: TextDirection.ltr,
                                     obscureText: !_passwordVisible,
                                     textInputAction: TextInputAction.done,
                                     autofillHints: const [
@@ -202,7 +204,7 @@ class _SignInPageState extends State<SignInPage> {
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 6,
                                 ),
-                                minimumSize: const Size(0, 40),
+                                minimumSize: const Size(0, 48),
                               ),
                               child: Text(strings.createBeneficiaryAccount),
                             ),
@@ -271,7 +273,7 @@ class _FieldLabel extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 4),
     child: Text(
       text,
-      textAlign: TextAlign.end,
+      textAlign: TextAlign.start,
       style: const TextStyle(
         color: AppColors.navy,
         fontSize: 13,

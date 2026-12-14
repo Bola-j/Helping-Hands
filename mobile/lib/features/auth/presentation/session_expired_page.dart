@@ -18,10 +18,7 @@ class SessionExpiredPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            FlowScreenHeader(
-              phaseLabel: strings.phaseSessionExpired,
-              showBack: false,
-            ),
+            const FlowScreenHeader(showBack: false),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),

@@ -76,42 +76,50 @@ class _LanguageOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderWidth = selected ? 2.0 : 1.0;
     return Semantics(
+      container: true,
       button: true,
       selected: selected,
       label: label,
-      child: AppCard(
-        padding: EdgeInsets.zero,
-        borderRadius: 12,
-        borderWidth: borderWidth,
-        selected: selected,
-        onTap: () => context.read<LocaleCubit>().select(Locale(languageCode)),
-        child: SizedBox(
-          height: 48,
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
+      child: ExcludeSemantics(
+        child: AppCard(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          borderRadius: 12,
+          borderWidth: borderWidth,
+          selected: selected,
+          onTap: () => context.read<LocaleCubit>().select(Locale(languageCode)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Center(
               child: Row(
                 textDirection: TextDirection.ltr,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    label,
-                    style: TextStyle(
-                      color: selected ? AppColors.ink : AppColors.ink,
-                      fontFamily: languageCode == 'ar'
-                          ? 'NotoSansArabic'
-                          : 'DMSans',
-                      fontFamilyFallback: languageCode == 'ar'
-                          ? const ['DMSans']
-                          : null,
-                      fontSize: 15,
-                      height: 20 / 15,
-                      fontWeight: FontWeight.w600,
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.ink,
+                        fontFamily: languageCode == 'ar'
+                            ? 'NotoSansArabic'
+                            : 'DMSans',
+                        fontFamilyFallback: languageCode == 'ar'
+                            ? const ['DMSans']
+                            : null,
+                        fontSize: 15,
+                        height: 20 / 15,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   if (selected) ...[
                     const SizedBox(width: 8),
-                    SvgPicture.asset('assets/icons/selected-check.svg'),
+                    SvgPicture.asset(
+                      'assets/icons/selected-check.svg',
+                      width: 16,
+                      height: 16,
+                      excludeFromSemantics: true,
+                    ),
                   ],
                 ],
               ),

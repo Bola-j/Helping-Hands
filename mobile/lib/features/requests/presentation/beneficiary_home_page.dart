@@ -5,11 +5,11 @@ import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_language_toggle.dart';
 import '../../../core/widgets/beneficiary_bottom_navigation.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/session_user.dart';
 import '../../auth/domain/beneficiary_profile_hint.dart';
-import '../../welcome/application/locale_cubit.dart';
 import '../application/requests_bloc.dart';
 import '../domain/beneficiary_request.dart';
 import '../domain/requests_failure.dart';
@@ -79,7 +79,6 @@ class _HomeHeader extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
     return SafeArea(
       bottom: false,
       child: Container(
@@ -92,24 +91,12 @@ class _HomeHeader extends StatelessWidget implements PreferredSizeWidget {
         child: Row(
           textDirection: TextDirection.ltr,
           children: [
-            TextButton(
-              onPressed: () => context.read<LocaleCubit>().select(
-                Locale(language == 'ar' ? 'en' : 'ar'),
-              ),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.navy,
-                side: const BorderSide(color: AppColors.border),
-                shape: const StadiumBorder(),
-                padding: const EdgeInsets.symmetric(horizontal: 13),
-                minimumSize: const Size(44, 40),
-              ),
-              child: Text(language == 'ar' ? 'AR' : 'EN'),
-            ),
+            const AppLanguageToggle(),
             const Spacer(),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     strings.beneficiaryGreeting,
@@ -231,13 +218,13 @@ class _NewRequestCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.phaseBadge,
+                color: AppColors.selectedSurface,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 strings.homeNewRequestLabel,
                 style: const TextStyle(
-                  color: AppColors.phaseText,
+                  color: AppColors.selectedText,
                   fontSize: 10,
                 ),
               ),
@@ -246,7 +233,7 @@ class _NewRequestCard extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             strings.homeQuestion,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.navy,
               fontSize: 20,
@@ -257,7 +244,7 @@ class _NewRequestCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             strings.homeQuestionBody,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.supportingText,
               fontSize: 13,
@@ -303,7 +290,7 @@ class _HomeEmptyRequestCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Column(
         children: [
-          const Icon(Icons.inbox_outlined, color: AppColors.teal),
+          const Icon(Icons.inbox_outlined, color: AppColors.teal, size: 28),
           const SizedBox(height: 8),
           Text(
             strings.requestEmptyTitle,
@@ -372,7 +359,7 @@ class _PrivacyNote extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.navy,
               fontSize: 12,

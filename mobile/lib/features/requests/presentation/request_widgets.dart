@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/localized_values.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -18,7 +19,8 @@ class RequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final currentLocale = Localizations.localeOf(context);
+    final locale = currentLocale.toLanguageTag();
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(16),
@@ -31,7 +33,8 @@ class RequestCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   request.reference,
-                  textAlign: TextAlign.end,
+                  textDirection: TextDirection.ltr,
+                  textAlign: ltrTextAlignForLocale(context),
                   style: const TextStyle(
                     color: AppColors.navy,
                     fontSize: 15,
@@ -48,7 +51,7 @@ class RequestCard extends StatelessWidget {
             _description(request),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.navy,
               fontSize: 15,
@@ -59,13 +62,15 @@ class RequestCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             strings.requestMetadata(
-              request.isMultiNeed ? 2 : 1,
-              request.isMultiNeed ? request.needs.length : 1,
+              localizedNumber(
+                request.needs.isNotEmpty ? request.needs.length : 1,
+                currentLocale,
+              ),
               request.createdAt == null
                   ? '—'
                   : DateFormat.yMMMMd(locale).format(request.createdAt!),
             ),
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.supportingText,
               fontSize: 13,
@@ -74,7 +79,7 @@ class RequestCard extends StatelessWidget {
           if (request.isMultiNeed && request.needs.isNotEmpty) ...[
             const SizedBox(height: 12),
             Wrap(
-              alignment: WrapAlignment.end,
+              alignment: WrapAlignment.start,
               spacing: 6,
               runSpacing: 6,
               children: request.needs
@@ -121,8 +126,8 @@ class RequestStatusBadge extends StatelessWidget {
     final (label, background, foreground, icon) = switch (status) {
       'Submitted' => (
         strings.requestStatusSubmitted,
-        AppColors.phaseBadge,
-        AppColors.phaseText,
+        AppColors.selectedSurface,
+        AppColors.selectedText,
         Icons.hourglass_bottom,
       ),
       'Open' => (
@@ -169,8 +174,8 @@ class RequestStatusBadge extends StatelessWidget {
       ),
       'PartiallyAccepted' => (
         strings.requestStatusPartiallyAccepted,
-        AppColors.phaseBadge,
-        AppColors.phaseText,
+        AppColors.selectedSurface,
+        AppColors.selectedText,
         Icons.timelapse,
       ),
       'Completed' => (
@@ -186,19 +191,25 @@ class RequestStatusBadge extends StatelessWidget {
         Icons.info_outline,
       ),
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 13, color: foreground),
-          const SizedBox(width: 4),
-          Text(label, style: TextStyle(color: foreground, fontSize: 11)),
-        ],
+    return Semantics(
+      container: true,
+      label: label,
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 14, color: foreground),
+              const SizedBox(width: 4),
+              Text(label, style: TextStyle(color: foreground, fontSize: 11)),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -266,7 +277,7 @@ class RequestsContent extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.inbox_outlined, color: AppColors.teal, size: 42),
+              const Icon(Icons.inbox_outlined, color: AppColors.teal, size: 32),
               const SizedBox(height: 12),
               Text(
                 strings.requestEmptyTitle,
@@ -324,7 +335,7 @@ class RequestsContent extends StatelessWidget {
                   ? Icons.lock_clock_outlined
                   : Icons.cloud_off_outlined,
               color: AppColors.supportingText,
-              size: 40,
+              size: 32,
             ),
             const SizedBox(height: 12),
             Text(

@@ -18,6 +18,17 @@ void main() {
       await tester.pumpWidget(_detailsApp(_FakeRepository(_progress)));
       await tester.pumpAndSettle();
 
+      final semantics = tester.ensureSemantics();
+      final progressSemantics = tester.getSemantics(
+        find.byType(LinearProgressIndicator).first,
+      );
+      expect(
+        progressSemantics.label,
+        contains('Accepted 50% of requested quantity'),
+      );
+      expect(progressSemantics.value, '50');
+      semantics.dispose();
+
       expect(find.text('REQ-2026-0042'), findsOneWidget);
       expect(find.text('Under review'), findsNWidgets(2));
       expect(find.text('Participant report'), findsOneWidget);

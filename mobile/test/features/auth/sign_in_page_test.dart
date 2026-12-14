@@ -43,7 +43,7 @@ void main() {
     expect(find.byKey(const ValueKey('sign-in-email')), findsOneWidget);
     expect(find.byKey(const ValueKey('sign-in-password')), findsOneWidget);
     expect(find.byKey(const ValueKey('sign-in-submit')), findsOneWidget);
-    expect(find.text('Phase 1 · Sign in'), findsOneWidget);
+    expect(find.textContaining('Phase'), findsNothing);
     expect(find.text('Email'), findsOneWidget);
     expect(find.text('Password'), findsOneWidget);
     expect(tester.takeException(), isNull);

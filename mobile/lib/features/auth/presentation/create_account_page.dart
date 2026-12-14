@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/localized_values.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -76,7 +77,10 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
             IconButton(
               tooltip: strings.back,
               onPressed: () => Navigator.maybePop(context),
-              icon: const Icon(Icons.arrow_back),
+              icon: Icon(
+                Icons.arrow_back,
+                textDirection: Directionality.of(context),
+              ),
               color: AppColors.navy,
             ),
             const SizedBox(width: 8),
@@ -123,6 +127,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
               enabled: !submitting,
               label: strings.email,
               keyboardType: TextInputType.emailAddress,
+              textDirection: TextDirection.ltr,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
               autocorrect: false,
@@ -134,6 +139,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
               controller: _passwordController,
               enabled: !submitting,
               label: strings.password,
+              textDirection: TextDirection.ltr,
               obscureText: !_isPasswordVisible,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.newPassword],
@@ -219,7 +225,10 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
     onTap: enabled ? () => setState(() => _isFamily = value) : null,
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
     borderRadius: 12,
-    child: Text(label, textAlign: TextAlign.center),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Center(child: Text(label, textAlign: TextAlign.center)),
+    ),
   );
 
   Widget _buildError(
@@ -275,7 +284,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
           ),
           const SizedBox(height: 18),
           Text(
-            strings.beneficiaryReference(registration.reference),
+            strings.beneficiaryReference(isolateLtr(registration.reference)),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: AppColors.teal,
@@ -283,7 +292,11 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
             ),
           ),
           const SizedBox(height: 8),
-          Text(registration.email, textAlign: TextAlign.center),
+          Text(
+            registration.email,
+            textDirection: TextDirection.ltr,
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     ),
@@ -332,7 +345,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
           ),
           const SizedBox(height: 10),
           AppButton(
-            label: strings.alreadyHaveAccount,
+            label: strings.signIn,
             variant: AppButtonVariant.secondary,
             onPressed: state is CreateAccountSubmitting
                 ? null

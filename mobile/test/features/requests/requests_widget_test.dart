@@ -9,6 +9,55 @@ import 'package:mobile/features/requests/presentation/request_widgets.dart';
 import 'package:mobile/l10n/generated/app_localizations.dart';
 
 void main() {
+  testWidgets(
+    'English request card keeps its reference and copy left aligned',
+    (tester) async {
+      await pump(tester, const RequestsLoaded([request]));
+
+      final reference = tester.widget<Text>(find.text('REQ-2026-0042'));
+      final description = tester.widget<Text>(
+        find.text('Fictional food support'),
+      );
+      expect(reference.textDirection, TextDirection.ltr);
+      expect(reference.textAlign, TextAlign.left);
+      expect(description.textAlign, TextAlign.start);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Arabic request card aligns Arabic text RTL and references LTR', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ar'),
+        theme: AppTheme.light,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: RequestCard(request: request)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final reference = tester.widget<Text>(find.text('REQ-2026-0042'));
+    final description = tester.widget<Text>(
+      find.text('Fictional food support'),
+    );
+    expect(reference.textDirection, TextDirection.ltr);
+    expect(reference.textAlign, TextAlign.right);
+    expect(description.textAlign, TextAlign.start);
+    expect(
+      Directionality.of(tester.element(find.text('Fictional food support'))),
+      TextDirection.rtl,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('shows API reference and status', (tester) async {
     await pump(tester, const RequestsLoaded([request]));
     expect(find.text('REQ-2026-0042'), findsOneWidget);

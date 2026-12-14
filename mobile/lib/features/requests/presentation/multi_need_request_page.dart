@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/localized_values.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/flow_screen_header.dart';
@@ -61,7 +62,7 @@ class MultiNeedRequestPage extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            FlowScreenHeader(phaseLabel: strings.multiNeedPhase),
+            const FlowScreenHeader(),
             _steps(context, step),
             Expanded(
               child: ListView(
@@ -75,7 +76,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                         : onReview
                         ? strings.multiNeedReview
                         : strings.confirmRequestTitle,
-                    textAlign: TextAlign.end,
+                    textAlign: TextAlign.start,
                     style: const TextStyle(
                       color: AppColors.navy,
                       fontSize: 22,
@@ -88,7 +89,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                     onCatalog
                         ? strings.multiNeedSubtitle
                         : strings.confirmRequestSubtitle,
-                    textAlign: TextAlign.end,
+                    textAlign: TextAlign.start,
                     style: const TextStyle(
                       color: AppColors.supportingText,
                       fontSize: 13,
@@ -158,11 +159,11 @@ class MultiNeedRequestPage extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       choice.standardName,
-                      textAlign: TextAlign.end,
+                      textAlign: TextAlign.start,
                       style: const TextStyle(
                         color: AppColors.navy,
                         fontSize: 16,
@@ -172,7 +173,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       choice.serviceName,
-                      textAlign: TextAlign.end,
+                      textAlign: TextAlign.start,
                       style: const TextStyle(
                         color: AppColors.supportingText,
                         fontSize: 13,
@@ -183,7 +184,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                         choice.components
                             .map((c) => '${c.name}: ${c.quantity} ${c.unit}')
                             .join(' · '),
-                        textAlign: TextAlign.end,
+                        textAlign: TextAlign.start,
                         style: const TextStyle(
                           color: AppColors.supportingText,
                           fontSize: 12,
@@ -242,7 +243,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                     Expanded(
                       child: Text(
                         line.choice.standardName,
-                        textAlign: TextAlign.end,
+                        textAlign: TextAlign.start,
                         style: const TextStyle(
                           color: AppColors.navy,
                           fontWeight: FontWeight.w700,
@@ -265,7 +266,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                   line.choice.components
                       .map((c) => '${c.name}: ${c.quantity} ${c.unit}')
                       .join(' · '),
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.supportingText,
                     fontSize: 12,
@@ -278,7 +279,8 @@ class MultiNeedRequestPage extends StatelessWidget {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  textAlign: TextAlign.end,
+                  textDirection: TextDirection.ltr,
+                  textAlign: ltrTextAlignForLocale(context),
                   decoration: InputDecoration(
                     labelText: strings.multiNeedQuantity,
                     border: const OutlineInputBorder(),
@@ -311,7 +313,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                             value: c,
                             child: Text(
                               '${c.standardName} · ${c.serviceName}',
-                              textAlign: TextAlign.end,
+                              textAlign: TextAlign.start,
                             ),
                           ),
                         )
@@ -366,7 +368,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                 Expanded(
                   child: Text(
                     '${line.choice.standardName}\n${line.choice.components.map((c) => '${c.name}: ${c.quantity} ${c.unit}').join(' · ')}',
-                    textAlign: TextAlign.end,
+                    textAlign: TextAlign.start,
                     style: const TextStyle(color: AppColors.navy, height: 1.4),
                   ),
                 ),
@@ -388,7 +390,7 @@ class MultiNeedRequestPage extends StatelessWidget {
         initialValue: state.description,
         maxLength: 4000,
         maxLines: 3,
-        textAlign: TextAlign.end,
+        textAlign: TextAlign.start,
         decoration: InputDecoration(
           labelText: strings.multiNeedDescription,
           hintText: strings.multiNeedDescriptionHint,
@@ -413,7 +415,7 @@ class MultiNeedRequestPage extends StatelessWidget {
           ),
           title: Text(
             strings.multiNeedConfirmAuthority,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
           ),
           controlAffinity: ListTileControlAffinity.leading,
           contentPadding: EdgeInsets.zero,
@@ -425,7 +427,7 @@ class MultiNeedRequestPage extends StatelessWidget {
           ),
           title: Text(
             strings.multiNeedConfirmSharing,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
           ),
           controlAffinity: ListTileControlAffinity.leading,
           contentPadding: EdgeInsets.zero,
@@ -578,7 +580,7 @@ class MultiNeedRequestPage extends StatelessWidget {
     ),
     child: Text(
       text,
-      textAlign: TextAlign.end,
+      textAlign: TextAlign.start,
       style: TextStyle(color: foreground, height: 1.4),
     ),
   );
@@ -590,10 +592,7 @@ class MultiNeedRequestPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            FlowScreenHeader(
-              phaseLabel: s.phaseSubmittingRequest,
-              showBack: false,
-            ),
+            const FlowScreenHeader(showBack: false),
             const Spacer(),
             Padding(
               padding: const EdgeInsets.all(16),
@@ -640,7 +639,7 @@ class MultiNeedRequestPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              FlowScreenHeader(phaseLabel: s.multiNeedPhase),
+              const FlowScreenHeader(),
               const Spacer(),
               _notice(
                 _failureText(s, failure),
@@ -676,12 +675,12 @@ class MultiNeedRequestPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              FlowScreenHeader(phaseLabel: s.multiNeedPhase),
+              const FlowScreenHeader(),
               const Spacer(),
               Icon(
                 unknown ? Icons.info_outline : Icons.error_outline,
                 color: AppColors.warningText,
-                size: 44,
+                size: 32,
               ),
               const SizedBox(height: 16),
               Text(
@@ -728,9 +727,9 @@ class MultiNeedRequestPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              FlowScreenHeader(phaseLabel: s.phaseReceipt, showBack: false),
+              const FlowScreenHeader(showBack: false),
               const Spacer(),
-              const Icon(Icons.check_circle, color: AppColors.teal, size: 58),
+              const Icon(Icons.check_circle, color: AppColors.teal, size: 40),
               const SizedBox(height: 18),
               Text(
                 s.multiNeedSuccess,
@@ -746,10 +745,11 @@ class MultiNeedRequestPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(s.multiNeedReference, textAlign: TextAlign.end),
+                    Text(s.multiNeedReference, textAlign: TextAlign.start),
                     Text(
                       request.reference,
-                      textAlign: TextAlign.start,
+                      textDirection: TextDirection.ltr,
+                      textAlign: ltrTextAlignForLocale(context),
                       style: const TextStyle(
                         color: AppColors.navy,
                         fontSize: 20,
@@ -759,7 +759,7 @@ class MultiNeedRequestPage extends StatelessWidget {
                     const Divider(),
                     Text(
                       '${s.multiNeedStatus}: ${_requestStatus(s, request.status)}',
-                      textAlign: TextAlign.end,
+                      textAlign: TextAlign.start,
                     ),
                   ],
                 ),

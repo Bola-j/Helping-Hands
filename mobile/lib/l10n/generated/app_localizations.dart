@@ -104,11 +104,17 @@ abstract class AppLocalizations {
   /// **'العربية'**
   String get switchLanguage;
 
-  /// No description provided for @phaseBadge.
+  /// No description provided for @switchToEnglish.
   ///
   /// In en, this message translates to:
-  /// **'Phase 1 & 2 · Beneficiary'**
-  String get phaseBadge;
+  /// **'Switch language to English'**
+  String get switchToEnglish;
+
+  /// No description provided for @switchToArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch language to Arabic'**
+  String get switchToArabic;
 
   /// No description provided for @welcomeTitle.
   ///
@@ -428,18 +434,6 @@ abstract class AppLocalizations {
   /// **'Enter the email and password you used to create your account.'**
   String get signInSubtitle;
 
-  /// No description provided for @phaseSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Phase 1 · Sign in'**
-  String get phaseSignIn;
-
-  /// No description provided for @phaseSessionExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'Session expired · Phases 1 & 2'**
-  String get phaseSessionExpired;
-
   /// No description provided for @noBeneficiaryAccount.
   ///
   /// In en, this message translates to:
@@ -485,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Phase 1 & 2 · Language and sign out'**
+  /// **'Language and sign out'**
   String get profileSubtitle;
 
   /// No description provided for @englishLtr.
@@ -545,13 +539,13 @@ abstract class AppLocalizations {
   /// No description provided for @singleNeedRequest.
   ///
   /// In en, this message translates to:
-  /// **'Request one need (Phase 1)'**
+  /// **'Request one need'**
   String get singleNeedRequest;
 
   /// No description provided for @multipleNeedsRequest.
   ///
   /// In en, this message translates to:
-  /// **'Request multiple needs (Phase 2)'**
+  /// **'Request multiple needs'**
   String get multipleNeedsRequest;
 
   /// No description provided for @requestsTitle.
@@ -575,8 +569,8 @@ abstract class AppLocalizations {
   /// No description provided for @requestMetadata.
   ///
   /// In en, this message translates to:
-  /// **'Phase {phase} · {count} need(s) · {date}'**
-  String requestMetadata(Object count, Object date, Object phase);
+  /// **'{count} need(s) · {date}'**
+  String requestMetadata(Object count, Object date);
 
   /// No description provided for @requestStatusSubmitted.
   ///
@@ -739,30 +733,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request submission is not available in this build yet.'**
   String get supportSingleNeedUnavailable;
-
-  /// No description provided for @phaseSingleNeed.
-  ///
-  /// In en, this message translates to:
-  /// **'Phase 1 · One need'**
-  String get phaseSingleNeed;
-
-  /// No description provided for @phaseConfirmRequest.
-  ///
-  /// In en, this message translates to:
-  /// **'Phase 1 · Confirmations'**
-  String get phaseConfirmRequest;
-
-  /// No description provided for @phaseSubmittingRequest.
-  ///
-  /// In en, this message translates to:
-  /// **'Phase 1 · Submission'**
-  String get phaseSubmittingRequest;
-
-  /// No description provided for @phaseReceipt.
-  ///
-  /// In en, this message translates to:
-  /// **'Phase 1 · Received'**
-  String get phaseReceipt;
 
   /// No description provided for @singleNeedTitle.
   ///
@@ -1015,12 +985,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No single matching beneficiary profile was found.'**
   String get noProfileForAccount;
-
-  /// No description provided for @multiNeedPhase.
-  ///
-  /// In en, this message translates to:
-  /// **'Phase 2 · Multiple needs'**
-  String get multiNeedPhase;
 
   /// No description provided for @multiNeedTitle.
   ///
@@ -1285,6 +1249,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Participant-reported quantity'**
   String get requestProgressReported;
+
+  /// No description provided for @requestProgressAcceptedPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted {percent}% of requested quantity'**
+  String requestProgressAcceptedPercent(int percent);
 
   /// No description provided for @requestProgressRemaining.
   ///

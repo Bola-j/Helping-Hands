@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/app.dart';
+import 'package:mobile/core/theme/app_colors.dart';
 import 'package:mobile/core/theme/app_theme.dart';
 import 'package:mobile/core/widgets/app_button.dart';
 import 'package:mobile/core/widgets/app_card.dart';
@@ -9,9 +10,9 @@ import 'package:mobile/core/widgets/app_text_field.dart';
 
 Future<void> _loadAppFonts() async {
   for (final entry in <(String, String)>[
-    ('Cabin', 'Cabin[wdth,wght].ttf'),
+    ('Manrope', 'Manrope[wght].ttf'),
+    ('DMSans', 'DMSans[opsz,wght].ttf'),
     ('NotoSansArabic', 'NotoSansArabic[wdth,wght].ttf'),
-    ('FreeSerif', 'FreeSerifBold.ttf'),
   ]) {
     final loader = FontLoader(entry.$1)
       ..addFont(rootBundle.load('assets/fonts/${entry.$2}'));
@@ -34,6 +35,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('أهلاً بك في أيادي الخير'), findsOneWidget);
     expect(find.text('اختر لغة التطبيق'), findsOneWidget);
+    expect(find.text('Helping Hands'), findsOneWidget);
     expect(find.text('إنشاء حساب مستفيد'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -52,6 +54,20 @@ void main() {
 
     expect(find.text('Welcome to Helping Hands'), findsOneWidget);
     expect(find.text('Choose app language'), findsOneWidget);
+    expect(find.text('العربية'), findsNWidgets(2));
+    final welcomeTitle = tester.widget<Text>(
+      find.text('Welcome to Helping Hands'),
+    );
+    expect(welcomeTitle.textAlign, TextAlign.start);
+    expect(welcomeTitle.maxLines, 2);
+    expect(
+      tester.getSize(find.text('Welcome to Helping Hands')).height,
+      greaterThan(36),
+    );
+    expect(
+      Directionality.of(tester.element(find.text('Welcome to Helping Hands'))),
+      TextDirection.ltr,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -94,6 +110,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('English welcome adapts to larger text scaling', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
+
+    await tester.pumpWidget(const HelpingHandsApp());
+    await tester.tap(find.text('English').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome to Helping Hands'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('shared button exposes disabled and loading states', (
     tester,
   ) async {
@@ -116,6 +150,18 @@ void main() {
     );
     expect(buttons.every((button) => button.onPressed == null), isTrue);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  test('shared theme uses approved brand tokens and font roles', () {
+    final theme = AppTheme.light;
+    expect(theme.scaffoldBackgroundColor, AppColors.cream);
+    expect(theme.colorScheme.primary, AppColors.action);
+    expect(theme.textTheme.bodyMedium?.fontFamily, 'DMSans');
+    expect(theme.textTheme.displayMedium?.fontFamily, 'Manrope');
+    expect(
+      theme.textTheme.bodyMedium?.fontFamilyFallback,
+      contains('NotoSansArabic'),
+    );
   });
 
   testWidgets('shared form field exposes error and disabled states', (

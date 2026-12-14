@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @switchLanguage.
   ///
   /// In en, this message translates to:
-  /// **'English'**
+  /// **'العربية'**
   String get switchLanguage;
 
   /// No description provided for @phaseBadge.

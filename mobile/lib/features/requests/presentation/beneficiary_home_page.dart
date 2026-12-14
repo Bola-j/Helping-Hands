@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
@@ -136,19 +135,17 @@ class _HomeHeader extends StatelessWidget implements PreferredSizeWidget {
             ),
             const SizedBox(width: 10),
             Container(
-              width: 38,
-              height: 38,
+              width: 44,
+              height: 44,
               decoration: BoxDecoration(
-                color: AppColors.teal,
+                color: AppColors.peach,
                 borderRadius: BorderRadius.circular(12),
               ),
               padding: const EdgeInsets.all(7),
-              child: SvgPicture.asset(
-                'assets/icons/helping-hands.svg',
-                colorFilter: const ColorFilter.mode(
-                  AppColors.white,
-                  BlendMode.srcIn,
-                ),
+              child: Image.asset(
+                'assets/brand/helping-hands-mark.png',
+                semanticLabel: 'Helping Hands',
+                fit: BoxFit.contain,
               ),
             ),
           ],

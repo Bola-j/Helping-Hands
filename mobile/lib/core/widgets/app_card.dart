@@ -26,13 +26,13 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       side: BorderSide(
-        color: selected ? AppColors.teal : AppColors.border,
+        color: selected ? AppColors.persimmon : AppColors.line,
         width: borderWidth ?? (selected ? 2 : 1),
       ),
       borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
     );
     return Material(
-      color: selected ? AppColors.selectedSurface : backgroundColor,
+      color: selected ? AppColors.peach : backgroundColor,
       shape: shape,
       clipBehavior: Clip.antiAlias,
       child: InkWell(

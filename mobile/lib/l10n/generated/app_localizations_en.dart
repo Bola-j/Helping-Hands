@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get switchLanguage => 'English';
+  String get switchLanguage => 'العربية';
 
   @override
   String get phaseBadge => 'Phase 1 & 2 · Beneficiary';

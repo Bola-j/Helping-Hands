@@ -507,4 +507,124 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noProfileForAccount => 'لم يتم العثور على ملف مستفيد واحد مطابق.';
+
+  @override
+  String get multiNeedPhase => 'المرحلة ٢ · احتياجات متعددة';
+
+  @override
+  String get multiNeedTitle => 'اختر الاحتياجات من الدليل الحالي';
+
+  @override
+  String get multiNeedSubtitle =>
+      'اختر معايير مختلفة. قد يتغير الدليل قبل الإرسال.';
+
+  @override
+  String get multiNeedCatalog => 'الدليل';
+
+  @override
+  String get multiNeedQuantities => 'الكميات';
+
+  @override
+  String get multiNeedReview => 'المراجعة';
+
+  @override
+  String get multiNeedSelected => 'الاحتياجات المختارة';
+
+  @override
+  String get multiNeedQuantity => 'الكمية';
+
+  @override
+  String get multiNeedDescription => 'وصف الطلب';
+
+  @override
+  String get multiNeedDescriptionHint => 'اذكر المعلومات اللازمة لفهم طلبك فقط';
+
+  @override
+  String get multiNeedDescriptionRequired => 'أضف وصفاً مختصراً قبل المتابعة.';
+
+  @override
+  String get multiNeedAdd => 'إضافة';
+
+  @override
+  String get multiNeedRemove => 'إزالة';
+
+  @override
+  String get multiNeedContinue => 'متابعة';
+
+  @override
+  String get multiNeedNoSelection => 'اختر معياراً واحداً على الأقل من الدليل.';
+
+  @override
+  String get multiNeedInvalidLine =>
+      'أدخل كمية موجبة لكل احتياج وبحد أقصى ثلاث منازل عشرية.';
+
+  @override
+  String get multiNeedLimit => 'يمكنك اختيار ٥٠ احتياجاً مختلفاً كحد أقصى.';
+
+  @override
+  String get multiNeedCatalogEmpty => 'لا توجد اختيارات حالية في الدليل.';
+
+  @override
+  String get multiNeedCatalogUnavailable => 'الدليل الحالي غير متاح.';
+
+  @override
+  String get multiNeedCatalogStale =>
+      'لم يعد أحد المعايير المختارة سارياً. حدّث الدليل واختر نسخته الحالية؛ ستظل الكميات محفوظة.';
+
+  @override
+  String get multiNeedRefreshCatalog => 'تحديث الدليل';
+
+  @override
+  String get multiNeedConfirmAuthority =>
+      'أؤكد أن لدي صلاحية تقديم هذا الطلب لنفسي أو لأسرتي.';
+
+  @override
+  String get multiNeedConfirmSharing =>
+      'أوافق على مشاركة تفاصيل الطلب اللازمة مع الجمعيات المشاركة.';
+
+  @override
+  String get multiNeedSubmit => 'إرسال الطلب الآن';
+
+  @override
+  String get multiNeedConfirmationsRequired =>
+      'وافق على العبارتين قبل الإرسال.';
+
+  @override
+  String get multiNeedProgress => 'جارٍ تسجيل طلبك…';
+
+  @override
+  String get multiNeedWait => 'يرجى الانتظار حتى تسجل الخدمة طلبك.';
+
+  @override
+  String get multiNeedSuccess => 'تم تسجيل طلبك';
+
+  @override
+  String get multiNeedReference => 'رقم المرجع';
+
+  @override
+  String get multiNeedStatus => 'الحالة الحالية';
+
+  @override
+  String get multiNeedOutcomeUnknown =>
+      'تعذر تأكيد النتيجة. قد يكون الطلب قد سُجل. تحقق من طلباتي قبل المحاولة مجدداً؛ لن يعيد التطبيق الإرسال تلقائياً.';
+
+  @override
+  String get multiNeedFailure =>
+      'لم يتم تأكيد الطلب. تظل اختياراتك متاحة للمراجعة.';
+
+  @override
+  String get multiNeedDenied => 'هذا الحساب غير مصرح له بإرسال هذا الطلب.';
+
+  @override
+  String get multiNeedProfileMissing => 'تعذر تحديد ملف المستفيد الخاص بك.';
+
+  @override
+  String get multiNeedUnavailable =>
+      'الخدمة غير متاحة. تحقق من طلباتي قبل إعادة الإرسال.';
+
+  @override
+  String get multiNeedGoRequests => 'تحقق من طلباتي';
+
+  @override
+  String get multiNeedTryAgain => 'حاول مجدداً';
 }

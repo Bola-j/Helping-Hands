@@ -279,9 +279,15 @@ class _NewRequestCard extends StatelessWidget {
           const SizedBox(height: 9),
           AppButton(
             label: strings.multipleNeedsRequest,
-            onPressed: null,
-            isEnabled: false,
-            variant: AppButtonVariant.secondary,
+            onPressed: () => Navigator.pushNamed(
+              context,
+              AppRoutes.multiNeed,
+              arguments: BeneficiaryHomeRouteArguments(
+                user,
+                profileHint: profileHint,
+              ),
+            ),
+            variant: AppButtonVariant.primary,
           ),
         ],
       ),

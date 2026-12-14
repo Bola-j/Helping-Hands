@@ -10,6 +10,7 @@ abstract final class AppRoutes {
   static const home = '/home';
   static const requests = '/requests';
   static const singleNeed = '/requests/single-need';
+  static const multiNeed = '/requests/multi-need';
 }
 
 class SignInRouteArguments {

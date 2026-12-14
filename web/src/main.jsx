@@ -26,6 +26,8 @@ import { CharityReferralPage } from './charity-referrals/CharityReferralPage.jsx
 import './charity-referrals/charity-referrals.css';
 import './navigation/workspace-navigation.css';
 import './ui-system.css';
+import { workspaceFromHostname, workspaceForPath } from './navigation/workspaces';
+import { HostRoleGate, WorkspaceEntryPage, WrongHostRoute } from './navigation/WorkspaceExperience.jsx';
 
 function HomePage() {
   return (
@@ -80,8 +82,36 @@ function HowItWorksPage() {
   );
 }
 
+function HostedWorkflow({ workspace, children }) {
+  return <SessionProvider><HostRoleGate workspace={workspace}>{children}</HostRoleGate></SessionProvider>;
+}
+
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const workspace = workspaceFromHostname(window.location.hostname);
+  if (workspace) {
+    const requiredWorkspace = workspaceForPath(path);
+    if (requiredWorkspace && requiredWorkspace !== workspace) {
+      return <SessionProvider><WrongHostRoute current={workspace} expected={requiredWorkspace} /></SessionProvider>;
+    }
+    if (path === '/') return <SessionProvider><WorkspaceEntryPage workspace={workspace} /></SessionProvider>;
+    if (path === '/how-it-works') return <HowItWorksPage />;
+    if (path === '/register/beneficiary') return <BeneficiarySignupPage />;
+    if (path === '/register/charity') return <CharitySignupPage />;
+    if (path === '/login') return <SessionProvider><LoginPage /></SessionProvider>;
+    if (path === '/demo') return <HostedWorkflow workspace={workspace}><DemoPage /></HostedWorkflow>;
+    if (path === '/coordinator/standards') return <HostedWorkflow workspace={workspace}><CoordinatorStandardsPage /></HostedWorkflow>;
+    if (path === '/charity/application') return <HostedWorkflow workspace={workspace}><CharityApplicationPage /></HostedWorkflow>;
+    if (path === '/coordinator/applications') return <HostedWorkflow workspace={workspace}><CoordinatorApplicationsPage /></HostedWorkflow>;
+    if (path === '/coordinator/requests') return <HostedWorkflow workspace={workspace}><CoordinatorRequestReviewPage /></HostedWorkflow>;
+    if (path === '/coordinator/follow-up') return <HostedWorkflow workspace={workspace}><CoordinatorFollowUpClosurePage /></HostedWorkflow>;
+    if (path === '/coordinator/matching') return <HostedWorkflow workspace={workspace}><CoordinatorMatchingPage /></HostedWorkflow>;
+    if (path === '/requests/new') return <HostedWorkflow workspace={workspace}><BeneficiaryRequestPage /></HostedWorkflow>;
+    if (path === '/requests/progress') return <HostedWorkflow workspace={workspace}><BeneficiaryRequestProgressPage /></HostedWorkflow>;
+    if (path === '/charity/referrals') return <HostedWorkflow workspace={workspace}><CharityReferralPage /></HostedWorkflow>;
+    if (path === '/charity/services') return <HostedWorkflow workspace={workspace}><CharityServicesPage /></HostedWorkflow>;
+    return <SessionProvider><WorkspaceEntryPage workspace={workspace} /></SessionProvider>;
+  }
   if (path === '/how-it-works') return <HowItWorksPage />;
   if (path === '/demo') return <SessionProvider><DemoPage /></SessionProvider>;
   if (path === '/register/beneficiary') return <BeneficiarySignupPage />;

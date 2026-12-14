@@ -1,4 +1,5 @@
 import './auth.css';
+import { workspaceFromHostname } from '../navigation/workspaces';
 
 const TABS = [
   { href: '/register/beneficiary', key: 'beneficiary', label: 'I need support' },
@@ -26,6 +27,10 @@ const ASIDE = {
 
 export function AuthShell({ active, children }) {
   const aside = ASIDE[active];
+  const workspace = typeof window === 'undefined' ? null : workspaceFromHostname(window.location.hostname);
+  const tabs = workspace === 'admin' ? TABS.filter(tab => tab.key === 'login')
+    : workspace === 'charity' ? TABS.filter(tab => tab.key === 'charity' || tab.key === 'login')
+      : workspace === 'requester' ? TABS.filter(tab => tab.key === 'beneficiary' || tab.key === 'login') : TABS;
   return (
     <div className="auth-page">
       <header className="auth-topbar">
@@ -46,7 +51,7 @@ export function AuthShell({ active, children }) {
         </section>
         <section className="auth-card">
           <nav className="auth-tabs" aria-label="Account">
-            {TABS.map(tab => (
+            {tabs.map(tab => (
               <a
                 key={tab.key}
                 href={tab.href}

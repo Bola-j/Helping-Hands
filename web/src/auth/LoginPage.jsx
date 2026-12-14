@@ -5,6 +5,8 @@ import { validEmail } from './validation';
 import { useSession } from '../session/SessionProvider';
 import { authErrorMessage } from '../session/authErrorMessage';
 import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
+import { WrongWorkspace } from '../navigation/WorkspaceExperience.jsx';
+import { hasWorkspaceRole, workspaceFromHostname } from '../navigation/workspaces';
 
 export function LoginPage() {
   const { state, login, logout } = useSession();
@@ -47,6 +49,11 @@ export function LoginPage() {
       setPassword('');
       setBusy(false);
     }
+  }
+
+  const activeWorkspace = typeof window === 'undefined' ? null : workspaceFromHostname(window.location.hostname);
+  if (state.status === 'authenticated' && activeWorkspace && !hasWorkspaceRole(activeWorkspace, state.user.roles)) {
+    return <WrongWorkspace current={activeWorkspace} roles={state.user.roles} />;
   }
 
   let body;

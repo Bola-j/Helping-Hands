@@ -26,7 +26,6 @@ class AppButton extends StatelessWidget {
     final foreground = primary ? AppColors.white : AppColors.action;
     return SizedBox(
       width: double.infinity,
-      height: 48,
       child: OutlinedButton(
         onPressed: isEnabled && !isLoading ? onPressed : null,
         style: OutlinedButton.styleFrom(
@@ -37,10 +36,12 @@ class AppButton extends StatelessWidget {
               : AppColors.white,
           disabledForegroundColor: foreground.withValues(alpha: 0.65),
           side: BorderSide(color: AppColors.action, width: primary ? 0 : 1),
+          minimumSize: const Size(0, 48),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(12)),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           textStyle: const TextStyle(
             fontFamily: 'DMSans',
             fontFamilyFallback: ['NotoSansArabic'],

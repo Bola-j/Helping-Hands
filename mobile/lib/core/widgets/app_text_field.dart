@@ -10,6 +10,7 @@ class AppTextField extends StatelessWidget {
     this.errorText,
     this.enabled = true,
     this.keyboardType,
+    this.textDirection,
     this.onChanged,
     this.obscureText = false,
     this.validator,
@@ -31,6 +32,7 @@ class AppTextField extends StatelessWidget {
   final String? errorText;
   final bool enabled;
   final TextInputType? keyboardType;
+  final TextDirection? textDirection;
   final ValueChanged<String>? onChanged;
   final bool obscureText;
   final FormFieldValidator<String>? validator;
@@ -52,6 +54,7 @@ class AppTextField extends StatelessWidget {
         controller: controller,
         enabled: enabled,
         keyboardType: keyboardType,
+        textDirection: textDirection,
         onChanged: onChanged,
         obscureText: obscureText,
         minLines: minLines,

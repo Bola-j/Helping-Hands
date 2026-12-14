@@ -57,13 +57,16 @@ class _WelcomeHero extends StatelessWidget {
                   semanticLabel: 'Helping Hands',
                 ),
                 const SizedBox(width: 10),
-                Text(
-                  'Helping Hands',
-                  textDirection: TextDirection.ltr,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontFamily: 'Manrope',
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.ink,
+                Flexible(
+                  child: Text(
+                    'Helping Hands',
+                    textDirection: TextDirection.ltr,
+                    softWrap: true,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontFamily: 'Manrope',
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
                   ),
                 ),
               ],
@@ -79,7 +82,6 @@ class _WelcomeHero extends StatelessWidget {
                   title,
                   textDirection: textDirection,
                   textAlign: TextAlign.start,
-                  maxLines: 2,
                   style: TextStyle(
                     color: AppColors.ink,
                     fontFamily: textDirection == TextDirection.rtl

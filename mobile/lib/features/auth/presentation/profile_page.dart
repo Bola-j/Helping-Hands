@@ -92,7 +92,7 @@ class ProfilePage extends StatelessWidget {
     children: [
       Text(
         strings.profileTitle,
-        textAlign: TextAlign.end,
+        textAlign: TextAlign.start,
         style: const TextStyle(
           color: AppColors.navy,
           fontSize: 24,
@@ -102,7 +102,7 @@ class ProfilePage extends StatelessWidget {
       ),
       Text(
         strings.profileSubtitle,
-        textAlign: TextAlign.end,
+        textAlign: TextAlign.start,
         style: const TextStyle(
           color: AppColors.supportingText,
           fontSize: 12,
@@ -139,7 +139,7 @@ class ProfilePage extends StatelessWidget {
             children: [
               Text(
                 user.displayName,
-                textAlign: TextAlign.end,
+                textAlign: TextAlign.start,
                 style: const TextStyle(
                   color: AppColors.navy,
                   fontSize: 15,
@@ -149,7 +149,7 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 user.email,
-                textAlign: TextAlign.end,
+                textAlign: TextAlign.start,
                 textDirection: TextDirection.ltr,
                 style: const TextStyle(
                   color: AppColors.supportingText,
@@ -172,7 +172,7 @@ class ProfilePage extends StatelessWidget {
         children: [
           Text(
             strings.chooseLanguage,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.navy,
               fontSize: 15,

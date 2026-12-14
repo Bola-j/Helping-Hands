@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/localized_values.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_language_toggle.dart';
 import '../../../core/widgets/beneficiary_bottom_navigation.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/session_user.dart';
-import '../../welcome/application/locale_cubit.dart';
 import '../application/request_progress_bloc.dart';
 import '../domain/request_progress.dart';
 import '../domain/request_progress_failure.dart';
@@ -158,7 +159,7 @@ class RequestDetailsPage extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             strings.requestProgressNeedsTitle,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.navy,
               fontSize: 20,
@@ -322,7 +323,7 @@ class RequestDetailsPage extends StatelessWidget {
             const Icon(
               Icons.cloud_off_outlined,
               color: AppColors.supportingText,
-              size: 38,
+              size: 32,
             ),
           const SizedBox(height: 14),
           Text(message, textAlign: TextAlign.center),
@@ -370,8 +371,8 @@ class RequestHistoryPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           Text(
-            strings.requestHistorySubtitle(progress.reference),
-            textAlign: TextAlign.end,
+            strings.requestHistorySubtitle(isolateLtr(progress.reference)),
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.supportingText,
               fontSize: 13,
@@ -418,21 +419,12 @@ class _RequestProgressHeader extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    final next = locale.languageCode == 'ar'
-        ? const Locale('en')
-        : const Locale('ar');
     final strings = AppLocalizations.of(context);
     return AppBar(
       backgroundColor: AppColors.white,
       foregroundColor: AppColors.navy,
       title: Text(strings.requestDetailsTitle),
-      actions: [
-        TextButton(
-          onPressed: () => context.read<LocaleCubit>().select(next),
-          child: Text(locale.languageCode == 'ar' ? 'EN' : 'AR'),
-        ),
-      ],
+      actions: const [AppLanguageToggle()],
     );
   }
 }
@@ -454,7 +446,8 @@ class _StatusOverview extends StatelessWidget {
               Expanded(
                 child: Text(
                   progress.reference,
-                  textAlign: TextAlign.end,
+                  textDirection: TextDirection.ltr,
+                  textAlign: ltrTextAlignForLocale(context),
                   style: const TextStyle(
                     color: AppColors.navy,
                     fontSize: 17,
@@ -469,7 +462,7 @@ class _StatusOverview extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             strings.requestProgressOverview,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.supportingText,
               fontSize: 12,
@@ -489,7 +482,7 @@ class _DescriptionCard extends StatelessWidget {
   Widget build(BuildContext context) => AppCard(
     child: Text(
       description,
-      textAlign: TextAlign.end,
+      textAlign: TextAlign.start,
       style: const TextStyle(color: AppColors.inkSoft, height: 1.5),
     ),
   );
@@ -511,6 +504,7 @@ class _NeedProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
     final amount = need.requiredQuantity;
     final progress = amount == null || amount <= 0
         ? 0.0
@@ -529,7 +523,7 @@ class _NeedProgressCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   name.isEmpty ? strings.requestProgressNeedsTitle : name,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.navy,
                     fontWeight: FontWeight.w700,
@@ -545,25 +539,29 @@ class _NeedProgressCard extends StatelessWidget {
           const SizedBox(height: 12),
           _QuantityRow(
             label: strings.requestProgressRequired,
-            value: _quantity(need.requiredQuantity),
+            value: _quantity(need.requiredQuantity, locale),
           ),
           _QuantityRow(
             label: strings.requestProgressAssigned,
-            value: _quantity(need.assignedQuantity),
+            value: _quantity(need.assignedQuantity, locale),
           ),
           _QuantityRow(
             label: strings.requestProgressAccepted,
-            value: _quantity(need.acceptedQuantity),
+            value: _quantity(need.acceptedQuantity, locale),
           ),
           if (need.remainingQuantity != null)
             _QuantityRow(
               label: strings.requestProgressRemaining,
-              value: _quantity(need.remainingQuantity),
+              value: _quantity(need.remainingQuantity, locale),
             ),
           if (need.requiredQuantity != null) ...[
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: progress,
+              semanticsLabel: strings.requestProgressAcceptedPercent(
+                (progress * 100).round(),
+              ),
+              semanticsValue: ((progress * 100).round()).toString(),
               color: AppColors.action,
               backgroundColor: AppColors.line,
               minHeight: 6,
@@ -574,7 +572,7 @@ class _NeedProgressCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               strings.requestProgressNoAssignments,
-              textAlign: TextAlign.end,
+              textAlign: TextAlign.start,
               style: const TextStyle(color: AppColors.supportingText),
             ),
           ],
@@ -606,7 +604,8 @@ class _NeedProgressCard extends StatelessWidget {
     );
   }
 
-  String _quantity(num? value) => value == null ? '—' : value.toString();
+  String _quantity(num? value, Locale locale) =>
+      value == null ? '—' : localizedNumber(value, locale);
 }
 
 class _AssignmentDetails extends StatelessWidget {
@@ -632,7 +631,8 @@ class _AssignmentDetails extends StatelessWidget {
               Expanded(
                 child: Text(
                   assignment.reference,
-                  textAlign: TextAlign.end,
+                  textDirection: TextDirection.ltr,
+                  textAlign: ltrTextAlignForLocale(context),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -642,16 +642,22 @@ class _AssignmentDetails extends StatelessWidget {
           ),
           if (assignment.scopeDescription.trim().isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(assignment.scopeDescription, textAlign: TextAlign.end),
+            Text(assignment.scopeDescription, textAlign: TextAlign.start),
           ],
           const SizedBox(height: 6),
           _QuantityRow(
             label: strings.requestProgressAssigned,
-            value: assignment.assignedQuantity.toString(),
+            value: localizedNumber(
+              assignment.assignedQuantity,
+              Localizations.localeOf(context),
+            ),
           ),
           _QuantityRow(
             label: strings.requestProgressAccepted,
-            value: assignment.acceptedQuantity.toString(),
+            value: localizedNumber(
+              assignment.acceptedQuantity,
+              Localizations.localeOf(context),
+            ),
           ),
           ...assignment.reports.map(
             (report) => _ParticipantReportCard(report: report),
@@ -687,7 +693,7 @@ class _ParticipantReportCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   strings.requestProgressParticipantReport,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
@@ -696,20 +702,26 @@ class _ParticipantReportCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(report.reference, textAlign: TextAlign.end),
+          Text(
+            report.reference,
+            textDirection: TextDirection.ltr,
+            textAlign: ltrTextAlignForLocale(context),
+          ),
           if (report.description.trim().isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(report.description, textAlign: TextAlign.end),
+            Text(report.description, textAlign: TextAlign.start),
           ],
-          Text(
-            '${strings.requestProgressReported}: ${report.reportedQuantity}',
-            textAlign: TextAlign.end,
-            style: const TextStyle(color: AppColors.supportingText),
+          _QuantityRow(
+            label: strings.requestProgressReported,
+            value: localizedNumber(
+              report.reportedQuantity,
+              Localizations.localeOf(context),
+            ),
           ),
           if (submittedAt != null)
             Text(
               DateFormat.yMMMMd(locale).add_jm().format(submittedAt.toLocal()),
-              textAlign: TextAlign.end,
+              textAlign: TextAlign.start,
               style: const TextStyle(color: AppColors.supportingText),
             ),
         ],
@@ -731,7 +743,7 @@ class _QuantityRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(color: AppColors.supportingText),
           ),
         ),
@@ -779,22 +791,22 @@ class _ClarificationNotice extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(message, textAlign: TextAlign.end),
+          Text(message, textAlign: TextAlign.start),
           if (reason?.trim().isNotEmpty == true) ...[
             const SizedBox(height: 10),
             Text(
               strings.requestClarificationReason,
-              textAlign: TextAlign.end,
+              textAlign: TextAlign.start,
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            Text(reason!, textAlign: TextAlign.end),
+            Text(reason!, textAlign: TextAlign.start),
           ],
           if (onRespond != null) ...[
             const SizedBox(height: 12),
@@ -845,7 +857,7 @@ class _InfoBanner extends StatelessWidget {
       children: [
         Icon(icon, size: 20, color: color),
         const SizedBox(width: 10),
-        Expanded(child: Text(message, textAlign: TextAlign.end)),
+        Expanded(child: Text(message, textAlign: TextAlign.start)),
       ],
     ),
   );
@@ -878,14 +890,14 @@ class _MessageCard extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                textAlign: TextAlign.end,
+                textAlign: TextAlign.start,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
           ],
         ),
         const SizedBox(height: 6),
-        Text(message, textAlign: TextAlign.end),
+        Text(message, textAlign: TextAlign.start),
         const SizedBox(height: 12),
         AppButton(
           label: actionLabel,
@@ -941,7 +953,7 @@ class _HistoryEntry extends StatelessWidget {
               children: [
                 Text(
                   _historyAction(strings, event),
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.navy,
                     fontWeight: FontWeight.w700,
@@ -949,7 +961,7 @@ class _HistoryEntry extends StatelessWidget {
                 ),
                 Text(
                   '$entityLabel${needName == null ? '' : ' · $needName'}',
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.supportingText,
                     fontSize: 12,
@@ -957,7 +969,7 @@ class _HistoryEntry extends StatelessWidget {
                 ),
                 Text(
                   dateLabel,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.supportingText,
                     fontSize: 12,
@@ -965,7 +977,7 @@ class _HistoryEntry extends StatelessWidget {
                 ),
                 if (event.reason?.trim().isNotEmpty == true) ...[
                   const SizedBox(height: 6),
-                  Text(event.reason!, textAlign: TextAlign.end),
+                  Text(event.reason!, textAlign: TextAlign.start),
                 ],
               ],
             ),

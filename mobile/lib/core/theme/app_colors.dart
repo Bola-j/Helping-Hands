@@ -15,7 +15,8 @@ abstract final class AppColors {
   static const line = Color(0xFFD9CFC2);
   static const muted = Color(0xFF756C63);
   static const success = Color(0xFF416C51);
-  static const warning = Color(0xFF8B5B12);
+  // Dark enough to remain legible on the peach warning surface.
+  static const warning = Color(0xFF75470D);
   static const error = Color(0xFFA33D32);
   static const info = Color(0xFF37677A);
 
@@ -25,8 +26,6 @@ abstract final class AppColors {
   static const teal = action;
   static const supportingText = muted;
   static const border = line;
-  static const phaseBadge = peach;
-  static const phaseText = ink;
   static const selectedSurface = peach;
   static const selectedText = ink;
   static const scopeSurface = peach;

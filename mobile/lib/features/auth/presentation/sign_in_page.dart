@@ -42,7 +42,7 @@ class _SignInPageState extends State<SignInPage> {
       body: SafeArea(
         child: Column(
           children: [
-            FlowScreenHeader(phaseLabel: strings.phaseSignIn),
+            const FlowScreenHeader(),
             Expanded(
               child: BlocListener<SessionBloc, SessionState>(
                 listenWhen: (_, state) =>
@@ -70,147 +70,174 @@ class _SignInPageState extends State<SignInPage> {
                   }
                 },
                 child: BlocBuilder<SessionBloc, SessionState>(
-                  builder: (context, state) => Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          strings.signInTitle,
-                          textAlign: TextAlign.end,
-                          style: const TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 24,
-                            height: 1.3,
-                            fontWeight: FontWeight.w700,
+                  builder: (context, state) {
+                    final form = Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _FieldLabel(text: strings.email),
+                          const SizedBox(height: 6),
+                          AppTextField(
+                            key: const ValueKey('sign-in-email'),
+                            controller: _email,
+                            enabled: state is! SessionSubmitting,
+                            label: strings.email,
+                            labelAbove: true,
+                            keyboardType: TextInputType.emailAddress,
+                            textDirection: TextDirection.ltr,
+                            textInputAction: TextInputAction.next,
+                            autofillHints: const [
+                              AutofillHints.username,
+                              AutofillHints.email,
+                            ],
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            validator: (value) => _validEmail(value, strings),
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          strings.signInSubtitle,
-                          textAlign: TextAlign.end,
-                          style: const TextStyle(
-                            color: AppColors.supportingText,
-                            fontSize: 13,
-                            height: 1.45,
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            keyboardDismissBehavior:
-                                ScrollViewKeyboardDismissBehavior.onDrag,
-                            child: Form(
-                              key: _formKey,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  _FieldLabel(text: strings.email),
-                                  const SizedBox(height: 6),
-                                  AppTextField(
-                                    key: const ValueKey('sign-in-email'),
-                                    controller: _email,
-                                    enabled: state is! SessionSubmitting,
-                                    label: strings.email,
-                                    labelAbove: true,
-                                    keyboardType: TextInputType.emailAddress,
-                                    textInputAction: TextInputAction.next,
-                                    autofillHints: const [
-                                      AutofillHints.username,
-                                      AutofillHints.email,
-                                    ],
-                                    autocorrect: false,
-                                    enableSuggestions: false,
-                                    validator: (value) =>
-                                        _validEmail(value, strings),
-                                  ),
-                                  const SizedBox(height: 24),
-                                  _FieldLabel(text: strings.password),
-                                  const SizedBox(height: 6),
-                                  AppTextField(
-                                    key: const ValueKey('sign-in-password'),
-                                    controller: _password,
-                                    enabled: state is! SessionSubmitting,
-                                    label: strings.password,
-                                    labelAbove: true,
-                                    obscureText: !_passwordVisible,
-                                    textInputAction: TextInputAction.done,
-                                    autofillHints: const [
-                                      AutofillHints.password,
-                                    ],
-                                    autocorrect: false,
-                                    enableSuggestions: false,
-                                    suffixIcon: IconButton(
-                                      tooltip: _passwordVisible
-                                          ? strings.hidePassword
-                                          : strings.showPassword,
-                                      onPressed: state is SessionSubmitting
-                                          ? null
-                                          : () => setState(
-                                              () => _passwordVisible =
-                                                  !_passwordVisible,
-                                            ),
-                                      icon: Icon(
-                                        _passwordVisible
-                                            ? Icons.visibility_off
-                                            : Icons.visibility,
-                                      ),
-                                    ),
-                                    validator: (value) =>
-                                        value == null || value.isEmpty
-                                        ? strings.passwordRequired
-                                        : null,
-                                  ),
-                                  if (state case SessionSignedOut(
-                                    :final failure?,
-                                  )) ...[
-                                    const SizedBox(height: 18),
-                                    _message(strings, failure),
-                                  ],
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        AppButton(
-                          key: const ValueKey('sign-in-submit'),
-                          label: strings.signIn,
-                          isLoading: state is SessionSubmitting,
-                          onPressed: () => _submit(context),
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Text(
-                              strings.noBeneficiaryAccount,
-                              style: const TextStyle(
-                                color: AppColors.supportingText,
-                                fontSize: 13,
-                              ),
-                            ),
-                            TextButton(
+                          const SizedBox(height: 24),
+                          _FieldLabel(text: strings.password),
+                          const SizedBox(height: 6),
+                          AppTextField(
+                            key: const ValueKey('sign-in-password'),
+                            controller: _password,
+                            enabled: state is! SessionSubmitting,
+                            label: strings.password,
+                            labelAbove: true,
+                            textDirection: TextDirection.ltr,
+                            obscureText: !_passwordVisible,
+                            textInputAction: TextInputAction.done,
+                            autofillHints: const [AutofillHints.password],
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            suffixIcon: IconButton(
+                              tooltip: _passwordVisible
+                                  ? strings.hidePassword
+                                  : strings.showPassword,
                               onPressed: state is SessionSubmitting
                                   ? null
-                                  : () => Navigator.pushNamed(
-                                      context,
-                                      AppRoutes.createAccount,
+                                  : () => setState(
+                                      () =>
+                                          _passwordVisible = !_passwordVisible,
                                     ),
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppColors.teal,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                ),
-                                minimumSize: const Size(0, 40),
+                              icon: Icon(
+                                _passwordVisible
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                               ),
-                              child: Text(strings.createBeneficiaryAccount),
                             ),
+                            validator: (value) => value == null || value.isEmpty
+                                ? strings.passwordRequired
+                                : null,
+                          ),
+                          if (state case SessionSignedOut(:final failure?)) ...[
+                            const SizedBox(height: 18),
+                            _message(strings, failure),
                           ],
+                        ],
+                      ),
+                    );
+                    final title = Text(
+                      strings.signInTitle,
+                      textAlign: TextAlign.start,
+                      style: const TextStyle(
+                        color: AppColors.navy,
+                        fontSize: 24,
+                        height: 1.3,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    );
+                    final subtitle = Text(
+                      strings.signInSubtitle,
+                      textAlign: TextAlign.start,
+                      style: const TextStyle(
+                        color: AppColors.supportingText,
+                        fontSize: 13,
+                        height: 1.45,
+                      ),
+                    );
+                    final actions = <Widget>[
+                      AppButton(
+                        key: const ValueKey('sign-in-submit'),
+                        label: strings.signIn,
+                        isLoading: state is SessionSubmitting,
+                        onPressed: () => _submit(context),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            strings.noBeneficiaryAccount,
+                            style: const TextStyle(
+                              color: AppColors.supportingText,
+                              fontSize: 13,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: state is SessionSubmitting
+                                ? null
+                                : () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.createAccount,
+                                  ),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.teal,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                              ),
+                              minimumSize: const Size(0, 48),
+                            ),
+                            child: Text(strings.createBeneficiaryAccount),
+                          ),
+                        ],
+                      ),
+                    ];
+                    final largeText =
+                        MediaQuery.textScalerOf(context).scale(16) > 24;
+                    if (largeText) {
+                      return SingleChildScrollView(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              title,
+                              const SizedBox(height: 4),
+                              subtitle,
+                              const SizedBox(height: 28),
+                              form,
+                              const SizedBox(height: 20),
+                              ...actions,
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
-                  ),
+                      );
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          title,
+                          const SizedBox(height: 4),
+                          subtitle,
+                          const SizedBox(height: 28),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              keyboardDismissBehavior:
+                                  ScrollViewKeyboardDismissBehavior.onDrag,
+                              child: form,
+                            ),
+                          ),
+                          ...actions,
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
@@ -271,7 +298,7 @@ class _FieldLabel extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 4),
     child: Text(
       text,
-      textAlign: TextAlign.end,
+      textAlign: TextAlign.start,
       style: const TextStyle(
         color: AppColors.navy,
         fontSize: 13,

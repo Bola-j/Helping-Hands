@@ -14,6 +14,7 @@ class LanguageChoiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final selectedLanguage = Localizations.localeOf(context).languageCode;
+    final stackedOptions = MediaQuery.textScalerOf(context).scale(15) > 24;
     return AppCard(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -35,26 +36,39 @@ class LanguageChoiceCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            textDirection: TextDirection.ltr,
-            children: [
-              Expanded(
-                child: _LanguageOption(
-                  languageCode: 'en',
-                  label: strings.english,
-                  selected: selectedLanguage == 'en',
+          if (stackedOptions) ...[
+            _LanguageOption(
+              languageCode: 'en',
+              label: strings.english,
+              selected: selectedLanguage == 'en',
+            ),
+            const SizedBox(height: 8),
+            _LanguageOption(
+              languageCode: 'ar',
+              label: strings.arabic,
+              selected: selectedLanguage == 'ar',
+            ),
+          ] else
+            Row(
+              textDirection: TextDirection.ltr,
+              children: [
+                Expanded(
+                  child: _LanguageOption(
+                    languageCode: 'en',
+                    label: strings.english,
+                    selected: selectedLanguage == 'en',
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _LanguageOption(
-                  languageCode: 'ar',
-                  label: strings.arabic,
-                  selected: selectedLanguage == 'ar',
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _LanguageOption(
+                    languageCode: 'ar',
+                    label: strings.arabic,
+                    selected: selectedLanguage == 'ar',
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
     );
@@ -76,42 +90,50 @@ class _LanguageOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderWidth = selected ? 2.0 : 1.0;
     return Semantics(
+      container: true,
       button: true,
       selected: selected,
       label: label,
-      child: AppCard(
-        padding: EdgeInsets.zero,
-        borderRadius: 12,
-        borderWidth: borderWidth,
-        selected: selected,
-        onTap: () => context.read<LocaleCubit>().select(Locale(languageCode)),
-        child: SizedBox(
-          height: 48,
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
+      child: ExcludeSemantics(
+        child: AppCard(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          borderRadius: 12,
+          borderWidth: borderWidth,
+          selected: selected,
+          onTap: () => context.read<LocaleCubit>().select(Locale(languageCode)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Center(
               child: Row(
                 textDirection: TextDirection.ltr,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    label,
-                    style: TextStyle(
-                      color: selected ? AppColors.ink : AppColors.ink,
-                      fontFamily: languageCode == 'ar'
-                          ? 'NotoSansArabic'
-                          : 'DMSans',
-                      fontFamilyFallback: languageCode == 'ar'
-                          ? const ['DMSans']
-                          : null,
-                      fontSize: 15,
-                      height: 20 / 15,
-                      fontWeight: FontWeight.w600,
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.ink,
+                        fontFamily: languageCode == 'ar'
+                            ? 'NotoSansArabic'
+                            : 'DMSans',
+                        fontFamilyFallback: languageCode == 'ar'
+                            ? const ['DMSans']
+                            : null,
+                        fontSize: 15,
+                        height: 20 / 15,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   if (selected) ...[
                     const SizedBox(width: 8),
-                    SvgPicture.asset('assets/icons/selected-check.svg'),
+                    SvgPicture.asset(
+                      'assets/icons/selected-check.svg',
+                      width: 16,
+                      height: 16,
+                      excludeFromSemantics: true,
+                    ),
                   ],
                 ],
               ),

@@ -12,7 +12,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get switchLanguage => 'العربية';
 
   @override
-  String get phaseBadge => 'Phase 1 & 2 · Beneficiary';
+  String get switchToEnglish => 'Switch language to English';
+
+  @override
+  String get switchToArabic => 'Switch language to Arabic';
 
   @override
   String get welcomeTitle => 'Welcome to Helping Hands';
@@ -193,12 +196,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the email and password you used to create your account.';
 
   @override
-  String get phaseSignIn => 'Phase 1 · Sign in';
-
-  @override
-  String get phaseSessionExpired => 'Session expired · Phases 1 & 2';
-
-  @override
   String get noBeneficiaryAccount => 'Don\'t have a beneficiary account?';
 
   @override
@@ -223,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Account & settings';
 
   @override
-  String get profileSubtitle => 'Phase 1 & 2 · Language and sign out';
+  String get profileSubtitle => 'Language and sign out';
 
   @override
   String get englishLtr => 'English (LTR)';
@@ -254,10 +251,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the type of support that best matches your current need. You can review the details before submitting.';
 
   @override
-  String get singleNeedRequest => 'Request one need (Phase 1)';
+  String get singleNeedRequest => 'Request one need';
 
   @override
-  String get multipleNeedsRequest => 'Request multiple needs (Phase 2)';
+  String get multipleNeedsRequest => 'Request multiple needs';
 
   @override
   String get requestsTitle => 'My requests';
@@ -269,8 +266,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewAllRequests => 'View all';
 
   @override
-  String requestMetadata(Object count, Object date, Object phase) {
-    return 'Phase $phase · $count need(s) · $date';
+  String requestMetadata(Object count, Object date) {
+    return '$count need(s) · $date';
   }
 
   @override
@@ -359,18 +356,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportSingleNeedUnavailable =>
       'Request submission is not available in this build yet.';
-
-  @override
-  String get phaseSingleNeed => 'Phase 1 · One need';
-
-  @override
-  String get phaseConfirmRequest => 'Phase 1 · Confirmations';
-
-  @override
-  String get phaseSubmittingRequest => 'Phase 1 · Submission';
-
-  @override
-  String get phaseReceipt => 'Phase 1 · Received';
 
   @override
   String get singleNeedTitle => 'Describe the support you need';
@@ -521,9 +506,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No single matching beneficiary profile was found.';
 
   @override
-  String get multiNeedPhase => 'Phase 2 · Multiple needs';
-
-  @override
   String get multiNeedTitle => 'Choose needs from the current catalog';
 
   @override
@@ -670,6 +652,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestProgressReported => 'Participant-reported quantity';
+
+  @override
+  String requestProgressAcceptedPercent(int percent) {
+    return 'Accepted $percent% of requested quantity';
+  }
 
   @override
   String get requestProgressRemaining => 'Remaining';

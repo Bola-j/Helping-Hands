@@ -37,6 +37,7 @@ void main() {
     expect(find.text('اختر لغة التطبيق'), findsOneWidget);
     expect(find.text('Helping Hands'), findsOneWidget);
     expect(find.text('إنشاء حساب مستفيد'), findsOneWidget);
+    expect(find.textContaining('المرحلة'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -54,12 +55,13 @@ void main() {
 
     expect(find.text('Welcome to Helping Hands'), findsOneWidget);
     expect(find.text('Choose app language'), findsOneWidget);
+    expect(find.textContaining('Phase'), findsNothing);
     expect(find.text('العربية'), findsNWidgets(2));
     final welcomeTitle = tester.widget<Text>(
       find.text('Welcome to Helping Hands'),
     );
     expect(welcomeTitle.textAlign, TextAlign.start);
-    expect(welcomeTitle.maxLines, 2);
+    expect(welcomeTitle.maxLines, isNull);
     expect(
       tester.getSize(find.text('Welcome to Helping Hands')).height,
       greaterThan(36),
@@ -164,6 +166,85 @@ void main() {
     );
   });
 
+  test('key text and status colors meet WCAG AA contrast', () {
+    expect(
+      _contrast(AppColors.ink, AppColors.cream),
+      greaterThanOrEqualTo(4.5),
+    );
+    expect(
+      _contrast(AppColors.muted, AppColors.cream),
+      greaterThanOrEqualTo(4.5),
+    );
+    expect(
+      _contrast(AppColors.action, AppColors.white),
+      greaterThanOrEqualTo(4.5),
+    );
+    expect(
+      _contrast(AppColors.warningText, AppColors.warningBackground),
+      greaterThanOrEqualTo(4.5),
+    );
+    expect(
+      _contrast(AppColors.error, AppColors.peach),
+      greaterThanOrEqualTo(4.5),
+    );
+  });
+
+  testWidgets('Arabic welcome keeps RTL alignment at large text scale', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 884);
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
+
+    await tester.pumpWidget(const HelpingHandsApp());
+    await tester.pumpAndSettle();
+
+    final title = tester.widget<Text>(find.text('أهلاً بك في أيادي الخير'));
+    expect(title.textAlign, TextAlign.start);
+    expect(
+      Directionality.of(tester.element(find.text('أهلاً بك في أيادي الخير'))),
+      TextDirection.rtl,
+    );
+    expect(find.text('Helping Hands'), findsOneWidget);
+    await tester.ensureVisible(find.text('تسجيل الدخول إلى حساب حالي'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.text('تسجيل الدخول إلى حساب حالي')).bottom,
+      lessThanOrEqualTo(tester.view.physicalSize.height),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'English language option stays intact at accessibility text size',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 884);
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 2.2;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(
+        tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+      );
+
+      await tester.pumpWidget(const HelpingHandsApp());
+      await tester.tap(find.text('English').first);
+      await tester.pumpAndSettle();
+
+      final options = find.text('English');
+      expect(options, findsWidgets);
+      expect(tester.getSize(options.last).height, lessThan(55));
+      await tester.ensureVisible(find.text('Sign in to an existing account'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('shared form field exposes error and disabled states', (
     tester,
   ) async {
@@ -207,3 +288,11 @@ void main() {
 }
 
 void _noop() {}
+
+double _contrast(Color foreground, Color background) {
+  final first = foreground.computeLuminance();
+  final second = background.computeLuminance();
+  final lighter = first > second ? first : second;
+  final darker = first > second ? second : first;
+  return (lighter + 0.05) / (darker + 0.05);
+}

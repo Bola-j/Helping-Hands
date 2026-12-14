@@ -25,35 +25,40 @@ class BeneficiaryBottomNavigation extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: SizedBox(
-          height: 76,
-          child: Row(
-            children: [
-              _NavigationEntry(
-                icon: Icons.home_outlined,
-                selectedIcon: Icons.home,
-                label: appStrings.homeNavigation,
-                item: BeneficiaryNavigationItem.home,
-                selected: selected == BeneficiaryNavigationItem.home,
-                onTap: onSelected,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 76),
+          child: IntrinsicHeight(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  _NavigationEntry(
+                    icon: Icons.home_outlined,
+                    selectedIcon: Icons.home,
+                    label: appStrings.homeNavigation,
+                    item: BeneficiaryNavigationItem.home,
+                    selected: selected == BeneficiaryNavigationItem.home,
+                    onTap: onSelected,
+                  ),
+                  _NavigationEntry(
+                    icon: Icons.fact_check_outlined,
+                    selectedIcon: Icons.fact_check,
+                    label: appStrings.requestsNavigation,
+                    item: BeneficiaryNavigationItem.requests,
+                    selected: selected == BeneficiaryNavigationItem.requests,
+                    onTap: onSelected,
+                  ),
+                  _NavigationEntry(
+                    icon: Icons.person_outline,
+                    selectedIcon: Icons.person,
+                    label: appStrings.accountNavigation,
+                    item: BeneficiaryNavigationItem.account,
+                    selected: selected == BeneficiaryNavigationItem.account,
+                    onTap: onSelected,
+                  ),
+                ],
               ),
-              _NavigationEntry(
-                icon: Icons.fact_check_outlined,
-                selectedIcon: Icons.fact_check,
-                label: appStrings.requestsNavigation,
-                item: BeneficiaryNavigationItem.requests,
-                selected: selected == BeneficiaryNavigationItem.requests,
-                onTap: onSelected,
-              ),
-              _NavigationEntry(
-                icon: Icons.person_outline,
-                selectedIcon: Icons.person,
-                label: appStrings.accountNavigation,
-                item: BeneficiaryNavigationItem.account,
-                selected: selected == BeneficiaryNavigationItem.account,
-                onTap: onSelected,
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -83,18 +88,35 @@ class _NavigationEntry extends StatelessWidget {
     final color = selected ? AppColors.teal : AppColors.supportingText;
     return Expanded(
       child: Semantics(
+        container: true,
         button: onTap != null,
         selected: selected,
         label: label,
-        child: InkWell(
-          onTap: onTap == null ? null : () => onTap!(item),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(selected ? selectedIcon : icon, color: color, size: 22),
-              const SizedBox(height: 4),
-              Text(label, style: TextStyle(color: color, fontSize: 12)),
-            ],
+        child: ExcludeSemantics(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: InkWell(
+              onTap: onTap == null ? null : () => onTap!(item),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      selected ? selectedIcon : icon,
+                      color: color,
+                      size: 20,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: color, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),

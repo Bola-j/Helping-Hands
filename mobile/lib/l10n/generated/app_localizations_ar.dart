@@ -12,7 +12,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get switchLanguage => 'English';
 
   @override
-  String get phaseBadge => 'المرحلة ١ و ٢ · المستفيد';
+  String get switchToEnglish => 'التبديل إلى اللغة الإنجليزية';
+
+  @override
+  String get switchToArabic => 'التبديل إلى اللغة العربية';
 
   @override
   String get welcomeTitle => 'أهلاً بك في أيادي الخير';
@@ -188,12 +191,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل البريد الإلكتروني وكلمة المرور اللذين استخدمتهما لإنشاء حسابك.';
 
   @override
-  String get phaseSignIn => 'المرحلة ١ · تسجيل الدخول';
-
-  @override
-  String get phaseSessionExpired => 'انتهت الجلسة · المرحلة ١ و٢';
-
-  @override
   String get noBeneficiaryAccount => 'ليس لديك حساب مستفيد؟';
 
   @override
@@ -217,7 +214,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileTitle => 'الحساب والإعدادات';
 
   @override
-  String get profileSubtitle => 'المرحلة ١ و٢ · اللغة وتسجيل الخروج';
+  String get profileSubtitle => 'اللغة وتسجيل الخروج';
 
   @override
   String get englishLtr => 'English (LTR)';
@@ -248,10 +245,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختر نوع الدعم الذي يناسب احتياجك الحالي. يمكنك مراجعة التفاصيل قبل الإرسال.';
 
   @override
-  String get singleNeedRequest => 'طلب احتياج واحد (المرحلة ١)';
+  String get singleNeedRequest => 'طلب احتياج واحد';
 
   @override
-  String get multipleNeedsRequest => 'طلب احتياجات متعددة (المرحلة ٢)';
+  String get multipleNeedsRequest => 'طلب احتياجات متعددة';
 
   @override
   String get requestsTitle => 'طلباتي';
@@ -263,8 +260,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewAllRequests => 'عرض الكل';
 
   @override
-  String requestMetadata(Object count, Object date, Object phase) {
-    return 'المرحلة $phase · $count احتياجات · $date';
+  String requestMetadata(Object count, Object date) {
+    return '$count احتياجات · $date';
   }
 
   @override
@@ -353,18 +350,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get supportSingleNeedUnavailable =>
       'تسجيل الطلب غير متاح في هذا الإصدار بعد.';
-
-  @override
-  String get phaseSingleNeed => 'المرحلة ١ · احتياج واحد';
-
-  @override
-  String get phaseConfirmRequest => 'المرحلة ١ · التأكيدات';
-
-  @override
-  String get phaseSubmittingRequest => 'المرحلة ١ · إرسال الطلب';
-
-  @override
-  String get phaseReceipt => 'المرحلة ١ · تم الاستلام';
 
   @override
   String get singleNeedTitle => 'تسجيل طلب احتياج واحد';
@@ -509,9 +494,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noProfileForAccount => 'لم يتم العثور على ملف مستفيد واحد مطابق.';
 
   @override
-  String get multiNeedPhase => 'المرحلة ٢ · احتياجات متعددة';
-
-  @override
   String get multiNeedTitle => 'اختر الاحتياجات من الدليل الحالي';
 
   @override
@@ -651,6 +633,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requestProgressReported => 'الكمية المُبلَّغ عنها من المشارك';
+
+  @override
+  String requestProgressAcceptedPercent(int percent) {
+    return 'تم قبول $percent٪ من الكمية المطلوبة';
+  }
 
   @override
   String get requestProgressRemaining => 'المتبقي';

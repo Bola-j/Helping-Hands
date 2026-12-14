@@ -45,6 +45,14 @@ class MyRequestsPage extends StatelessWidget {
             ),
             child: RequestsContent(
               state: state,
+              onRequestTap: (request) => Navigator.pushNamed(
+                context,
+                AppRoutes.requestDetails,
+                arguments: RequestProgressRouteArguments(
+                  requestId: request.id,
+                  user: user,
+                ),
+              ),
               onRetry: () => context.read<RequestsBloc>().add(
                 const RequestsRefreshRequested(),
               ),

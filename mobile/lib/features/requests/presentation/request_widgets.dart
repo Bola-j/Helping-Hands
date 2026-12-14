@@ -10,15 +10,17 @@ import '../domain/beneficiary_request.dart';
 import '../domain/requests_failure.dart';
 
 class RequestCard extends StatelessWidget {
-  const RequestCard({required this.request, super.key});
+  const RequestCard({required this.request, this.onTap, super.key});
 
   final BeneficiaryRequest request;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     return AppCard(
+      onTap: onTap,
       padding: const EdgeInsets.all(16),
       borderRadius: 18,
       child: Column(
@@ -38,7 +40,7 @@ class RequestCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              _StatusBadge(status: request.status),
+              RequestStatusBadge(status: request.status),
             ],
           ),
           const SizedBox(height: 8),
@@ -108,8 +110,8 @@ class RequestCard extends StatelessWidget {
   }
 }
 
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.status});
+class RequestStatusBadge extends StatelessWidget {
+  const RequestStatusBadge({required this.status, super.key});
 
   final String status;
 
@@ -208,6 +210,7 @@ class RequestsContent extends StatelessWidget {
     required this.onRetry,
     this.onLoadMore,
     this.onEmptyAction,
+    this.onRequestTap,
     super.key,
   });
 
@@ -215,6 +218,7 @@ class RequestsContent extends StatelessWidget {
   final VoidCallback onRetry;
   final VoidCallback? onLoadMore;
   final VoidCallback? onEmptyAction;
+  final ValueChanged<BeneficiaryRequest>? onRequestTap;
 
   @override
   Widget build(BuildContext context) {
@@ -366,7 +370,12 @@ class RequestsContent extends StatelessWidget {
     itemCount: items.length + (hasMore ? 1 : 0),
     separatorBuilder: (_, _) => const SizedBox(height: 12),
     itemBuilder: (context, index) => index < items.length
-        ? RequestCard(request: items[index])
+        ? RequestCard(
+            request: items[index],
+            onTap: onRequestTap == null
+                ? null
+                : () => onRequestTap!(items[index]),
+          )
         : AppButton(
             label: strings.loadMore,
             isLoading: loadingMore,

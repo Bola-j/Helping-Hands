@@ -646,4 +646,214 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get multiNeedTryAgain => 'Try again';
+
+  @override
+  String get requestDetailsTitle => 'Request details';
+
+  @override
+  String get requestDetailsSubtitle => 'Progress and updates for your request';
+
+  @override
+  String get requestProgressOverview => 'Request status';
+
+  @override
+  String get requestProgressNeedsTitle => 'Progress by need';
+
+  @override
+  String get requestProgressRequired => 'Requested';
+
+  @override
+  String get requestProgressAssigned => 'Assigned';
+
+  @override
+  String get requestProgressAccepted => 'Accepted quantity';
+
+  @override
+  String get requestProgressReported => 'Participant-reported quantity';
+
+  @override
+  String get requestProgressRemaining => 'Remaining';
+
+  @override
+  String get requestProgressNoAssignments =>
+      'No portions have been assigned yet.';
+
+  @override
+  String get requestProgressHistoryButton => 'View request history';
+
+  @override
+  String get requestProgressRefresh => 'Refresh status';
+
+  @override
+  String get requestProgressStale => 'Showing the last loaded status';
+
+  @override
+  String get requestProgressStaleBody =>
+      'The latest update could not be loaded. Refresh before acting on this information.';
+
+  @override
+  String get requestProgressUnavailable =>
+      'Request details are temporarily unavailable.';
+
+  @override
+  String get requestProgressNotAvailable =>
+      'This request is not available to this account or no longer exists.';
+
+  @override
+  String get requestProgressDenied =>
+      'This account is not allowed to view this request.';
+
+  @override
+  String get requestProgressExpired =>
+      'Your session has expired. Sign in to view this request again.';
+
+  @override
+  String get requestProgressUnexpected =>
+      'We could not load this request. Try again.';
+
+  @override
+  String get requestProgressParticipantReport => 'Participant report';
+
+  @override
+  String get requestProgressReportDisclaimer =>
+      'A report or review is a recorded update; it does not independently prove assistance was delivered.';
+
+  @override
+  String get requestProgressUnresolved =>
+      'Some of this need remains unresolved. Assistance is arranged outside the platform; check here for later recorded updates.';
+
+  @override
+  String get requestHistoryTitle => 'Request history';
+
+  @override
+  String requestHistorySubtitle(Object reference) {
+    return 'Recorded updates for $reference';
+  }
+
+  @override
+  String get requestHistoryEmpty =>
+      'No history updates are available for this request yet.';
+
+  @override
+  String get requestHistoryDisclaimer =>
+      'This timeline shows updates available to your account. A participant report or review is not proof that assistance was delivered.';
+
+  @override
+  String get requestHistoryRequest => 'Request';
+
+  @override
+  String get requestHistoryNeed => 'Need';
+
+  @override
+  String get requestHistoryReferral => 'Assigned portion';
+
+  @override
+  String get requestHistoryUpdate => 'Recorded update';
+
+  @override
+  String get requestHistorySubmitted => 'Request submitted';
+
+  @override
+  String get requestHistoryRequestAccepted => 'Request accepted after review';
+
+  @override
+  String get requestHistoryRequestRejected => 'Request rejected after review';
+
+  @override
+  String get requestHistoryRequestUpdated => 'Request details updated';
+
+  @override
+  String get requestHistoryAssigned => 'A portion was assigned';
+
+  @override
+  String get requestHistorySplitAllocated => 'Assigned portions updated';
+
+  @override
+  String get requestHistoryClarification => 'Clarification requested';
+
+  @override
+  String get requestHistoryClarificationSubmitted =>
+      'Clarification response submitted';
+
+  @override
+  String get requestHistoryAccepted => 'Need accepted after review';
+
+  @override
+  String get requestHistoryRejected => 'Need rejected after review';
+
+  @override
+  String get requestHistoryPartiallyAccepted => 'Request partially accepted';
+
+  @override
+  String get requestHistoryFullyAccepted => 'All needs accepted';
+
+  @override
+  String get requestHistoryFullyRejected => 'All needs rejected';
+
+  @override
+  String get requestHistoryClosed => 'Request closed';
+
+  @override
+  String get requestClarificationTitle => 'Clarification needed';
+
+  @override
+  String get requestClarificationBody =>
+      'Review the requested clarification and provide the missing information.';
+
+  @override
+  String get requestClarificationReason => 'Requested information';
+
+  @override
+  String get requestClarificationRespond => 'Respond to clarification';
+
+  @override
+  String get requestClarificationUpdateRequest => 'Update request description';
+
+  @override
+  String get requestClarificationExplain => 'Your response';
+
+  @override
+  String get requestClarificationDescriptionHint =>
+      'Update the request description with the requested information';
+
+  @override
+  String get requestClarificationSubmit => 'Send response';
+
+  @override
+  String get requestClarificationCancel => 'Cancel';
+
+  @override
+  String get requestClarificationSubmitted =>
+      'Your clarification response was recorded.';
+
+  @override
+  String get requestClarificationFailureTitle =>
+      'The clarification response needs attention';
+
+  @override
+  String get requestClarificationStale =>
+      'This request changed. Refresh its status before responding again.';
+
+  @override
+  String get requestClarificationInvalid =>
+      'Enter the requested information before sending.';
+
+  @override
+  String get requestClarificationOutcomeUnknown =>
+      'We couldn\'t confirm whether the response was recorded. Refresh the request status before sending again.';
+
+  @override
+  String get requestClarificationUnavailable =>
+      'The response could not be confirmed. Refresh the request before trying again.';
+
+  @override
+  String get requestClarificationDenied =>
+      'This account is not allowed to respond to this request.';
+
+  @override
+  String get requestClarificationUnexpected =>
+      'The response could not be completed. Refresh the request and try again.';
+
+  @override
+  String get requestHistoryTimeUnknown => 'Time unavailable';
 }

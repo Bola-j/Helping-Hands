@@ -627,4 +627,208 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get multiNeedTryAgain => 'حاول مجدداً';
+
+  @override
+  String get requestDetailsTitle => 'تفاصيل الطلب';
+
+  @override
+  String get requestDetailsSubtitle => 'حالة طلبك والتحديثات المسجلة';
+
+  @override
+  String get requestProgressOverview => 'حالة الطلب';
+
+  @override
+  String get requestProgressNeedsTitle => 'التقدم لكل احتياج';
+
+  @override
+  String get requestProgressRequired => 'المطلوب';
+
+  @override
+  String get requestProgressAssigned => 'المخصص';
+
+  @override
+  String get requestProgressAccepted => 'الكمية المقبولة';
+
+  @override
+  String get requestProgressReported => 'الكمية المُبلَّغ عنها من المشارك';
+
+  @override
+  String get requestProgressRemaining => 'المتبقي';
+
+  @override
+  String get requestProgressNoAssignments =>
+      'لم يتم تخصيص أجزاء من الاحتياج بعد.';
+
+  @override
+  String get requestProgressHistoryButton => 'عرض سجل الطلب';
+
+  @override
+  String get requestProgressRefresh => 'تحديث الحالة';
+
+  @override
+  String get requestProgressStale => 'نعرض آخر حالة تم تحميلها';
+
+  @override
+  String get requestProgressStaleBody =>
+      'تعذر تحميل آخر تحديث. حدّث الحالة قبل اتخاذ إجراء بناءً على هذه المعلومات.';
+
+  @override
+  String get requestProgressUnavailable => 'تفاصيل الطلب غير متاحة مؤقتاً.';
+
+  @override
+  String get requestProgressNotAvailable =>
+      'هذا الطلب غير متاح لهذا الحساب أو لم يعد موجوداً.';
+
+  @override
+  String get requestProgressDenied => 'لا يملك هذا الحساب صلاحية عرض الطلب.';
+
+  @override
+  String get requestProgressExpired =>
+      'انتهت جلستك. سجّل الدخول مجدداً لعرض هذا الطلب.';
+
+  @override
+  String get requestProgressUnexpected => 'تعذر تحميل الطلب. حاول مرة أخرى.';
+
+  @override
+  String get requestProgressParticipantReport => 'تقرير مشارك';
+
+  @override
+  String get requestProgressReportDisclaimer =>
+      'التقرير أو المراجعة تحديث مسجل، ولا يثبت وحده أن المساعدة قد تم تقديمها.';
+
+  @override
+  String get requestProgressUnresolved =>
+      'ما زال جزء من هذا الاحتياج دون حل. يتم ترتيب المساعدة خارج المنصة؛ تحقق هنا لاحقاً من التحديثات المسجلة.';
+
+  @override
+  String get requestHistoryTitle => 'سجل الطلب';
+
+  @override
+  String requestHistorySubtitle(Object reference) {
+    return 'التحديثات المسجلة للطلب $reference';
+  }
+
+  @override
+  String get requestHistoryEmpty =>
+      'لا توجد تحديثات متاحة في سجل هذا الطلب بعد.';
+
+  @override
+  String get requestHistoryDisclaimer =>
+      'يعرض هذا التسلسل التحديثات المتاحة لحسابك. تقرير المشارك أو مراجعته لا يثبت أن المساعدة قد تم تقديمها.';
+
+  @override
+  String get requestHistoryRequest => 'الطلب';
+
+  @override
+  String get requestHistoryNeed => 'الاحتياج';
+
+  @override
+  String get requestHistoryReferral => 'الجزء المخصص';
+
+  @override
+  String get requestHistoryUpdate => 'تحديث مسجل';
+
+  @override
+  String get requestHistorySubmitted => 'تم إرسال الطلب';
+
+  @override
+  String get requestHistoryRequestAccepted => 'تم قبول الطلب بعد المراجعة';
+
+  @override
+  String get requestHistoryRequestRejected => 'تم رفض الطلب بعد المراجعة';
+
+  @override
+  String get requestHistoryRequestUpdated => 'تم تحديث تفاصيل الطلب';
+
+  @override
+  String get requestHistoryAssigned => 'تم تخصيص جزء من الطلب';
+
+  @override
+  String get requestHistorySplitAllocated => 'تم تحديث الأجزاء المخصصة';
+
+  @override
+  String get requestHistoryClarification => 'طُلب توضيح';
+
+  @override
+  String get requestHistoryClarificationSubmitted => 'تم إرسال رد التوضيح';
+
+  @override
+  String get requestHistoryAccepted => 'تم قبول الاحتياج بعد المراجعة';
+
+  @override
+  String get requestHistoryRejected => 'تم رفض الاحتياج بعد المراجعة';
+
+  @override
+  String get requestHistoryPartiallyAccepted => 'تم قبول الطلب جزئياً';
+
+  @override
+  String get requestHistoryFullyAccepted => 'تم قبول جميع الاحتياجات';
+
+  @override
+  String get requestHistoryFullyRejected => 'تم رفض جميع الاحتياجات';
+
+  @override
+  String get requestHistoryClosed => 'تم إغلاق الطلب';
+
+  @override
+  String get requestClarificationTitle => 'مطلوب توضيح';
+
+  @override
+  String get requestClarificationBody =>
+      'راجع التوضيح المطلوب وأرسل المعلومات الناقصة.';
+
+  @override
+  String get requestClarificationReason => 'المعلومات المطلوبة';
+
+  @override
+  String get requestClarificationRespond => 'الرد على طلب التوضيح';
+
+  @override
+  String get requestClarificationUpdateRequest => 'تحديث وصف الطلب';
+
+  @override
+  String get requestClarificationExplain => 'ردك';
+
+  @override
+  String get requestClarificationDescriptionHint =>
+      'حدّث وصف الطلب بالمعلومات المطلوبة';
+
+  @override
+  String get requestClarificationSubmit => 'إرسال الرد';
+
+  @override
+  String get requestClarificationCancel => 'إلغاء';
+
+  @override
+  String get requestClarificationSubmitted => 'تم تسجيل رد التوضيح.';
+
+  @override
+  String get requestClarificationFailureTitle => 'يحتاج رد التوضيح إلى مراجعة';
+
+  @override
+  String get requestClarificationStale =>
+      'تغير الطلب. حدّث حالته قبل إرسال رد آخر.';
+
+  @override
+  String get requestClarificationInvalid =>
+      'أدخل المعلومات المطلوبة قبل الإرسال.';
+
+  @override
+  String get requestClarificationOutcomeUnknown =>
+      'تعذر التأكد من تسجيل الرد. حدّث حالة الطلب قبل الإرسال مرة أخرى.';
+
+  @override
+  String get requestClarificationUnavailable =>
+      'تعذر تأكيد الرد. حدّث الطلب قبل المحاولة مجدداً.';
+
+  @override
+  String get requestClarificationDenied =>
+      'لا يملك هذا الحساب صلاحية الرد على الطلب.';
+
+  @override
+  String get requestClarificationUnexpected =>
+      'تعذر إكمال الرد. حدّث الطلب ثم حاول مجدداً.';
+
+  @override
+  String get requestHistoryTimeUnknown => 'الوقت غير متاح';
 }

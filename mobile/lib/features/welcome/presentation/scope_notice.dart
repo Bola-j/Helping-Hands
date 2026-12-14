@@ -11,34 +11,30 @@ class ScopeNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textDirection = Directionality.of(context);
     return AppCard(
-      backgroundColor: AppColors.scopeSurface,
+      padding: const EdgeInsets.all(20),
+      backgroundColor: AppColors.white,
       child: Row(
-        textDirection: TextDirection.ltr,
+        textDirection: textDirection,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SvgPicture.asset('assets/icons/scope-shield.svg'),
+          const SizedBox(width: 12),
           Expanded(
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: Text(
-                text,
-                textAlign: TextAlign.right,
-                style: const TextStyle(
-                  color: AppColors.navy,
-                  fontFamily: 'Cabin',
-                  fontFamilyFallback: ['NotoSansArabic'],
-                  fontSize: 14,
-                  height: 21 / 14,
-                  fontVariations: [
-                    FontVariation('wght', 400),
-                    FontVariation('wdth', 62.5),
-                  ],
-                ),
+            child: Text(
+              text,
+              textAlign: TextAlign.start,
+              style: const TextStyle(
+                color: AppColors.ink,
+                fontFamily: 'DMSans',
+                fontFamilyFallback: ['NotoSansArabic'],
+                fontSize: 14,
+                height: 21 / 14,
+                fontWeight: FontWeight.w400,
               ),
             ),
           ),
-          const SizedBox(width: 12),
-          SvgPicture.asset('assets/icons/scope-shield.svg'),
         ],
       ),
     );

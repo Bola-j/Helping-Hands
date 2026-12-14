@@ -64,7 +64,7 @@ class AppTextField extends StatelessWidget {
         enableSuggestions: enableSuggestions,
         style: const TextStyle(
           color: AppColors.navy,
-          fontFamily: 'Cabin',
+          fontFamily: 'DMSans',
           fontFamilyFallback: ['NotoSansArabic'],
           fontSize: 16,
         ),

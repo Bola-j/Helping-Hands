@@ -15,24 +15,22 @@ class LanguageChoiceCard extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final selectedLanguage = Localizations.localeOf(context).languageCode;
     return AppCard(
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               strings.chooseLanguage,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.start,
               style: const TextStyle(
-                color: AppColors.navy,
-                fontFamily: 'Cabin',
+                color: AppColors.ink,
+                fontFamily: 'DMSans',
                 fontFamilyFallback: ['NotoSansArabic'],
                 fontSize: 16,
                 height: 24 / 16,
-                fontVariations: [
-                  FontVariation('wght', 600),
-                  FontVariation('wdth', 75),
-                ],
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
@@ -99,21 +97,16 @@ class _LanguageOption extends StatelessWidget {
                   Text(
                     label,
                     style: TextStyle(
-                      color: selected ? AppColors.selectedText : AppColors.navy,
-                      fontFamily: languageCode == 'ar' && selected
-                          ? 'FreeSerif'
-                          : 'Cabin',
+                      color: selected ? AppColors.ink : AppColors.ink,
+                      fontFamily: languageCode == 'ar'
+                          ? 'NotoSansArabic'
+                          : 'DMSans',
                       fontFamilyFallback: languageCode == 'ar'
-                          ? ['NotoSansArabic']
+                          ? const ['DMSans']
                           : null,
                       fontSize: 15,
                       height: 20 / 15,
-                      fontVariations: languageCode == 'ar' && selected
-                          ? null
-                          : const [
-                              FontVariation('wght', 600),
-                              FontVariation('wdth', 75),
-                            ],
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   if (selected) ...[

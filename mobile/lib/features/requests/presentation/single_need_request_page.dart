@@ -690,7 +690,7 @@ class _SuccessMark extends StatelessWidget {
     width: 64,
     height: 64,
     decoration: const BoxDecoration(
-      color: Color(0xFFE6F3EF),
+      color: AppColors.peach,
       shape: BoxShape.circle,
     ),
     child: const Center(

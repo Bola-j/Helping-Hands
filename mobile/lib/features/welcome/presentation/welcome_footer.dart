@@ -33,7 +33,7 @@ class WelcomeFooter extends StatelessWidget {
             width: 128,
             height: 4,
             decoration: const BoxDecoration(
-              color: AppColors.border,
+              color: AppColors.line,
               borderRadius: BorderRadius.all(Radius.circular(999)),
             ),
           ),

@@ -36,6 +36,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'large text keeps the registration action reachable by scrolling',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 884);
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 2.2;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(
+        tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+      );
+      await _pumpPage(tester, FakeRegistrationRepository());
+
+      await tester.ensureVisible(find.text('Create account').last);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Password'), findsOneWidget);
+      expect(
+        tester.getRect(find.text('Create account').last).bottom,
+        lessThanOrEqualTo(tester.view.physicalSize.height),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('validates API-required fields and explicit profile choice', (
     tester,
   ) async {

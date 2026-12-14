@@ -48,172 +48,211 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 25),
           child: BlocBuilder<CreateAccountBloc, CreateAccountState>(
-            builder: (context, state) => Column(
-              children: [
-                _buildHeader(context, strings),
-                Expanded(
-                  child: SizedBox.expand(
-                    key: const ValueKey('create-account-form-area'),
-                    child: state is CreateAccountSuccess
-                        ? _buildSuccess(strings, state.registration)
-                        : _buildForm(strings, state),
+            builder: (context, state) {
+              final needsScrolling =
+                  MediaQuery.textScalerOf(context).scale(16) > 24;
+              final form = state is CreateAccountSuccess
+                  ? _buildSuccess(strings, state.registration)
+                  : _buildForm(strings, state, scrollable: !needsScrolling);
+              if (needsScrolling) {
+                return SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildHeader(context, strings, largeText: true),
+                      const SizedBox(height: 16),
+                      form,
+                      const SizedBox(height: 16),
+                      _buildFooter(context, strings, state),
+                    ],
                   ),
-                ),
-                _buildFooter(context, strings, state),
-              ],
-            ),
+                );
+              }
+              return Column(
+                children: [
+                  _buildHeader(context, strings, largeText: false),
+                  Expanded(
+                    child: SizedBox.expand(
+                      key: const ValueKey('create-account-form-area'),
+                      child: form,
+                    ),
+                  ),
+                  _buildFooter(context, strings, state),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context, AppLocalizations strings) =>
-      SizedBox(
+  Widget _buildHeader(
+    BuildContext context,
+    AppLocalizations strings, {
+    required bool largeText,
+  }) {
+    final row = Row(
+      children: [
+        IconButton(
+          tooltip: strings.back,
+          onPressed: () => Navigator.maybePop(context),
+          icon: Icon(
+            Icons.arrow_back,
+            textDirection: Directionality.of(context),
+          ),
+          color: AppColors.navy,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            strings.createBeneficiaryAccount,
+            style: const TextStyle(
+              color: AppColors.navy,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    );
+    if (!largeText) {
+      return SizedBox(
         key: const ValueKey('create-account-header'),
         height: 73,
-        child: Row(
-          children: [
-            IconButton(
-              tooltip: strings.back,
-              onPressed: () => Navigator.maybePop(context),
-              icon: Icon(
-                Icons.arrow_back,
-                textDirection: Directionality.of(context),
-              ),
-              color: AppColors.navy,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                strings.createBeneficiaryAccount,
-                style: const TextStyle(
-                  color: AppColors.navy,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
+        child: row,
       );
+    }
+    return ConstrainedBox(
+      key: const ValueKey('create-account-header'),
+      constraints: const BoxConstraints(minHeight: 73),
+      child: row,
+    );
+  }
 
-  Widget _buildForm(AppLocalizations strings, CreateAccountState state) {
+  Widget _buildForm(
+    AppLocalizations strings,
+    CreateAccountState state, {
+    required bool scrollable,
+  }) {
     final submitting = state is CreateAccountSubmitting;
-    return SingleChildScrollView(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      child: Form(
-        key: _formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              strings.registrationIntro,
-              style: const TextStyle(color: AppColors.supportingText),
-            ),
-            const SizedBox(height: 20),
-            AppTextField(
-              controller: _nameController,
-              enabled: !submitting,
-              label: strings.fullName,
-              keyboardType: TextInputType.name,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.name],
-              validator: (value) => _validateName(value, strings),
-            ),
-            const SizedBox(height: 14),
-            AppTextField(
-              controller: _emailController,
-              enabled: !submitting,
-              label: strings.email,
-              keyboardType: TextInputType.emailAddress,
-              textDirection: TextDirection.ltr,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.email],
-              autocorrect: false,
-              enableSuggestions: false,
-              validator: (value) => _validateEmail(value, strings),
-            ),
-            const SizedBox(height: 14),
-            AppTextField(
-              controller: _passwordController,
-              enabled: !submitting,
-              label: strings.password,
-              textDirection: TextDirection.ltr,
-              obscureText: !_isPasswordVisible,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.newPassword],
-              autocorrect: false,
-              enableSuggestions: false,
-              suffixIcon: IconButton(
-                tooltip: _isPasswordVisible
-                    ? strings.hidePassword
-                    : strings.showPassword,
-                onPressed: submitting
-                    ? null
-                    : () => setState(
-                        () => _isPasswordVisible = !_isPasswordVisible,
-                      ),
-                icon: Icon(
-                  _isPasswordVisible ? Icons.visibility_off : Icons.visibility,
-                ),
-              ),
-              validator: (value) => _validatePassword(value, strings),
-            ),
-            const SizedBox(height: 14),
-            AppTextField(
-              controller: _contactController,
-              enabled: !submitting,
-              label: strings.contactDetailsOptional,
-              hintText: strings.contactDetailsHint,
-              keyboardType: TextInputType.text,
-              textInputAction: TextInputAction.done,
-              validator: (value) => _validateContact(value, strings),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              strings.profileFor,
-              style: const TextStyle(
-                color: AppColors.navy,
-                fontWeight: FontWeight.w600,
+    final form = Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            strings.registrationIntro,
+            style: const TextStyle(color: AppColors.supportingText),
+          ),
+          const SizedBox(height: 20),
+          AppTextField(
+            controller: _nameController,
+            enabled: !submitting,
+            label: strings.fullName,
+            keyboardType: TextInputType.name,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.name],
+            validator: (value) => _validateName(value, strings),
+          ),
+          const SizedBox(height: 14),
+          AppTextField(
+            controller: _emailController,
+            enabled: !submitting,
+            label: strings.email,
+            keyboardType: TextInputType.emailAddress,
+            textDirection: TextDirection.ltr,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.email],
+            autocorrect: false,
+            enableSuggestions: false,
+            validator: (value) => _validateEmail(value, strings),
+          ),
+          const SizedBox(height: 14),
+          AppTextField(
+            controller: _passwordController,
+            enabled: !submitting,
+            label: strings.password,
+            textDirection: TextDirection.ltr,
+            obscureText: !_isPasswordVisible,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.newPassword],
+            autocorrect: false,
+            enableSuggestions: false,
+            suffixIcon: IconButton(
+              tooltip: _isPasswordVisible
+                  ? strings.hidePassword
+                  : strings.showPassword,
+              onPressed: submitting
+                  ? null
+                  : () => setState(
+                      () => _isPasswordVisible = !_isPasswordVisible,
+                    ),
+              icon: Icon(
+                _isPasswordVisible ? Icons.visibility_off : Icons.visibility,
               ),
             ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: _familyChoice(
-                    label: strings.forMe,
-                    value: false,
-                    enabled: !submitting,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _familyChoice(
-                    label: strings.forFamily,
-                    value: true,
-                    enabled: !submitting,
-                  ),
-                ),
-              ],
+            validator: (value) => _validatePassword(value, strings),
+          ),
+          const SizedBox(height: 14),
+          AppTextField(
+            controller: _contactController,
+            enabled: !submitting,
+            label: strings.contactDetailsOptional,
+            hintText: strings.contactDetailsHint,
+            keyboardType: TextInputType.text,
+            textInputAction: TextInputAction.done,
+            validator: (value) => _validateContact(value, strings),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            strings.profileFor,
+            style: const TextStyle(
+              color: AppColors.navy,
+              fontWeight: FontWeight.w600,
             ),
-            if (_attemptedSubmit && _isFamily == null)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(start: 12, top: 6),
-                child: Text(
-                  strings.profileForRequired,
-                  style: const TextStyle(color: AppColors.error, fontSize: 12),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _familyChoice(
+                  label: strings.forMe,
+                  value: false,
+                  enabled: !submitting,
                 ),
               ),
-            if (state is CreateAccountFailureState) ...[
-              const SizedBox(height: 16),
-              _buildError(strings, state.type),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _familyChoice(
+                  label: strings.forFamily,
+                  value: true,
+                  enabled: !submitting,
+                ),
+              ),
             ],
+          ),
+          if (_attemptedSubmit && _isFamily == null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 12, top: 6),
+              child: Text(
+                strings.profileForRequired,
+                style: const TextStyle(color: AppColors.error, fontSize: 12),
+              ),
+            ),
+          if (state is CreateAccountFailureState) ...[
+            const SizedBox(height: 16),
+            _buildError(strings, state.type),
           ],
-        ),
+        ],
       ),
     );
+    return scrollable
+        ? SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            child: form,
+          )
+        : form;
   }
 
   Widget _familyChoice({
@@ -256,49 +295,43 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
   Widget _buildSuccess(
     AppLocalizations strings,
     BeneficiaryRegistration registration,
-  ) => SingleChildScrollView(
-    child: AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Icon(
-            Icons.check_circle_outline,
+  ) => AppCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Icon(Icons.check_circle_outline, color: AppColors.teal, size: 40),
+        const SizedBox(height: 12),
+        Text(
+          strings.registrationSuccess,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: AppColors.navy,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          strings.registrationNextStep,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: AppColors.supportingText),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          strings.beneficiaryReference(isolateLtr(registration.reference)),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
             color: AppColors.teal,
-            size: 40,
+            fontWeight: FontWeight.w700,
           ),
-          const SizedBox(height: 12),
-          Text(
-            strings.registrationSuccess,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.navy,
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            strings.registrationNextStep,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.supportingText),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            strings.beneficiaryReference(isolateLtr(registration.reference)),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.teal,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            registration.email,
-            textDirection: TextDirection.ltr,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          registration.email,
+          textDirection: TextDirection.ltr,
+          textAlign: TextAlign.center,
+        ),
+      ],
     ),
   );
 
@@ -308,9 +341,9 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
     CreateAccountState state,
   ) {
     if (state is CreateAccountSuccess) {
-      return SizedBox(
+      return ConstrainedBox(
         key: const ValueKey('create-account-footer'),
-        height: 117,
+        constraints: const BoxConstraints(minHeight: 117),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -331,9 +364,9 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
         ),
       );
     }
-    return SizedBox(
+    return ConstrainedBox(
       key: const ValueKey('create-account-footer'),
-      height: 117,
+      constraints: const BoxConstraints(minHeight: 117),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -352,7 +385,6 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 : () => Navigator.pushNamed(context, AppRoutes.signIn),
             isEnabled: state is! CreateAccountSubmitting,
           ),
-          const Spacer(),
         ],
       ),
     );

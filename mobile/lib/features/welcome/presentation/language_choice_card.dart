@@ -14,6 +14,7 @@ class LanguageChoiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final selectedLanguage = Localizations.localeOf(context).languageCode;
+    final stackedOptions = MediaQuery.textScalerOf(context).scale(15) > 24;
     return AppCard(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -35,26 +36,39 @@ class LanguageChoiceCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            textDirection: TextDirection.ltr,
-            children: [
-              Expanded(
-                child: _LanguageOption(
-                  languageCode: 'en',
-                  label: strings.english,
-                  selected: selectedLanguage == 'en',
+          if (stackedOptions) ...[
+            _LanguageOption(
+              languageCode: 'en',
+              label: strings.english,
+              selected: selectedLanguage == 'en',
+            ),
+            const SizedBox(height: 8),
+            _LanguageOption(
+              languageCode: 'ar',
+              label: strings.arabic,
+              selected: selectedLanguage == 'ar',
+            ),
+          ] else
+            Row(
+              textDirection: TextDirection.ltr,
+              children: [
+                Expanded(
+                  child: _LanguageOption(
+                    languageCode: 'en',
+                    label: strings.english,
+                    selected: selectedLanguage == 'en',
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _LanguageOption(
-                  languageCode: 'ar',
-                  label: strings.arabic,
-                  selected: selectedLanguage == 'ar',
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _LanguageOption(
+                    languageCode: 'ar',
+                    label: strings.arabic,
+                    selected: selectedLanguage == 'ar',
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
     );

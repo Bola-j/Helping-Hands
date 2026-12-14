@@ -13,15 +13,39 @@ class WelcomePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-          child: Column(
-            children: [
-              const WelcomeHeader(),
-              const Expanded(child: WelcomeContentViewport()),
-              const WelcomeFooter(),
-            ],
-          ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final needsScrolling =
+                MediaQuery.textScalerOf(context).scale(16) > 24;
+            final padding = const EdgeInsets.fromLTRB(16, 16, 16, 24);
+            if (needsScrolling) {
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: padding,
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      WelcomeHeader(),
+                      SizedBox(height: 24),
+                      WelcomeContent(),
+                      SizedBox(height: 24),
+                      WelcomeFooter(),
+                    ],
+                  ),
+                ),
+              );
+            }
+            return Padding(
+              padding: padding,
+              child: const Column(
+                children: [
+                  WelcomeHeader(),
+                  Expanded(child: WelcomeContentViewport()),
+                  WelcomeFooter(),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

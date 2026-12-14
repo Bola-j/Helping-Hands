@@ -49,6 +49,28 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('large text keeps sign-in fields and actions reachable', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 2.2;
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
+    await _pumpAtDesignSize(tester, WidgetSessionRepository());
+
+    await tester.ensureVisible(find.byKey(const ValueKey('sign-in-password')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('sign-in-password')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('sign-in-submit')));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getRect(find.byKey(const ValueKey('sign-in-submit'))).bottom,
+      lessThanOrEqualTo(tester.view.physicalSize.height),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'shows invalid-credential response without exposing credentials',
     (tester) async {

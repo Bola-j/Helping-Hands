@@ -211,8 +211,39 @@ void main() {
       TextDirection.rtl,
     );
     expect(find.text('Helping Hands'), findsOneWidget);
+    await tester.ensureVisible(find.text('تسجيل الدخول إلى حساب حالي'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.text('تسجيل الدخول إلى حساب حالي')).bottom,
+      lessThanOrEqualTo(tester.view.physicalSize.height),
+    );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'English language option stays intact at accessibility text size',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 884);
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 2.2;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(
+        tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+      );
+
+      await tester.pumpWidget(const HelpingHandsApp());
+      await tester.tap(find.text('English').first);
+      await tester.pumpAndSettle();
+
+      final options = find.text('English');
+      expect(options, findsWidgets);
+      expect(tester.getSize(options.last).height, lessThan(55));
+      await tester.ensureVisible(find.text('Sign in to an existing account'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('shared form field exposes error and disabled states', (
     tester,

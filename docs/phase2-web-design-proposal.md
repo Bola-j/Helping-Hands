@@ -1,13 +1,13 @@
 # Phase 2 React website design proposal
 
-**Ticket:** #209 · **Status:** proposal for team review; not approved for Phase 2 entry  
+**Ticket:** #209 · **Status:** approved by the product owner on 15 December 2026 for Phase 2 design entry; implementation remains in #210 and #218
 **Scope:** design and information architecture only. This document does not claim that the proposed redesign has been implemented.
 
 Review the companion [responsive design board](phase2-web-design-board.html) in a browser. It provides role-host concepts, key workflow screen compositions, reusable states and responsive layout examples. The board is a static design artifact, not part of the React application.
 
 ## 1. Current product and web baseline
 
-The current React site is a single-host JavaScript browser application. Public routes include `/`, `/how-it-works`, `/login`, `/register/beneficiary` and `/register/charity`. Authenticated role workspaces include beneficiary request submission and progress; charity application, service/capacity and assigned referrals; and coordinator request review, matching/referral, follow-up/closure, service standards and charity-application review. The website is not a PWA. Third-party requester mobile work remains Flutter scope.
+The current React site is a single-host JavaScript browser application. Public routes include `/`, `/how-it-works`, `/login`, `/register/beneficiary` and `/register/charity`. Authenticated role workspaces include beneficiary request submission and progress; charity application, service/capacity and assigned referrals; and coordinator request review, matching/referral, follow-up/closure, service standards and charity-application review. The website is not a PWA. Phase 2 plans separate third-party requester journeys in Flutter #142 and web #218, backed by API #217; these are proposed work, not current routes.
 
 The signed-in navigation currently derives links from the session roles. Both `Coordinator` and `Administrator` receive coordinator links because administrators inherit coordinator permissions. Existing account and registration behavior is material to the design: beneficiary and charity registration do not create an authenticated session, the beneficiary must sign in separately to submit a request, and a charity applicant waits for coordinator approval before it can act as an active charity representative.
 
@@ -19,11 +19,11 @@ Use placeholders until a production registrable domain is selected. Examples bel
 
 | Host | Intended audience | Allowed roles | Main entry paths | Wrong-host behavior |
 | --- | --- | --- | --- | --- |
-| `requester.<domain>` | People asking for help | `Beneficiary`; future browser requester role only if separately approved | Requester landing, beneficiary sign-in, beneficiary signup, request support, own progress | Explain that this host is for requester tasks. Offer a link to the correct host only when the server-confirmed session authorizes a destination; otherwise offer sign-out and sign-in on this host. |
+| `requester.<domain>` | Beneficiaries and third-party requesters | `Beneficiary`; proposed separate third-party requester identity from API #217 | Requester landing, separate registration/sign-in paths, own request intake and progress, approved completion and optional confirmation/dispute | Explain that this host is for requester tasks. Offer a link to the correct host only when the server-confirmed session authorizes a destination; otherwise offer sign-out and sign-in on this host. |
 | `charity.<domain>` | Charity applicant and representative | `RecipientRepresentative` | Charity landing, representative sign-in, charity application signup, application status, services/capacity, assigned referrals and reports | Show a clear role mismatch and a safe way to switch host. Pending/rejected applicants see their application state and permitted actions, never active referral tools. |
 | `admin.<domain>` | Coordinators and platform administrators | `Coordinator`, `Administrator` | Coordinator sign-in, assistance-request review, matching, follow-up/closure, standards and charity application review | Show a denied-role page; do not load workspace data or silently translate roles. Provide a sign-out or return-to-correct-host action. |
 
-**Third-party requester boundary:** The requester host design in this proposal covers the current beneficiary browser journey. A third-party requester does not get a new browser role or browser workflow from this ticket. Third-party requester mobile work remains Flutter scope; any future browser requester role requires a separate approved scope and permission contract.
+**Third-party requester boundary:** This design covers the proposed web journey in #218 as well as the current beneficiary journey. #209 provides design approval, #210 implements the shared redesign and host integration, #217 owns identity and API authorization, and #218 delivers the requester web workflow. The host never grants access by itself. API #217 must restrict views to the account's submitted requests and evidence explicitly cleared for requester viewing.
 
 **Multiple roles:** Proposed default is to keep each host’s workspace scoped to its allowed roles and present a “Switch workspace” choice only for a session whose server-confirmed roles authorize more than one host. No host should infer authorization solely from a route, cached role, email address or client-side display state. Product approval is required for whether a cross-host workspace switch is desired.
 
@@ -50,6 +50,8 @@ flowchart LR
 ```
 
 Landing → sign-in/signup → welcome/workspace → request support → confirmation → request progress. Show a signed-in user’s own requests and no other requester’s records. Empty progress introduces how submitted requests will appear. During catalog/profile load, preserve an announced loading state. A service outage leaves the form unsubmitted and gives a retry path; a stale standard conflict asks the user to refresh choices and review before retrying.
+
+The proposed third-party path on this host has a distinct registration and sign-in choice. It asks for only necessary details about a new beneficiary or case, a description of prior help with optional quantity/date/evidence, and required authority and sharing confirmations. After submission, it shows a receipt and an own-submission list/detail with progress and history. A coordinator reviews duplicates and alone links an existing profile. On completion, the requester sees the approved helping organization, reported help, coordinator decision and only evidence expressly cleared for requester viewing. Confirmation is optional; a dispute leaves the affected need unresolved until coordinator follow-up, and closure remains the coordinator's decision. Prior-help claims never reduce remaining need automatically. The interface must distinguish validation, loading, expired/denied access, conflict, unavailable service and uncertain submission. These screens depend on API #217 and are delivered in web #218, not by the design ticket.
 
 ### Charity host
 
@@ -99,7 +101,7 @@ Use a persistent primary workspace navigation with active section, page title, q
 | Experience | Screens and primary contents | Important states and interactions |
 | --- | --- | --- |
 | All public hosts | Role-specific landing, concise purpose, one primary sign-in action and signup action only where allowed; clear “wrong workspace?” host links | Host unavailable/configuration error; keyboard-visible focus; no role claim inferred from host alone |
-| Requester | Sign-in, beneficiary registration, registration-complete reference, request form with multiple need cards, submission confirmation, own-request list/detail/progress and clarification response | Field errors beside labels; focus/announce first error; loading catalog/profile; no published services; 401/403; 409 stale standard; unavailable service; empty requests; submitted reference and history |
+| Requester | Separate beneficiary and third-party registration/sign-in, registration receipt, request form with multiple need cards, third-party new case and prior-help entry, submission receipt, own-request list/detail/progress/history, cleared completion summary, optional confirmation/dispute and clarification response | Field errors beside labels; focus/announce first error; loading catalog/profile; no published services; 401/403; 409 stale standard or conflicting update; unavailable service; uncertain submission; empty requests; submitted reference and history; restricted evidence remains hidden |
 | Charity | Sign-in, representative signup, application received/status, supporting-document upload, supported services and daily capacity, assigned referral detail, report form/evidence and report status | Pending/rejected/approved; no membership; empty services/referrals; invalid/oversize file; uploading/saved/submitted; private evidence; expired session; stale capacity/report conflict; API unavailable |
 | Admin | Sign-in, request queue/review and need decisions, matching queue/candidates/allocation, outcome/evidence review, closure readiness/history, charity application review, standards/version/history | Empty queues; loading; denied role; required rejection/clarification reason; partial fulfillment blockers; stale version conflict; evidence unavailable/forbidden; API unavailable; confirm before closure |
 
@@ -134,7 +136,7 @@ Reusable components: host header; workspace navigation; page intro; queue/list i
 
 ## 7. API, host and session assumptions
 
-1. Continue using the existing same-origin `/api/v1` browser contract and proxy model per host. No endpoint, HTTP method, payload, response, role, cookie or antiforgery behavior is changed by this design.
+1. Continue using the existing same-origin `/api/v1` browser contract and proxy model per host. This design changes no endpoint, method, payload, response, role, cookie or antiforgery behavior. The proposed third-party workflow needs the separate reviewed API contract in #217 before web #218 can deliver it.
 2. Today’s local system uses `localhost` and does not prove production subdomain routing. Production domain, DNS/TLS, deployment, per-host proxy configuration and safe return URLs are open.
 3. The API uses secure session and antiforgery cookies. Cross-subdomain cookie scope, CSRF origin validation, session continuity, logout behavior and sign-in redirection must be reviewed by the API/security owner before multi-host rollout. Do not broaden cookie domain or weaken SameSite as a design implementation shortcut.
 4. Host mismatch UI is guidance only. API authorization remains the enforcement point. Do not reveal protected record existence or switch to a role based only on browser cache.
@@ -146,7 +148,7 @@ Reusable components: host header; workspace navigation; page intro; queue/list i
 
 - Use three role-specific host experiences, with the domain itself still a placeholder.
 - Map Administrator and Coordinator to the admin host; Charity applicants and active representatives to charity; Beneficiaries to requester.
-- Keep current API/session behavior and route third-party requester mobile work to Flutter scope.
+- Keep current API/session behavior for existing flows; use the separate API #217 contract for the proposed third-party requester journeys in Flutter #142 and web #218.
 - Make role mismatch explicit and non-destructive; never infer authorization from host alone.
 - Use the visual direction in the board only as provisional until the supplied brand assets are published and accepted.
 
@@ -155,26 +157,26 @@ Reusable components: host header; workspace navigation; page intro; queue/list i
 1. What registrable domain and canonical host names should be used? Is a separate admin subdomain appropriate for the project?
 2. Should a person with more than one allowed role switch workspace without re-authentication, and what host should be the default after sign-in?
 3. What actions and screens are unique to Platform Administrator beyond inherited coordinator permissions? Current requirements describe inherited coordinator access, not a separate admin console.
-4. Does the requester host include only the current beneficiary workflow, or is any third-party requester browser workflow being proposed for a future ticket? This proposal excludes it.
-5. Which brand-kit palette, logo/marks, typography, voice and Arabic/RTL decisions are approved? The linked kit files are absent from this checkout.
-6. Who will review the prototype, what feedback should be recorded, and who can provide explicit product-owner/team approval?
-7. Which implementation ticket should be created after approval, and who owns its capacity and dependencies on web CI/deployment?
+4. Which intake, progress, cleared-evidence and confirmation/dispute screens in web #218 need additional design review after API #217 contracts are settled?
+5. Which brand-kit palette, logo/marks, typography, voice and Arabic/RTL decisions are approved? The [tracked brand kit](references/helping-hands-brand-kit/README.md) is available for review; its presence does not itself record approval.
+6. Which additional team reviewers will assess the approved direction during implementation, and what deviations need a follow-up decision?
+7. Who owns the capacity and sequencing for implementation #210 and requester web #218, including dependencies on API #217 and web CI/deployment?
 
 ## 9. Review and approval record
 
 | Review record | Status |
 | --- | --- |
 | Design proposal and static board prepared | Ready for review; this is not implementation |
-| Product owner/team review | Pending; no feedback was supplied or recorded in this workspace |
-| Host-to-role map approved | Pending explicit approval |
-| Proposed visual identity approved | Pending; referenced brand kit is not present in this checkout |
-| Phase 2 entry gate | **Not approved** until the team records its decision here |
-| Implementation issue | Create/refine only after design approval; separate from #209 |
+| Product owner/team review | Product owner approved the revised proposal and board in this planning conversation on 15 December 2026 |
+| Host-to-role map approved | Approved for the three proposed entry points; production domain and security configuration remain in #49 |
+| Proposed visual identity approved | Pending explicit decision; referenced brand kit is tracked in the repository |
+| Phase 2 entry gate | **Approved for design entry** by the product owner on 15 December 2026; this does not claim implementation or deployment |
+| Implementation issues | #210 tracks shared web implementation; #218 tracks the separate requester web journey, blocked by API #217 |
 
 ### Feedback log
 
-No team feedback has been recorded yet. Add dated reviewer, specific screen/decision, feedback, resolution and approval status here after review. Do not replace “pending” with “approved” without an explicit product-owner/team decision.
+On 15 December 2026, the product owner approved the revised proposal and board after the third-party requester web journey was added and the three-host map was presented. No separate team feedback, production domain decision, cookie/CSRF design approval, or final brand-identity approval was supplied. Keep those decisions open under #49, #210, #211 and #218 as applicable.
 
 ## 10. Implementation handoff after approval
 
-Create a separate implementation issue after approval. It should include the accepted host map and domain decision, selected identity assets/tokens, approved role-switch and wrong-host rules, production proxy/cookie/CSRF design review, route migration plan, responsive/accessibility acceptance, browser and failure-state evidence matrix, and rollout/deployment dependencies. The implementation issue must preserve API contracts unless an independently reviewed change is explicitly approved.
+Refine #210 and #218 after approval. They should include the accepted host map and domain decision, selected identity assets/tokens, approved role-switch and wrong-host rules, production proxy/cookie/CSRF design review, route migration plan, responsive/accessibility acceptance, browser and failure-state evidence matrix, and rollout/deployment dependencies. #218 depends on API #217. The implementation must preserve existing API contracts unless an independently reviewed change is explicitly approved.

@@ -57,11 +57,13 @@ export function CharityReferralWorkspace({ request, user }) {
   }
 
   async function uploadEvidence(event) {
-    event.preventDefault(); const file = event.currentTarget.elements.evidence.files[0];
+    event.preventDefault();
+    const form = event.currentTarget;
+    const file = form.elements.evidence.files[0];
     if (!report) { setError('Save your report before uploading evidence.'); return; }
     const problem = validateEvidence(file); if (problem) { setError(problem); return; }
     setBusy(true); setError(''); setNotice('');
-    try { const result = await uploadOutcomeEvidence(request, report.id, file); setEvidenceName(result.originalName); setNotice(`Private evidence uploaded: ${result.originalName}.`); event.currentTarget.reset(); }
+    try { const result = await uploadOutcomeEvidence(request, report.id, file); setEvidenceName(result.originalName); setNotice(`Private evidence uploaded: ${result.originalName}.`); form.reset(); }
     catch (failure) { setError(referralError(failure)); }
     finally { setBusy(false); }
   }

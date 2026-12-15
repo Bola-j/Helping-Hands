@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/flow_screen_header.dart';
 import '../domain/beneficiary_profile_hint.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/session_bloc.dart';
@@ -42,7 +42,6 @@ class _SignInPageState extends State<SignInPage> {
       body: SafeArea(
         child: Column(
           children: [
-            const FlowScreenHeader(),
             Expanded(
               child: BlocListener<SessionBloc, SessionState>(
                 listenWhen: (_, state) =>
@@ -141,19 +140,19 @@ class _SignInPageState extends State<SignInPage> {
                       strings.signInTitle,
                       textAlign: TextAlign.start,
                       style: const TextStyle(
-                        color: AppColors.navy,
-                        fontSize: 24,
+                        color: AppColors.ink,
+                        fontSize: 26,
                         height: 1.3,
                         fontWeight: FontWeight.w700,
                       ),
                     );
                     final subtitle = Text(
                       strings.signInSubtitle,
-                      textAlign: TextAlign.start,
+                      textAlign: TextAlign.center,
                       style: const TextStyle(
-                        color: AppColors.supportingText,
-                        fontSize: 13,
-                        height: 1.45,
+                        color: AppColors.inkSoft,
+                        fontSize: 15,
+                        height: 1.5,
                       ),
                     );
                     final actions = <Widget>[
@@ -194,47 +193,69 @@ class _SignInPageState extends State<SignInPage> {
                         ],
                       ),
                     ];
-                    final largeText =
-                        MediaQuery.textScalerOf(context).scale(16) > 24;
-                    if (largeText) {
-                      return SingleChildScrollView(
+                    final formCard = AppCard(
+                      padding: const EdgeInsets.all(18),
+                      borderRadius: 20,
+                      child: form,
+                    );
+                    return LayoutBuilder(
+                      builder: (context, constraints) => SingleChildScrollView(
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              title,
-                              const SizedBox(height: 4),
-                              subtitle,
-                              const SizedBox(height: 28),
-                              form,
-                              const SizedBox(height: 20),
-                              ...actions,
-                            ],
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight,
                           ),
-                        ),
-                      );
-                    }
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          title,
-                          const SizedBox(height: 4),
-                          subtitle,
-                          const SizedBox(height: 28),
-                          Expanded(
-                            child: SingleChildScrollView(
-                              keyboardDismissBehavior:
-                                  ScrollViewKeyboardDismissBehavior.onDrag,
-                              child: form,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  textDirection: Directionality.of(context),
+                                  children: [
+                                    IconButton(
+                                      tooltip: strings.back,
+                                      onPressed: () =>
+                                          Navigator.maybePop(context),
+                                      color: AppColors.action,
+                                      icon: Icon(
+                                        Icons.arrow_back,
+                                        textDirection: Directionality.of(
+                                          context,
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(child: title),
+                                  ],
+                                ),
+                                const SizedBox(height: 24),
+                                Center(
+                                  child: Container(
+                                    width: 64,
+                                    height: 64,
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.peach,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.lock_outline,
+                                      color: AppColors.action,
+                                      size: 32,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                subtitle,
+                                const SizedBox(height: 24),
+                                formCard,
+                                const SizedBox(height: 16),
+                                ...actions,
+                              ],
                             ),
                           ),
-                          ...actions,
-                        ],
+                        ),
                       ),
                     );
                   },

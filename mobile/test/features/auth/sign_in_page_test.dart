@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/app_routes.dart';
 import 'package:mobile/core/theme/app_theme.dart';
 import 'package:mobile/core/widgets/app_button.dart';
+import 'package:mobile/core/widgets/app_card.dart';
 import 'package:mobile/features/auth/application/session_bloc.dart';
 import 'package:mobile/features/auth/domain/session_failure.dart';
 import 'package:mobile/features/auth/domain/session_repository.dart';
@@ -46,6 +47,48 @@ void main() {
     expect(find.textContaining('Phase'), findsNothing);
     expect(find.text('Email'), findsOneWidget);
     expect(find.text('Password'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('sign-in fields and actions are grouped in a rounded card', (
+    tester,
+  ) async {
+    await _pumpAtDesignSize(tester, WidgetSessionRepository());
+    await tester.pumpAndSettle();
+
+    final formCard = find.ancestor(
+      of: find.byKey(const ValueKey('sign-in-email')),
+      matching: find.byType(AppCard),
+    );
+    expect(tester.widget<AppCard>(formCard).borderRadius, 20);
+    expect(
+      tester.getRect(find.byKey(const ValueKey('sign-in-submit'))).top -
+          tester.getRect(formCard).bottom,
+      16,
+    );
+    expect(find.byIcon(Icons.lock_outline), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Arabic sign-in keeps a top aligned title and centered intro', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(WidgetSessionRepository(), locale: const Locale('ar')),
+    );
+    await tester.pumpAndSettle();
+
+    final title = tester.getRect(find.text('تسجيل الدخول').first);
+    final intro = tester.getRect(
+      find.text(
+        'أدخل البريد الإلكتروني وكلمة المرور اللذين استخدمتهما لإنشاء حسابك.',
+      ),
+    );
+    expect(title.top, lessThan(intro.top));
+    expect(
+      intro.center.dx,
+      closeTo(tester.getSize(find.byType(Scaffold).first).width / 2, 1),
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -193,10 +236,13 @@ void main() {
   });
 }
 
-Widget _app(WidgetSessionRepository repository) => MultiRepositoryProvider(
+Widget _app(
+  WidgetSessionRepository repository, {
+  Locale locale = const Locale('en'),
+}) => MultiRepositoryProvider(
   providers: [RepositoryProvider<SessionRepository>.value(value: repository)],
   child: BlocProvider(
-    create: (_) => LocaleCubit()..select(const Locale('en')),
+    create: (_) => LocaleCubit()..select(locale),
     child: BlocBuilder<LocaleCubit, Locale>(
       builder: (context, locale) => MaterialApp(
         locale: locale,

@@ -34,6 +34,7 @@ public static partial class AuthSetup
             return Results.Ok(new { requestToken = tokens.RequestToken, headerName = tokens.HeaderName });
         }).AllowAnonymous();
         authRoutes.MapPost("/register/beneficiary", RegisterBeneficiary).AllowAnonymous().RequireRateLimiting("auth");
+        authRoutes.MapPost("/register/requester", RegisterThirdPartyRequester).AllowAnonymous().RequireRateLimiting("auth");
         authRoutes.MapPost("/register/charity", RegisterCharity).AllowAnonymous().RequireRateLimiting("auth");
         authRoutes.MapPost("/login", Login).AllowAnonymous().RequireRateLimiting("auth");
         authRoutes.MapPost("/logout", Logout).RequireAuthorization();

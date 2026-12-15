@@ -15,6 +15,9 @@ public sealed partial class HelpingHandsDbContext(DbContextOptions<HelpingHandsD
     public DbSet<NeedReviewHistory> NeedReviewHistory => Set<NeedReviewHistory>();
     public DbSet<RequestNeed> RequestNeeds => Set<RequestNeed>();
     public DbSet<AssistanceRequest> Requests => Set<AssistanceRequest>();
+    public DbSet<ThirdPartyIntake> ThirdPartyIntakes => Set<ThirdPartyIntake>();
+    public DbSet<RequesterFeedback> RequesterFeedback => Set<RequesterFeedback>();
+    public DbSet<PriorHelpAttachment> PriorHelpAttachments => Set<PriorHelpAttachment>();
     public DbSet<Referral> Referrals => Set<Referral>();
     public DbSet<Outcome> Outcomes => Set<Outcome>();
     public DbSet<OutcomeReview> OutcomeReviews => Set<OutcomeReview>();
@@ -71,6 +74,9 @@ public sealed partial class HelpingHandsDbContext(DbContextOptions<HelpingHandsD
         ConfigureRecipientMember(model);
         ConfigureRecipientDecision(model);
         ConfigureAssistanceRequest(model);
+        ConfigureThirdPartyIntake(model);
+        ConfigureRequesterFeedback(model);
+        ConfigurePriorHelpAttachment(model);
         ConfigureRequestNeed(model);
         ConfigureNeedReviewHistory(model);
         ConfigureReferral(model);

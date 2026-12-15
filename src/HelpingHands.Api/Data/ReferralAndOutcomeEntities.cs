@@ -49,4 +49,5 @@ public sealed class EvidenceAttachment
     public long SizeBytes { get; set; }
     public Guid UploadedByUserId { get; set; }
     public DateTimeOffset UploadedAt { get; set; } = DateTimeOffset.UtcNow;
+    public bool RequesterCleared { get; set; }
 }

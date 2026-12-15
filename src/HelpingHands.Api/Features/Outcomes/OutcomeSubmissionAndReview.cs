@@ -33,6 +33,7 @@ public static partial class DemoEndpoints
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
         var request = await LockRequest(database, referralInfo.RequestId, cancellationToken);
         if (request is null) return Results.NotFound();
+        if (input.Decision == "Accepted" && await HasOpenDispute(database, request.Id, cancellationToken)) return Conflict("An open dispute requires coordinator follow-up.");
         var referral = await database.Referrals.SingleAsync(assignedReferral => assignedReferral.Id == submittedOutcome.ReferralId, cancellationToken);
         var outcome = await database.Outcomes.SingleAsync(item => item.Id == id, cancellationToken);
         if (CannotReviewOutcome(outcome, request, input)) return Conflict("Outcome or request changed or cannot be reviewed.");

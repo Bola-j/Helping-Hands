@@ -27,11 +27,12 @@ public static partial class DemoEndpoints
         var evidenceByOutcome = evidenceRows.GroupBy(item => item.OutcomeId)
             .ToDictionary(group => group.Key, group => (IReadOnlyList<EvidenceAttachmentProgressView>)group
                 .Select(item => item.Evidence).ToList());
-        var accepted = outcomes.Where(item => item.Status == "Accepted").GroupBy(item => item.ReferralId)
+        var disputed = await database.RequesterFeedback.AsNoTracking().Where(item => item.RequestId == request.Id && item.Choice == "Disputed" && item.ResolvedAt == null).Select(item => item.OutcomeId).ToArrayAsync(cancellationToken);
+        var accepted = outcomes.Where(item => item.Status == "Accepted" && !disputed.Contains(item.Id)).GroupBy(item => item.ReferralId)
             .ToDictionary(group => group.Key, group => group.Sum(item => item.ReportedQuantity));
         var outcomesByReferral = outcomes.GroupBy(item => item.ReferralId).ToDictionary(group => group.Key,
             group => (IReadOnlyList<OutcomeProgressView>)group.Select(item => new OutcomeProgressView(item.Id, item.Reference,
-                item.ReportedQuantity, item.Description, item.Status, item.SubmittedAt, item.Version,
+                item.ReportedQuantity, item.Description, disputed.Contains(item.Id) ? "Disputed" : item.Status, item.SubmittedAt, item.Version,
                 evidenceByOutcome.GetValueOrDefault(item.Id) ?? [])).ToList());
         var needs = request.IsMultiNeed ? await versions.GetRecordedNeedsAsync(request.Id, cancellationToken) : [];
         var view = needs.Select(item => BuildNeedProgressView(item.Id, item.ServiceName, item.StandardName, item.Quantity,
@@ -47,7 +48,7 @@ public static partial class DemoEndpoints
         IReadOnlyDictionary<Guid, IReadOnlyList<OutcomeProgressView>> outcomes)
     {
         var assignments = referralRows.Select(item => new AssignmentProgressView(item.Id, item.Reference, item.ScopeDescription,
-            item.AssignedQuantity, accepted.GetValueOrDefault(item.Id), item.Status,
+            item.AssignedQuantity, accepted.GetValueOrDefault(item.Id), (outcomes.GetValueOrDefault(item.Id) ?? []).Any(outcome => outcome.Status == "Disputed") ? "Disputed" : item.Status,
             outcomes.GetValueOrDefault(item.Id) ?? [])).ToList();
         var assigned = assignments.Sum(item => item.AssignedQuantity);
         var fulfilled = assignments.Sum(item => item.AcceptedQuantity);

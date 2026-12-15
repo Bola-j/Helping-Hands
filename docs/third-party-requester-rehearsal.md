@@ -1,0 +1,13 @@
+# Ticket #217 development rehearsal
+
+The rehearsal ran on 15 December 2026 in the local `helping-hands-qa217` Docker Compose project using fictional QA records. The API and browser runs used the same approved charity, `REC-00000002`.
+
+| Path | Records | Observed result |
+| --- | --- | --- |
+| Live API from requester intake through reclosure | `REQ-00000001`, `REF-00000001`, `OUT-00000001` | The requester registered, submitted intake and received the same receipt on retry. The coordinator accessed private prior-help evidence, and the charity was denied access to it. The approved charity set capacity, received the referral, uploaded outcome evidence and submitted the report. The requester could download the outcome file after coordinator clearance. The requester disputed the completed request, which blocked closure until the coordinator upheld the report. PostgreSQL showed the request completed again and the dispute resolved. |
+| Authenticated charity workspace | `REC-00000002` | The browser showed the approved application, its supporting PDF and its approval history. The charity saved its existing four-unit capacity balance through the UI and saw the success message and updated timestamp. |
+| New referral and browser submission | `REQ-00000002`, `REF-00000002`, `OUT-00000002` | A fictional accepted need was prepared in the isolated database and allocated through the coordinator API. The charity browser showed the referral as Assigned. The representative saved a one-unit draft, uploaded `qa217-browser-evidence.pdf`, and submitted the report. Submitted persisted after reload. |
+| Coordinator evidence review and acceptance | `OUT-00000002` | The coordinator workspace listed the PDF attachment. The browser click did not produce a captured download event. An authenticated download through the same attachment URL matched the uploaded PDF byte for byte. The coordinator selected **Accept reported quantity** in the browser and saw the acceptance confirmation. |
+| Charity status and coordinator closure | `OUT-00000002`, `REF-00000002`, `REQ-00000002` | After signing back in as the charity, the browser showed the outcome as **Accepted** and the referral as **Completed**. The coordinator then closed the request in the browser. After reload, the request still showed **Completed** and its history contained **Request: RequestClosed**. |
+
+The upload screen showed both the success message and a generic error banner. The filename appeared in the uploaded list, and submission and subsequent retrieval succeeded. The browser run covered the charity and coordinator screens. The third-party requester journey was exercised through the API. The requester web and Flutter client rehearsals remain outstanding.

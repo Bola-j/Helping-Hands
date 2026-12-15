@@ -1,20 +1,36 @@
 import 'package:flutter/material.dart';
 
+/// Central palette from the approved Helping Hands brand identity.
 abstract final class AppColors {
-  static const canvas = Color(0xFFF6F9FA);
-  static const navy = Color(0xFF15334A);
-  static const teal = Color(0xFF126B62);
-  static const supportingText = Color(0xFF405966);
-  static const border = Color(0xFFD9E4E6);
-  static const white = Color(0xFFFFFFFF);
-  static const phaseBadge = Color(0xFFFFEFD6);
-  static const phaseText = Color(0xFF412D00);
-  static const selectedSurface = Color(0xFFD8F1ED);
-  static const selectedText = Color(0xFF003732);
-  static const scopeSurface = Color(0xFFE7F2FF);
-  static const error = Color(0xFFB3261E);
-  static const warningBackground = Color(0xFFFFEFE7);
-  static const warningText = Color(0xFF984900);
-  static const signOutBackground = Color(0xFFFFEEEB);
-  static const signOutBorder = Color(0xFFFF9E93);
+  static const ink = Color(0xFF282521);
+  static const inkSoft = Color(0xFF49423D);
+  static const cream = Color(0xFFF7F1E7);
+  static const white = Color(0xFFFFFDFA);
+  static const peach = Color(0xFFF0D8C8);
+  static const persimmon = Color(0xFFC8563B);
+  static const persimmonPressed = Color(0xFFA9432D);
+  static const action = persimmonPressed;
+  static const ochre = Color(0xFFD2A44A);
+  static const sage = Color(0xFF82917B);
+  static const line = Color(0xFFD9CFC2);
+  static const muted = Color(0xFF756C63);
+  static const success = Color(0xFF416C51);
+  // Dark enough to remain legible on the peach warning surface.
+  static const warning = Color(0xFF75470D);
+  static const error = Color(0xFFA33D32);
+  static const info = Color(0xFF37677A);
+
+  // Compatibility names keep existing feature code on the shared tokens.
+  static const canvas = cream;
+  static const navy = ink;
+  static const teal = action;
+  static const supportingText = muted;
+  static const border = line;
+  static const selectedSurface = peach;
+  static const selectedText = ink;
+  static const scopeSurface = peach;
+  static const warningBackground = peach;
+  static const warningText = warning;
+  static const signOutBackground = peach;
+  static const signOutBorder = persimmon;
 }

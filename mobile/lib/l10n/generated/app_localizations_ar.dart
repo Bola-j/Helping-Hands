@@ -12,7 +12,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get switchLanguage => 'English';
 
   @override
-  String get phaseBadge => 'المرحلة ١ و ٢ · المستفيد';
+  String get switchToEnglish => 'التبديل إلى اللغة الإنجليزية';
+
+  @override
+  String get switchToArabic => 'التبديل إلى اللغة العربية';
 
   @override
   String get welcomeTitle => 'أهلاً بك في أيادي الخير';
@@ -188,12 +191,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل البريد الإلكتروني وكلمة المرور اللذين استخدمتهما لإنشاء حسابك.';
 
   @override
-  String get phaseSignIn => 'المرحلة ١ · تسجيل الدخول';
-
-  @override
-  String get phaseSessionExpired => 'انتهت الجلسة · المرحلة ١ و٢';
-
-  @override
   String get noBeneficiaryAccount => 'ليس لديك حساب مستفيد؟';
 
   @override
@@ -217,7 +214,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileTitle => 'الحساب والإعدادات';
 
   @override
-  String get profileSubtitle => 'المرحلة ١ و٢ · اللغة وتسجيل الخروج';
+  String get profileSubtitle => 'اللغة وتسجيل الخروج';
 
   @override
   String get englishLtr => 'English (LTR)';
@@ -248,10 +245,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختر نوع الدعم الذي يناسب احتياجك الحالي. يمكنك مراجعة التفاصيل قبل الإرسال.';
 
   @override
-  String get singleNeedRequest => 'طلب احتياج واحد (المرحلة ١)';
+  String get singleNeedRequest => 'طلب احتياج واحد';
 
   @override
-  String get multipleNeedsRequest => 'طلب احتياجات متعددة (المرحلة ٢)';
+  String get multipleNeedsRequest => 'طلب احتياجات متعددة';
 
   @override
   String get requestsTitle => 'طلباتي';
@@ -263,8 +260,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewAllRequests => 'عرض الكل';
 
   @override
-  String requestMetadata(Object count, Object date, Object phase) {
-    return 'المرحلة $phase · $count احتياجات · $date';
+  String requestMetadata(Object count, Object date) {
+    return '$count احتياجات · $date';
   }
 
   @override
@@ -353,18 +350,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get supportSingleNeedUnavailable =>
       'تسجيل الطلب غير متاح في هذا الإصدار بعد.';
-
-  @override
-  String get phaseSingleNeed => 'المرحلة ١ · احتياج واحد';
-
-  @override
-  String get phaseConfirmRequest => 'المرحلة ١ · التأكيدات';
-
-  @override
-  String get phaseSubmittingRequest => 'المرحلة ١ · إرسال الطلب';
-
-  @override
-  String get phaseReceipt => 'المرحلة ١ · تم الاستلام';
 
   @override
   String get singleNeedTitle => 'تسجيل طلب احتياج واحد';
@@ -507,4 +492,330 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noProfileForAccount => 'لم يتم العثور على ملف مستفيد واحد مطابق.';
+
+  @override
+  String get multiNeedTitle => 'اختر الاحتياجات من الدليل الحالي';
+
+  @override
+  String get multiNeedSubtitle =>
+      'اختر معايير مختلفة. قد يتغير الدليل قبل الإرسال.';
+
+  @override
+  String get multiNeedCatalog => 'الدليل';
+
+  @override
+  String get multiNeedQuantities => 'الكميات';
+
+  @override
+  String get multiNeedReview => 'المراجعة';
+
+  @override
+  String get multiNeedSelected => 'الاحتياجات المختارة';
+
+  @override
+  String get multiNeedQuantity => 'الكمية';
+
+  @override
+  String get multiNeedDescription => 'وصف الطلب';
+
+  @override
+  String get multiNeedDescriptionHint => 'اذكر المعلومات اللازمة لفهم طلبك فقط';
+
+  @override
+  String get multiNeedDescriptionRequired => 'أضف وصفاً مختصراً قبل المتابعة.';
+
+  @override
+  String get multiNeedAdd => 'إضافة';
+
+  @override
+  String get multiNeedRemove => 'إزالة';
+
+  @override
+  String get multiNeedContinue => 'متابعة';
+
+  @override
+  String get multiNeedNoSelection => 'اختر معياراً واحداً على الأقل من الدليل.';
+
+  @override
+  String get multiNeedInvalidLine =>
+      'أدخل كمية موجبة لكل احتياج وبحد أقصى ثلاث منازل عشرية.';
+
+  @override
+  String get multiNeedLimit => 'يمكنك اختيار ٥٠ احتياجاً مختلفاً كحد أقصى.';
+
+  @override
+  String get multiNeedCatalogEmpty => 'لا توجد اختيارات حالية في الدليل.';
+
+  @override
+  String get multiNeedCatalogUnavailable => 'الدليل الحالي غير متاح.';
+
+  @override
+  String get multiNeedCatalogStale =>
+      'لم يعد أحد المعايير المختارة سارياً. حدّث الدليل واختر نسخته الحالية؛ ستظل الكميات محفوظة.';
+
+  @override
+  String get multiNeedRefreshCatalog => 'تحديث الدليل';
+
+  @override
+  String get multiNeedConfirmAuthority =>
+      'أؤكد أن لدي صلاحية تقديم هذا الطلب لنفسي أو لأسرتي.';
+
+  @override
+  String get multiNeedConfirmSharing =>
+      'أوافق على مشاركة تفاصيل الطلب اللازمة مع الجمعيات المشاركة.';
+
+  @override
+  String get multiNeedSubmit => 'إرسال الطلب الآن';
+
+  @override
+  String get multiNeedConfirmationsRequired =>
+      'وافق على العبارتين قبل الإرسال.';
+
+  @override
+  String get multiNeedProgress => 'جارٍ تسجيل طلبك…';
+
+  @override
+  String get multiNeedWait => 'يرجى الانتظار حتى تسجل الخدمة طلبك.';
+
+  @override
+  String get multiNeedSuccess => 'تم تسجيل طلبك';
+
+  @override
+  String get multiNeedReference => 'رقم المرجع';
+
+  @override
+  String get multiNeedStatus => 'الحالة الحالية';
+
+  @override
+  String get multiNeedOutcomeUnknown =>
+      'تعذر تأكيد النتيجة. قد يكون الطلب قد سُجل. تحقق من طلباتي قبل المحاولة مجدداً؛ لن يعيد التطبيق الإرسال تلقائياً.';
+
+  @override
+  String get multiNeedFailure =>
+      'لم يتم تأكيد الطلب. تظل اختياراتك متاحة للمراجعة.';
+
+  @override
+  String get multiNeedDenied => 'هذا الحساب غير مصرح له بإرسال هذا الطلب.';
+
+  @override
+  String get multiNeedProfileMissing => 'تعذر تحديد ملف المستفيد الخاص بك.';
+
+  @override
+  String get multiNeedUnavailable =>
+      'الخدمة غير متاحة. تحقق من طلباتي قبل إعادة الإرسال.';
+
+  @override
+  String get multiNeedGoRequests => 'تحقق من طلباتي';
+
+  @override
+  String get multiNeedTryAgain => 'حاول مجدداً';
+
+  @override
+  String get requestDetailsTitle => 'تفاصيل الطلب';
+
+  @override
+  String get requestDetailsSubtitle => 'حالة طلبك والتحديثات المسجلة';
+
+  @override
+  String get requestProgressOverview => 'حالة الطلب';
+
+  @override
+  String get requestProgressNeedsTitle => 'التقدم لكل احتياج';
+
+  @override
+  String get requestProgressRequired => 'المطلوب';
+
+  @override
+  String get requestProgressAssigned => 'المخصص';
+
+  @override
+  String get requestProgressAccepted => 'الكمية المقبولة';
+
+  @override
+  String get requestProgressReported => 'الكمية المُبلَّغ عنها من المشارك';
+
+  @override
+  String requestProgressAcceptedPercent(int percent) {
+    return 'تم قبول $percent٪ من الكمية المطلوبة';
+  }
+
+  @override
+  String get requestProgressRemaining => 'المتبقي';
+
+  @override
+  String get requestProgressNoAssignments =>
+      'لم يتم تخصيص أجزاء من الاحتياج بعد.';
+
+  @override
+  String get requestProgressHistoryButton => 'عرض سجل الطلب';
+
+  @override
+  String get requestProgressRefresh => 'تحديث الحالة';
+
+  @override
+  String get requestProgressStale => 'نعرض آخر حالة تم تحميلها';
+
+  @override
+  String get requestProgressStaleBody =>
+      'تعذر تحميل آخر تحديث. حدّث الحالة قبل اتخاذ إجراء بناءً على هذه المعلومات.';
+
+  @override
+  String get requestProgressUnavailable => 'تفاصيل الطلب غير متاحة مؤقتاً.';
+
+  @override
+  String get requestProgressNotAvailable =>
+      'هذا الطلب غير متاح لهذا الحساب أو لم يعد موجوداً.';
+
+  @override
+  String get requestProgressDenied => 'لا يملك هذا الحساب صلاحية عرض الطلب.';
+
+  @override
+  String get requestProgressExpired =>
+      'انتهت جلستك. سجّل الدخول مجدداً لعرض هذا الطلب.';
+
+  @override
+  String get requestProgressUnexpected => 'تعذر تحميل الطلب. حاول مرة أخرى.';
+
+  @override
+  String get requestProgressParticipantReport => 'تقرير مشارك';
+
+  @override
+  String get requestProgressReportDisclaimer =>
+      'التقرير أو المراجعة تحديث مسجل، ولا يثبت وحده أن المساعدة قد تم تقديمها.';
+
+  @override
+  String get requestProgressUnresolved =>
+      'ما زال جزء من هذا الاحتياج دون حل. يتم ترتيب المساعدة خارج المنصة؛ تحقق هنا لاحقاً من التحديثات المسجلة.';
+
+  @override
+  String get requestHistoryTitle => 'سجل الطلب';
+
+  @override
+  String requestHistorySubtitle(Object reference) {
+    return 'التحديثات المسجلة للطلب $reference';
+  }
+
+  @override
+  String get requestHistoryEmpty =>
+      'لا توجد تحديثات متاحة في سجل هذا الطلب بعد.';
+
+  @override
+  String get requestHistoryDisclaimer =>
+      'يعرض هذا التسلسل التحديثات المتاحة لحسابك. تقرير المشارك أو مراجعته لا يثبت أن المساعدة قد تم تقديمها.';
+
+  @override
+  String get requestHistoryRequest => 'الطلب';
+
+  @override
+  String get requestHistoryNeed => 'الاحتياج';
+
+  @override
+  String get requestHistoryReferral => 'الجزء المخصص';
+
+  @override
+  String get requestHistoryUpdate => 'تحديث مسجل';
+
+  @override
+  String get requestHistorySubmitted => 'تم إرسال الطلب';
+
+  @override
+  String get requestHistoryRequestAccepted => 'تم قبول الطلب بعد المراجعة';
+
+  @override
+  String get requestHistoryRequestRejected => 'تم رفض الطلب بعد المراجعة';
+
+  @override
+  String get requestHistoryRequestUpdated => 'تم تحديث تفاصيل الطلب';
+
+  @override
+  String get requestHistoryAssigned => 'تم تخصيص جزء من الطلب';
+
+  @override
+  String get requestHistorySplitAllocated => 'تم تحديث الأجزاء المخصصة';
+
+  @override
+  String get requestHistoryClarification => 'طُلب توضيح';
+
+  @override
+  String get requestHistoryClarificationSubmitted => 'تم إرسال رد التوضيح';
+
+  @override
+  String get requestHistoryAccepted => 'تم قبول الاحتياج بعد المراجعة';
+
+  @override
+  String get requestHistoryRejected => 'تم رفض الاحتياج بعد المراجعة';
+
+  @override
+  String get requestHistoryPartiallyAccepted => 'تم قبول الطلب جزئياً';
+
+  @override
+  String get requestHistoryFullyAccepted => 'تم قبول جميع الاحتياجات';
+
+  @override
+  String get requestHistoryFullyRejected => 'تم رفض جميع الاحتياجات';
+
+  @override
+  String get requestHistoryClosed => 'تم إغلاق الطلب';
+
+  @override
+  String get requestClarificationTitle => 'مطلوب توضيح';
+
+  @override
+  String get requestClarificationBody =>
+      'راجع التوضيح المطلوب وأرسل المعلومات الناقصة.';
+
+  @override
+  String get requestClarificationReason => 'المعلومات المطلوبة';
+
+  @override
+  String get requestClarificationRespond => 'الرد على طلب التوضيح';
+
+  @override
+  String get requestClarificationUpdateRequest => 'تحديث وصف الطلب';
+
+  @override
+  String get requestClarificationExplain => 'ردك';
+
+  @override
+  String get requestClarificationDescriptionHint =>
+      'حدّث وصف الطلب بالمعلومات المطلوبة';
+
+  @override
+  String get requestClarificationSubmit => 'إرسال الرد';
+
+  @override
+  String get requestClarificationCancel => 'إلغاء';
+
+  @override
+  String get requestClarificationSubmitted => 'تم تسجيل رد التوضيح.';
+
+  @override
+  String get requestClarificationFailureTitle => 'يحتاج رد التوضيح إلى مراجعة';
+
+  @override
+  String get requestClarificationStale =>
+      'تغير الطلب. حدّث حالته قبل إرسال رد آخر.';
+
+  @override
+  String get requestClarificationInvalid =>
+      'أدخل المعلومات المطلوبة قبل الإرسال.';
+
+  @override
+  String get requestClarificationOutcomeUnknown =>
+      'تعذر التأكد من تسجيل الرد. حدّث حالة الطلب قبل الإرسال مرة أخرى.';
+
+  @override
+  String get requestClarificationUnavailable =>
+      'تعذر تأكيد الرد. حدّث الطلب قبل المحاولة مجدداً.';
+
+  @override
+  String get requestClarificationDenied =>
+      'لا يملك هذا الحساب صلاحية الرد على الطلب.';
+
+  @override
+  String get requestClarificationUnexpected =>
+      'تعذر إكمال الرد. حدّث الطلب ثم حاول مجدداً.';
+
+  @override
+  String get requestHistoryTimeUnknown => 'الوقت غير متاح';
 }

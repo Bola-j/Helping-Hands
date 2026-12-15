@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'language_choice_card.dart';
@@ -13,7 +11,7 @@ class WelcomeContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24),
+      padding: const EdgeInsets.symmetric(vertical: 28),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -22,9 +20,9 @@ class WelcomeContent extends StatelessWidget {
             title: strings.welcomeTitle,
             description: strings.welcomeSubtitle,
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 28),
           const LanguageChoiceCard(),
-          const SizedBox(height: 24),
+          const SizedBox(height: 28),
           ScopeNotice(text: strings.scopeNotice),
         ],
       ),
@@ -40,54 +38,59 @@ class _WelcomeHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textDirection = Directionality.of(context);
     return SizedBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Align(
-            alignment: Alignment.centerRight,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.teal,
-                borderRadius: BorderRadius.all(Radius.circular(16)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x0D000000),
-                    offset: Offset(0, 1),
-                    blurRadius: 1,
-                  ),
-                ],
-              ),
-              child: SizedBox(
-                width: 56,
-                height: 56,
-                child: Center(
-                  child: SvgPicture.asset('assets/icons/helping-hands.svg'),
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              textDirection: TextDirection.ltr,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  'assets/brand/helping-hands-mark.png',
+                  width: 48,
+                  height: 52,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'Helping Hands',
                 ),
-              ),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(
+                    'Helping Hands',
+                    textDirection: TextDirection.ltr,
+                    softWrap: true,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontFamily: 'Manrope',
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerStart,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
-                  textAlign: TextAlign.right,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: const TextStyle(
-                    color: AppColors.navy,
-                    fontFamily: 'NotoSansArabic',
+                  textDirection: textDirection,
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                    color: AppColors.ink,
+                    fontFamily: textDirection == TextDirection.rtl
+                        ? 'NotoSansArabic'
+                        : 'Manrope',
+                    fontFamilyFallback: const ['DMSans', 'NotoSansArabic'],
                     fontSize: 28,
                     height: 36 / 28,
-                    letterSpacing: -0.25,
-                    fontVariations: [
-                      FontVariation('wght', 700),
-                      FontVariation('wdth', 62.5),
-                    ],
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -95,17 +98,15 @@ class _WelcomeHero extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 324),
                   child: Text(
                     description,
-                    textAlign: TextAlign.right,
+                    textDirection: textDirection,
+                    textAlign: TextAlign.start,
                     style: const TextStyle(
-                      color: AppColors.supportingText,
-                      fontFamily: 'Cabin',
+                      color: AppColors.muted,
+                      fontFamily: 'DMSans',
                       fontFamilyFallback: ['NotoSansArabic'],
                       fontSize: 14,
                       height: 21 / 14,
-                      fontVariations: [
-                        FontVariation('wght', 400),
-                        FontVariation('wdth', 62.5),
-                      ],
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ),

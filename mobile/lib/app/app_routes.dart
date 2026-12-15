@@ -10,6 +10,8 @@ abstract final class AppRoutes {
   static const home = '/home';
   static const requests = '/requests';
   static const singleNeed = '/requests/single-need';
+  static const multiNeed = '/requests/multi-need';
+  static const requestDetails = '/requests/details';
 }
 
 class SignInRouteArguments {
@@ -24,4 +26,14 @@ class BeneficiaryHomeRouteArguments {
 
   final SessionUser user;
   final BeneficiaryProfileHint? profileHint;
+}
+
+class RequestProgressRouteArguments {
+  const RequestProgressRouteArguments({
+    required this.requestId,
+    required this.user,
+  });
+
+  final String requestId;
+  final SessionUser user;
 }

@@ -43,9 +43,31 @@ void main() {
     expect(find.byKey(const ValueKey('sign-in-email')), findsOneWidget);
     expect(find.byKey(const ValueKey('sign-in-password')), findsOneWidget);
     expect(find.byKey(const ValueKey('sign-in-submit')), findsOneWidget);
-    expect(find.text('Phase 1 · Sign in'), findsOneWidget);
+    expect(find.textContaining('Phase'), findsNothing);
     expect(find.text('Email'), findsOneWidget);
     expect(find.text('Password'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('large text keeps sign-in fields and actions reachable', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 2.2;
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
+    await _pumpAtDesignSize(tester, WidgetSessionRepository());
+
+    await tester.ensureVisible(find.byKey(const ValueKey('sign-in-password')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('sign-in-password')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('sign-in-submit')));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getRect(find.byKey(const ValueKey('sign-in-submit'))).bottom,
+      lessThanOrEqualTo(tester.view.physicalSize.height),
+    );
     expect(tester.takeException(), isNull);
   });
 

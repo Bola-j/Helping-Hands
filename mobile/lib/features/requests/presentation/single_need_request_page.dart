@@ -3,12 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/localized_values.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_language_toggle.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../features/auth/domain/session_user.dart';
 import '../../../features/auth/domain/beneficiary_profile_hint.dart';
-import '../../../features/welcome/application/locale_cubit.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/single_need_submission_bloc.dart';
 import '../domain/beneficiary_request.dart';
@@ -45,21 +46,13 @@ class _SingleNeedRequestPageState extends State<SingleNeedRequestPage> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final state = context.watch<SingleNeedSubmissionBloc>().state;
-    final phase = switch (state) {
-      SingleNeedSubmissionSucceeded() => strings.phaseReceipt,
-      SingleNeedSubmissionSubmitting() ||
-      SingleNeedSubmissionFailed() => strings.phaseSubmittingRequest,
-      _ =>
-        _confirmations ? strings.phaseConfirmRequest : strings.phaseSingleNeed,
-    };
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
-            _RequestFlowHeader(phase: phase),
+            const _RequestFlowHeader(),
             Expanded(
               child:
                   BlocListener<
@@ -108,11 +101,15 @@ class _SingleNeedRequestPageState extends State<SingleNeedRequestPage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(strings.singleNeedTitle, textAlign: TextAlign.end, style: _title),
+        Text(
+          strings.singleNeedTitle,
+          textAlign: TextAlign.start,
+          style: _title,
+        ),
         const SizedBox(height: 6),
         Text(
           strings.singleNeedSubtitle,
-          textAlign: TextAlign.end,
+          textAlign: TextAlign.start,
           style: _subtitle,
         ),
         const SizedBox(height: 82),
@@ -156,13 +153,13 @@ class _SingleNeedRequestPageState extends State<SingleNeedRequestPage> {
           children: [
             Text(
               strings.confirmRequestTitle,
-              textAlign: TextAlign.end,
+              textAlign: TextAlign.start,
               style: _title,
             ),
             const SizedBox(height: 6),
             Text(
               strings.confirmRequestSubtitle,
-              textAlign: TextAlign.end,
+              textAlign: TextAlign.start,
               style: _subtitle,
             ),
             const SizedBox(height: 24),
@@ -187,7 +184,7 @@ class _SingleNeedRequestPageState extends State<SingleNeedRequestPage> {
               Text(
                 strings.confirmationRequired,
                 key: const ValueKey('single-need-confirmation-error'),
-                textAlign: TextAlign.end,
+                textAlign: TextAlign.start,
                 style: const TextStyle(color: AppColors.error, fontSize: 13),
               ),
             ],
@@ -273,6 +270,7 @@ class _SingleNeedRequestPageState extends State<SingleNeedRequestPage> {
                     label: strings.requestReferenceLabel,
                     value: request.reference,
                     emphasize: true,
+                    valueDirection: TextDirection.ltr,
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
@@ -441,90 +439,45 @@ class _SingleNeedRequestPageState extends State<SingleNeedRequestPage> {
 }
 
 class _RequestFlowHeader extends StatelessWidget {
-  const _RequestFlowHeader({required this.phase});
-  final String phase;
+  const _RequestFlowHeader();
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
     return Container(
       height: 88,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
-      child: Stack(
-        alignment: Alignment.center,
+      child: Row(
+        textDirection: TextDirection.ltr,
         children: [
-          Positioned.fill(
-            child: Center(
-              child: Container(
-                constraints: const BoxConstraints(maxWidth: 190),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 5,
-                ),
-                decoration: const BoxDecoration(
-                  color: AppColors.selectedSurface,
-                  borderRadius: BorderRadius.all(Radius.circular(999)),
-                ),
-                child: Text(
-                  phase,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppColors.selectedText,
-                    fontSize: 11,
+          const AppLanguageToggle(),
+          const Spacer(),
+          SizedBox.square(
+            dimension: 48,
+            child: OutlinedButton(
+              onPressed: () => Navigator.maybePop(context),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.navy,
+                backgroundColor: AppColors.white,
+                side: const BorderSide(color: AppColors.border),
+                shape: const CircleBorder(),
+                padding: EdgeInsets.zero,
+              ),
+              child: Semantics(
+                label: strings.back,
+                child: CustomPaint(
+                  size: const Size(20, 20),
+                  painter: _ArrowPainter(
+                    rightToLeft:
+                        Directionality.of(context) == TextDirection.rtl,
+                    color: AppColors.navy,
                   ),
                 ),
               ),
             ),
-          ),
-          Row(
-            textDirection: TextDirection.ltr,
-            children: [
-              OutlinedButton(
-                onPressed: () => context.read<LocaleCubit>().select(
-                  Locale(language == 'ar' ? 'en' : 'ar'),
-                ),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.navy,
-                  backgroundColor: AppColors.white,
-                  side: const BorderSide(color: AppColors.border),
-                  shape: const StadiumBorder(),
-                  minimumSize: const Size(42, 40),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                ),
-                child: Text(language.toUpperCase()),
-              ),
-              const Spacer(),
-              SizedBox.square(
-                dimension: 48,
-                child: OutlinedButton(
-                  onPressed: () => Navigator.maybePop(context),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.navy,
-                    backgroundColor: AppColors.white,
-                    side: const BorderSide(color: AppColors.border),
-                    shape: const CircleBorder(),
-                    padding: EdgeInsets.zero,
-                  ),
-                  child: Semantics(
-                    label: strings.back,
-                    child: CustomPaint(
-                      size: const Size(20, 20),
-                      painter: _ArrowPainter(
-                        rightToLeft:
-                            Directionality.of(context) == TextDirection.rtl,
-                        color: AppColors.navy,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
           ),
         ],
       ),
@@ -575,7 +528,7 @@ class _FieldLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    textAlign: TextAlign.end,
+    textAlign: TextAlign.start,
     style: const TextStyle(
       color: AppColors.navy,
       fontSize: 13,
@@ -621,7 +574,7 @@ class _ConsentCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.navy,
                     fontSize: 14,
@@ -632,7 +585,7 @@ class _ConsentCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   body,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: const TextStyle(
                     color: AppColors.supportingText,
                     fontSize: 12,
@@ -669,7 +622,7 @@ class _InfoNote extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               color: AppColors.navy,
               fontSize: 12,
@@ -690,7 +643,7 @@ class _SuccessMark extends StatelessWidget {
     width: 64,
     height: 64,
     decoration: const BoxDecoration(
-      color: Color(0xFFE6F3EF),
+      color: AppColors.peach,
       shape: BoxShape.circle,
     ),
     child: const Center(
@@ -708,12 +661,14 @@ class _RequestValueRow extends StatelessWidget {
     required this.value,
     this.emphasize = false,
     this.status = false,
+    this.valueDirection,
   });
 
   final String label;
   final String value;
   final bool emphasize;
   final bool status;
+  final TextDirection? valueDirection;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -742,7 +697,10 @@ class _RequestValueRow extends StatelessWidget {
               : null,
           child: Text(
             value,
-            textAlign: TextAlign.end,
+            textDirection: valueDirection,
+            textAlign: valueDirection == TextDirection.ltr
+                ? ltrTextAlignForLocale(context)
+                : TextAlign.start,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(

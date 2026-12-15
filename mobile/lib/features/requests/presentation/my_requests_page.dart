@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_language_toggle.dart';
 import '../../../core/widgets/beneficiary_bottom_navigation.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/session_user.dart';
-import '../../welcome/application/locale_cubit.dart';
 import '../application/requests_bloc.dart';
 import '../domain/requests_failure.dart';
 import 'request_widgets.dart';
@@ -45,6 +45,14 @@ class MyRequestsPage extends StatelessWidget {
             ),
             child: RequestsContent(
               state: state,
+              onRequestTap: (request) => Navigator.pushNamed(
+                context,
+                AppRoutes.requestDetails,
+                arguments: RequestProgressRouteArguments(
+                  requestId: request.id,
+                  user: user,
+                ),
+              ),
               onRetry: () => context.read<RequestsBloc>().add(
                 const RequestsRefreshRequested(),
               ),
@@ -72,7 +80,6 @@ class _RequestsHeader extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode;
     return SafeArea(
       bottom: false,
       child: Container(
@@ -85,24 +92,12 @@ class _RequestsHeader extends StatelessWidget implements PreferredSizeWidget {
         child: Row(
           textDirection: TextDirection.ltr,
           children: [
-            TextButton(
-              onPressed: () => context.read<LocaleCubit>().select(
-                Locale(language == 'ar' ? 'en' : 'ar'),
-              ),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.navy,
-                side: const BorderSide(color: AppColors.border),
-                shape: const StadiumBorder(),
-                padding: const EdgeInsets.symmetric(horizontal: 13),
-                minimumSize: const Size(44, 40),
-              ),
-              child: Text(language == 'ar' ? 'AR' : 'EN'),
-            ),
+            const AppLanguageToggle(),
             const Spacer(),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     strings.requestsTitle,

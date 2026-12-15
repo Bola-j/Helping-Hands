@@ -11,9 +11,10 @@ class WelcomeFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    return SizedBox(
-      height: 140,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 140),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(height: 8),
           AppButton(
@@ -28,12 +29,12 @@ class WelcomeFooter extends StatelessWidget {
             variant: AppButtonVariant.secondary,
             onPressed: () => Navigator.pushNamed(context, AppRoutes.signIn),
           ),
-          const Spacer(),
+          const SizedBox(height: 12),
           Container(
             width: 128,
             height: 4,
             decoration: const BoxDecoration(
-              color: AppColors.border,
+              color: AppColors.line,
               borderRadius: BorderRadius.all(Radius.circular(999)),
             ),
           ),

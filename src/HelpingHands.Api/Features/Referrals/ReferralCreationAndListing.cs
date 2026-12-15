@@ -13,6 +13,7 @@ public static partial class DemoEndpoints
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
         var request = await LockRequest(database, id, cancellationToken);
         if (request is null) return Results.NotFound();
+        if (await HasOpenDispute(database, id, cancellationToken)) return Conflict("An open dispute requires coordinator follow-up.");
         var error = await ValidateReferralAssignment(database, request, input, timeProvider, cancellationToken);
         if (error is not null) return error;
         var referral = await BuildReferral(database, id, input.RecipientId, input, user, cancellationToken);

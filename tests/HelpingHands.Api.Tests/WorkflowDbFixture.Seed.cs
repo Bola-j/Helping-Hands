@@ -10,9 +10,9 @@ public sealed partial class WorkflowDbFixture
     {
         var roles = provider.GetRequiredService<RoleManager<AppRole>>();
         var users = provider.GetRequiredService<UserManager<AppUser>>();
-        foreach (var role in new[] { "Administrator", "Coordinator", "Requester", "Beneficiary", "RecipientRepresentative" })
+        foreach (var role in new[] { "Administrator", "Coordinator", "Requester", "ThirdPartyRequester", "Beneficiary", "RecipientRepresentative" })
             if (!await roles.RoleExistsAsync(role)) Assert.True((await roles.CreateAsync(new AppRole { Name = role })).Succeeded);
-        foreach (var role in new[] { "Administrator", "Coordinator", "Requester", "Beneficiary", "RecipientRepresentative", "Unrelated" })
+        foreach (var role in new[] { "Administrator", "Coordinator", "Requester", "ThirdPartyRequester", "Beneficiary", "RecipientRepresentative", "Unrelated" })
             await CreateUserAsync(users, role);
         await CreateUserAsync(users, "RecipientRepresentativeOther", "RecipientRepresentative");
     }

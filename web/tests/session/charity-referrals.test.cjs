@@ -29,6 +29,7 @@ test('representative saves a report, uploads private evidence, then submits it',
   assert.match(rendered(view), /saved as a draft/);
   await submit(view.root.findAllByType('form')[1]);
   assert.match(rendered(view), /Private evidence uploaded/);
+  assert.equal(view.root.findAllByProps({ role: 'alert' }).length, 0);
   const submitButton = view.root.findAllByType('button').find(item => item.children.join('') === 'Submit report to coordinator');
   await React.act(async () => submitButton.props.onClick());
   assert.match(rendered(view), /submitted to the coordinator for review/);
@@ -101,7 +102,11 @@ async function fill(view, name, value) {
 async function submit(form) {
   const file = new File(['%PDF fictional'], 'fictional.pdf', { type: 'application/pdf' });
   const event = { preventDefault() {}, currentTarget: { elements: { evidence: { files: [file] } }, reset() {} } };
-  await React.act(async () => form.props.onSubmit(event));
+  await React.act(async () => {
+    const submitted = form.props.onSubmit(event);
+    event.currentTarget = null;
+    await submitted;
+  });
 }
 
 function rendered(view) {

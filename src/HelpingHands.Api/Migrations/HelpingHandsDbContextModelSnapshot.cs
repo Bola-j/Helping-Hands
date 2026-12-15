@@ -570,6 +570,9 @@ namespace HelpingHands.Api.Migrations
                     b.Property<Guid>("OutcomeId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("RequesterCleared")
+                        .HasColumnType("boolean");
+
                     b.Property<long>("SizeBytes")
                         .HasColumnType("bigint");
 
@@ -728,6 +731,54 @@ namespace HelpingHands.Api.Migrations
                     b.ToTable("OutcomeReview", null, t =>
                         {
                             t.HasCheckConstraint("CK_OutcomeReview_Decision", "\"Decision\" IN ('Accepted', 'Clarification', 'Unresolved')");
+                        });
+                });
+
+            modelBuilder.Entity("HelpingHands.Api.Data.PriorHelpAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MediaType")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("OriginalName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("StorageKey")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTimeOffset>("UploadedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UploadedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RequestId");
+
+                    b.HasIndex("StorageKey")
+                        .IsUnique();
+
+                    b.HasIndex("UploadedByUserId");
+
+                    b.ToTable("PriorHelpAttachment", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PriorHelpAttachment_Size", "\"SizeBytes\" > 0");
                         });
                 });
 
@@ -1007,6 +1058,59 @@ namespace HelpingHands.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("HelpingHands.Api.Data.RequesterFeedback", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Choice")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("OutcomeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ResolutionReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTimeOffset?>("ResolvedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ResolvedById")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("OutcomeId");
+
+                    b.HasIndex("ResolvedById");
+
+                    b.HasIndex("RequestId", "ResolvedAt");
+
+                    b.ToTable("RequesterFeedback", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_RequesterFeedback_Choice", "\"Choice\" IN ('Confirmed', 'Disputed')");
+                        });
+                });
+
             modelBuilder.Entity("HelpingHands.Api.Data.ServiceCategory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1116,6 +1220,58 @@ namespace HelpingHands.Api.Migrations
                     b.ToTable("StandardVersion", null, t =>
                         {
                             t.HasCheckConstraint("CK_StandardVersion_Number", "\"VersionNumber\" > 0");
+                        });
+                });
+
+            modelBuilder.Entity("HelpingHands.Api.Data.ThirdPartyIntake", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<Guid>("OriginalBeneficiaryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("PayloadHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateOnly?>("PriorHelpDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("PriorHelpDescription")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<decimal?>("PriorHelpQuantity")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("numeric(18,3)");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SubmitterId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OriginalBeneficiaryId");
+
+                    b.HasIndex("RequestId")
+                        .IsUnique();
+
+                    b.HasIndex("SubmitterId", "IdempotencyKey")
+                        .IsUnique();
+
+                    b.ToTable("ThirdPartyIntake", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ThirdPartyIntake_PriorQuantity", "\"PriorHelpQuantity\" IS NULL OR \"PriorHelpQuantity\" > 0");
                         });
                 });
 
@@ -1351,6 +1507,21 @@ namespace HelpingHands.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("HelpingHands.Api.Data.PriorHelpAttachment", b =>
+                {
+                    b.HasOne("HelpingHands.Api.Data.AssistanceRequest", null)
+                        .WithMany()
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HelpingHands.Api.Data.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UploadedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("HelpingHands.Api.Data.RecipientDecision", b =>
                 {
                     b.HasOne("HelpingHands.Api.Data.AppUser", null)
@@ -1432,6 +1603,32 @@ namespace HelpingHands.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("HelpingHands.Api.Data.RequesterFeedback", b =>
+                {
+                    b.HasOne("HelpingHands.Api.Data.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HelpingHands.Api.Data.Outcome", null)
+                        .WithMany()
+                        .HasForeignKey("OutcomeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HelpingHands.Api.Data.AssistanceRequest", null)
+                        .WithMany()
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HelpingHands.Api.Data.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("ResolvedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("HelpingHands.Api.Data.ServiceVersion", b =>
                 {
                     b.HasOne("HelpingHands.Api.Data.ServiceCategory", null)
@@ -1455,6 +1652,27 @@ namespace HelpingHands.Api.Migrations
                     b.HasOne("HelpingHands.Api.Data.UnitStandard", null)
                         .WithMany()
                         .HasForeignKey("UnitStandardId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("HelpingHands.Api.Data.ThirdPartyIntake", b =>
+                {
+                    b.HasOne("HelpingHands.Api.Data.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("OriginalBeneficiaryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HelpingHands.Api.Data.AssistanceRequest", null)
+                        .WithMany()
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HelpingHands.Api.Data.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("SubmitterId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });

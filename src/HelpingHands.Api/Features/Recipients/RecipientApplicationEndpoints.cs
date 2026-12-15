@@ -15,6 +15,7 @@ public static partial class DemoEndpoints
         api.MapOutcomeRoutes();
         api.MapNeedReviewRoutes();
         api.MapAttachmentEndpoints();
+        api.MapThirdPartyIntakeRoutes();
         return api;
     }
 

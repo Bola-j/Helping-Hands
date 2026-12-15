@@ -5,7 +5,7 @@ public static partial class CatalogEndpoints
     public static void MapCatalogEndpoints(this RouteGroupBuilder api)
     {
         var catalog = api.MapGroup("/catalog").RequireAuthorization();
-        catalog.MapGet("/current", CurrentCatalog).RequireAuthorization(policy => policy.RequireRole("Beneficiary", "RecipientRepresentative", "Coordinator", "Administrator"));
+        catalog.MapGet("/current", CurrentCatalog).RequireAuthorization(policy => policy.RequireRole("Beneficiary", "ThirdPartyRequester", "RecipientRepresentative", "Coordinator", "Administrator"));
         var staff = catalog.MapGroup("").RequireAuthorization(policy => policy.RequireRole("Coordinator", "Administrator"));
         staff.MapGet("/categories", Categories);
         staff.MapGet("/categories/{id:guid}", GetCategory);

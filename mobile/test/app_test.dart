@@ -7,6 +7,7 @@ import 'package:mobile/core/theme/app_theme.dart';
 import 'package:mobile/core/widgets/app_button.dart';
 import 'package:mobile/core/widgets/app_card.dart';
 import 'package:mobile/core/widgets/app_text_field.dart';
+import 'package:mobile/features/welcome/presentation/welcome_footer.dart';
 
 Future<void> _loadAppFonts() async {
   for (final entry in <(String, String)>[
@@ -37,6 +38,16 @@ void main() {
     expect(find.text('اختر لغة التطبيق'), findsOneWidget);
     expect(find.text('Helping Hands'), findsOneWidget);
     expect(find.text('إنشاء حساب مستفيد'), findsOneWidget);
+    final footerCard = find.ancestor(
+      of: find.text('إنشاء حساب مستفيد'),
+      matching: find.byType(AppCard),
+    );
+    expect(tester.widget<AppCard>(footerCard).borderRadius, 28);
+    expect(
+      tester.getRect(find.byType(AppButton).first).top -
+          tester.getRect(find.byType(WelcomeFooter)).top,
+      32,
+    );
     expect(find.textContaining('المرحلة'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -57,6 +68,16 @@ void main() {
     expect(find.text('Choose app language'), findsOneWidget);
     expect(find.textContaining('Phase'), findsNothing);
     expect(find.text('العربية'), findsNWidgets(2));
+    final footerCard = find.ancestor(
+      of: find.text('Create beneficiary account'),
+      matching: find.byType(AppCard),
+    );
+    expect(tester.widget<AppCard>(footerCard).borderRadius, 28);
+    expect(
+      tester.getRect(find.byType(AppButton).first).top -
+          tester.getRect(find.byType(WelcomeFooter)).top,
+      32,
+    );
     final welcomeTitle = tester.widget<Text>(
       find.text('Welcome to Helping Hands'),
     );
@@ -94,6 +115,38 @@ void main() {
     expect(find.byKey(const ValueKey('sign-in-email')), findsOneWidget);
     expect(find.byKey(const ValueKey('sign-in-password')), findsOneWidget);
   });
+
+  testWidgets(
+    'requester action is vertically centered between welcome buttons',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 884);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(const HelpingHandsApp());
+
+      for (final locale in const [Locale('ar'), Locale('en')]) {
+        if (locale.languageCode == 'en') {
+          await tester.tap(find.text('English').first);
+          await tester.pumpAndSettle();
+        }
+        final requesterLabel = locale.languageCode == 'ar'
+            ? 'طلب لشخص آخر'
+            : 'Requesting for someone else';
+        final requesterButton = find.ancestor(
+          of: find.text(requesterLabel),
+          matching: find.byType(TextButton),
+        );
+        final actions = find.byType(AppButton);
+        final topCenter = tester.getRect(actions.first).center.dy;
+        final middleCenter = tester.getRect(requesterButton).center.dy;
+        final bottomCenter = tester.getRect(actions.last).center.dy;
+
+        expect(middleCenter, closeTo((topCenter + bottomCenter) / 2, 0.5));
+      }
+    },
+  );
 
   testWidgets('welcome layout remains usable at a narrow viewport', (
     tester,

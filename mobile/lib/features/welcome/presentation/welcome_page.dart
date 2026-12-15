@@ -17,7 +17,7 @@ class WelcomePage extends StatelessWidget {
           builder: (context, constraints) {
             final needsScrolling =
                 MediaQuery.textScalerOf(context).scale(16) > 24;
-            final padding = const EdgeInsets.fromLTRB(16, 16, 16, 24);
+            final padding = const EdgeInsets.fromLTRB(16, 40, 16, 0);
             if (needsScrolling) {
               return SingleChildScrollView(
                 child: Padding(

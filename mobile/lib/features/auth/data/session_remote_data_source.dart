@@ -13,6 +13,19 @@ class SessionRemoteDataSource {
     await _refreshRequestToken();
   }
 
+  Future<Map<String, dynamic>> registerThirdPartyRequester(
+    Map<String, Object?> input,
+  ) async {
+    final token = await _ensureRequestToken();
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/api/v1/auth/register/requester',
+      data: input,
+      options: Options(headers: {'X-CSRF-TOKEN': token}),
+    );
+    await _refreshRequestToken();
+    return response.data!;
+  }
+
   Future<void> signIn(Map<String, Object?> credentials) async {
     await _post('/api/v1/auth/login', credentials);
     await _refreshRequestToken();

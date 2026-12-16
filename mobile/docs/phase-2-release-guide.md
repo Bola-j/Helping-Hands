@@ -28,11 +28,11 @@ retention settings. No downloadable artifact or distribution is produced.
 
 For a reviewed revision, open the Actions run and record its URL, checked-out
 SHA, run number, job conclusions and build evidence. The
-[Flutter run 79](https://github.com/Bola-j/Helping-Hands/actions/runs/49688667244)
-passed for `d7a688a` on `main`, including the Android and unsigned iOS jobs.
-It retained no artifacts and predates the local pipeline changes. This guide's
-changes need their own passing run after an authorized push. Do not report a
-pending run as passed.
+[Flutter run 80](https://github.com/Bola-j/Helping-Hands/actions/runs/49782666511)
+passed for `d423123`, including formatting, analysis, tests, Android build,
+unsigned iOS build and both evidence steps. It retained no downloadable
+artifacts. The earlier [run 79](https://github.com/Bola-j/Helping-Hands/actions/runs/49688667244)
+passed for the `d7a688a` baseline. Check the run for any subsequent revision.
 
 ## Local reproduction
 
@@ -172,8 +172,9 @@ hosted workflow does not connect to the local API or upload artifacts.
 
 ## Local verification — 16 December 2026
 
-The source baseline was `d7a688a` with the workflow, guide and evidence script
-modified locally. These are local results, not a CI run for a committed revision.
+The source baseline was `d7a688a` with the workflow, guide, smoke test and
+evidence script modified locally. The pipeline changes were subsequently
+committed as `d423123`; hosted results are linked above.
 
 | Check | Result |
 |---|---|
@@ -186,5 +187,5 @@ modified locally. These are local results, not a CI run for a committed revision
 | Distribution | Android debug build uses the standard debug key; no release signing, upload, beta distribution or store release performed |
 
 The local outputs are ignored under `mobile/build/` and can be removed during
-normal build cleanup. The iOS hash identifies only the executable. A passing
-hosted run and its evidence for the new revision remain pending.
+normal build cleanup. The iOS hash identifies only the executable. Course
+distribution approval and downloadable artifact retention remain unresolved.

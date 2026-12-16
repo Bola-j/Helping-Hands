@@ -1,0 +1,41 @@
+header nav.public-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+
+header nav.public-nav a.nav-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1.1rem;
+  border: 2px solid #14766f;
+  border-radius: 8px;
+  background: #fff;
+  color: #105f59;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header nav.public-nav a.nav-button-primary { background: #14766f; color: #fff; }
+header nav.public-nav a.nav-button[aria-current="page"] { box-shadow: 0 0 0 3px #bde2dc; }
+
+.auth-page .auth-main.auth-main-single { grid-template-columns: minmax(0, 30rem); justify-content: center; }
+.auth-main-single .auth-aside { text-align: center; }
+.auth-main-single .auth-aside p { margin-inline: auto; }
+
+.register-choices { display: grid; gap: 1rem; }
+.auth-page .register-choices a {
+  display: block;
+  padding: 1.25rem;
+  border: 2px solid #c6d3d1;
+  border-radius: 10px;
+  color: #14323a;
+  text-decoration: none;
+}
+.auth-page .register-choices a:hover { border-color: #14766f; background: #e6f4f1; }
+.register-choices strong { display: block; margin-bottom: .3rem; font-size: 1.15rem; }
+
+/* Same brand text as the home page */
+.auth-page header.auth-topbar a.auth-brand {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}

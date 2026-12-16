@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  server: { port: 8081 },
-  preview: { port: 8081 },
+  server: { port: 8081, allowedHosts: ['admin.localhost', 'charity.localhost', 'requester.localhost'] },
+  preview: { port: 8081, allowedHosts: ['admin.localhost', 'charity.localhost', 'requester.localhost'] },
 });

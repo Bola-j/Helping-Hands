@@ -47,6 +47,104 @@ class NavigationTests(unittest.TestCase):
         self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
         page.close()
 
+    def _workspace_url(self, workspace, path='/'):
+        parts = urlsplit(self.base)
+        return f'{parts.scheme}://{workspace}.localhost:{parts.port or 80}{path}'
+
+    def test_role_specific_host_entry_points(self):
+        cases = (
+            ('requester', 'Get support from approved charities', 'Create requester account', '/register/beneficiary'),
+            ('charity', 'Coordinate support through your charity', 'Apply as a charity', '/register/charity'),
+            ('admin', 'Coordinate assistance clearly', 'Sign in', '/login'),
+        )
+        for workspace, heading, action, target in cases:
+            with self.subTest(workspace=workspace):
+                for width, height in ((390, 844), (768, 1024), (1440, 900)):
+                    page = self.browser.new_page(viewport={'width': width, 'height': height})
+                    page.route('**/api/v1/auth/me', lambda route: route.fulfill(status=401, content_type='application/problem+json', body='{"status":401}'))
+                    page.goto(self._workspace_url(workspace), wait_until='networkidle')
+                    expect(page.get_by_role('heading', name=heading)).to_be_visible()
+                    expect(page.locator('.workspace-entry-actions').get_by_role('link', name=action)).to_have_attribute('href', target)
+                    self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                    page.close()
+
+    def test_wrong_host_path_shows_guidance_without_rendering_workflow(self):
+        page = self.browser.new_page()
+        page.route('**/api/v1/auth/me', lambda route: route.fulfill(status=401, content_type='application/problem+json', body='{"status":401}'))
+        page.goto(self._workspace_url('requester', '/coordinator/requests'), wait_until='networkidle')
+        expect(page.get_by_role('heading', name='This page belongs to another workspace')).to_be_visible()
+        expect(page.get_by_role('link', name='Open Admin workspace')).to_have_attribute('href', self._workspace_url('admin').rstrip('/'))
+        self.assertFalse(page.get_by_role('heading', name='Assistance requests').is_visible())
+        page.close()
+
+    def test_wrong_host_session_failure_can_be_retried(self):
+        page = self.browser.new_page()
+        attempts = {'count': 0}
+
+        def check_session(route):
+            attempts['count'] += 1
+            if attempts['count'] == 1:
+                route.fulfill(status=503, content_type='application/problem+json', body='{"status":503}')
+            else:
+                route.fulfill(status=401, content_type='application/problem+json', body='{"status":401}')
+
+        page.route('**/api/v1/auth/me', check_session)
+        page.goto(self._workspace_url('requester', '/coordinator/requests'), wait_until='networkidle')
+        expect(page.get_by_role('heading', name='Workspace cannot be checked')).to_be_visible()
+        page.get_by_role('button', name='Try again').click()
+        expect(page.get_by_role('heading', name='This page belongs to another workspace')).to_be_visible()
+        self.assertEqual(attempts['count'], 2)
+        page.close()
+
+    def test_anonymous_host_workflow_requires_sign_in_before_loading_records(self):
+        page = self.browser.new_page()
+        requests = []
+
+        def handle(route):
+            path = urlsplit(route.request.url).path
+            requests.append(path)
+            if path == '/api/v1/auth/me':
+                route.fulfill(status=401, content_type='application/problem+json', body='{"status":401}')
+            else:
+                route.fulfill(status=200, content_type='application/json', body='[]')
+
+        page.route('**/api/v1/**', handle)
+        page.goto(self._workspace_url('requester', '/requests/progress'), wait_until='networkidle')
+        expect(page.get_by_role('heading', name='Sign in to use this workspace')).to_be_visible()
+        expect(page.get_by_role('link', name='Sign in')).to_have_attribute('href', '/login')
+        self.assertFalse(any(path.startswith('/api/v1/requests') for path in requests))
+        page.close()
+
+    def test_wrong_role_host_does_not_mount_protected_workflow(self):
+        page = self.browser.new_page()
+        requests = []
+
+        def handle(route):
+            path = urlsplit(route.request.url).path
+            if path == '/api/v1/auth/me':
+                route.fulfill(status=200, content_type='application/json', body=json.dumps({
+                    'id': 'fictional-beneficiary-id', 'displayName': 'Fictional Beneficiary',
+                    'email': 'beneficiary@example.test', 'roles': ['Beneficiary'],
+                }))
+            elif path == '/api/v1/auth/antiforgery':
+                route.fulfill(status=200, content_type='application/json', body='{"requestToken":"fictional-token","headerName":"X-CSRF-TOKEN"}')
+            elif path == '/api/v1/auth/logout':
+                requests.append(path)
+                route.fulfill(status=204)
+            else:
+                requests.append(path)
+                route.fulfill(status=403, content_type='application/problem+json', body='{"status":403}')
+
+        page.route('**/api/v1/**', handle)
+        page.goto(self._workspace_url('admin', '/coordinator/requests'), wait_until='networkidle')
+        expect(page.get_by_role('heading', name='This account cannot use this workspace')).to_be_visible()
+        expect(page.get_by_role('link', name='Open Requester workspace')).to_have_attribute('href', 'http://requester.localhost:8081')
+        self.assertFalse(any(path.startswith('/api/v1/requests') for path in requests))
+        page.get_by_role('button', name='Sign out').click()
+        expect(page.get_by_role('heading', name='Sign in to use this workspace')).to_be_visible()
+        self.assertIn('/api/v1/auth/logout', requests)
+        page.close()
+
 
 class EmailValidationTests(unittest.TestCase):
     @classmethod
@@ -60,9 +158,10 @@ class EmailValidationTests(unittest.TestCase):
         cls.browser.close()
         cls.playwright.stop()
 
-    def _mock_auth_api(self, page):
+    def _mock_auth_api(self, page, roles=None, login_status=204):
         requests = []
         signed_in = {'value': False}
+        session_roles = roles or []
 
         def handle(route):
             request = route.request
@@ -75,7 +174,7 @@ class EmailValidationTests(unittest.TestCase):
                 if signed_in['value']:
                     route.fulfill(status=200, content_type='application/json', body=json.dumps({
                         'id': 'fictional-account-id', 'displayName': 'Fictional User',
-                        'email': 'person@example.test', 'roles': [],
+                        'email': 'person@example.test', 'roles': session_roles,
                     }))
                 else:
                     route.fulfill(status=401, content_type='application/problem+json', body=json.dumps({
@@ -88,8 +187,13 @@ class EmailValidationTests(unittest.TestCase):
             ):
                 requests.append({'path': path, 'payload': request.post_data_json})
                 if path == '/api/v1/auth/login':
-                    signed_in['value'] = True
-                    route.fulfill(status=204, body='')
+                    if login_status == 204:
+                        signed_in['value'] = True
+                        route.fulfill(status=204, body='')
+                    else:
+                        route.fulfill(status=login_status, content_type='application/problem+json', body=json.dumps({
+                            'title': 'Unauthorized', 'status': login_status,
+                        }))
                 elif path.endswith('/beneficiary'):
                     route.fulfill(status=201, content_type='application/json', body=json.dumps({
                         'accountId': 'fictional-account-id', 'beneficiaryId': 'fictional-beneficiary-id',
@@ -105,6 +209,67 @@ class EmailValidationTests(unittest.TestCase):
 
         page.route('**/api/v1/**', handle)
         return requests
+
+    def _workspace_url(self, workspace, path='/'):
+        parts = urlsplit(self.base)
+        return f'{parts.scheme}://{workspace}.localhost:{parts.port or 80}{path}'
+
+    def test_host_registration_then_sign_in_reaches_the_mapped_workspace(self):
+        scenarios = (
+            ('requester', '/register/beneficiary', [
+                ('Your name', 'Fictional Beneficiary'), ('Email', 'beneficiary@example.test'),
+                ('Password', 'FictionalPassword123!'),
+            ], 'Create account', 'Your account is created', 'Beneficiary', 'Request support'),
+            ('charity', '/register/charity', [
+                ('Your name', 'Fictional Representative'), ('Email', 'representative@example.test'),
+                ('Password', 'FictionalPassword123!'), ('Organization name', 'Fictional Charity'),
+                ('Organization contact email', 'charity@example.test'),
+            ], 'Submit application', 'Application received', 'RecipientRepresentative', 'Your application'),
+        )
+        for host, path, fields, submit_label, success_heading, role, nav_link in scenarios:
+            with self.subTest(host=host):
+                page = self.browser.new_page()
+                requests = self._mock_auth_api(page, roles=[role])
+                page.goto(self._workspace_url(host, path), wait_until='networkidle')
+                for label, value in fields:
+                    page.get_by_label(label, exact=True).fill(value)
+                page.get_by_role('button', name=submit_label).click()
+                expect(page.get_by_role('heading', name=success_heading)).to_be_visible()
+                page.locator('.auth-slip').get_by_role('link', name='Sign in').click()
+                expect(page.get_by_label('Email', exact=True)).to_be_visible()
+                expect(page).to_have_url(self._workspace_url(host, '/login'))
+                page.get_by_label('Email', exact=True).fill(fields[1][1])
+                page.get_by_label('Password', exact=True).fill('FictionalPassword123!')
+                page.get_by_role('button', name='Sign in').click()
+                expect(page.get_by_role('heading', name='Welcome, Fictional User')).to_be_visible()
+                expect(page.get_by_role('link', name=nav_link)).to_be_visible()
+                self.assertEqual(requests[0]['path'], '/api/v1/auth/register/' + ('beneficiary' if host == 'requester' else 'charity'))
+                self.assertEqual(requests[1]['path'], '/api/v1/auth/login')
+                page.close()
+
+    def test_admin_host_invalid_credentials_are_clear_and_do_not_authenticate(self):
+        page = self.browser.new_page()
+        self._mock_auth_api(page, roles=['Administrator'], login_status=401)
+        page.goto(self._workspace_url('admin', '/login'), wait_until='networkidle')
+        page.get_by_label('Email', exact=True).fill('admin@example.test')
+        page.get_by_label('Password', exact=True).fill('WrongFictionalPassword123!')
+        page.get_by_role('button', name='Sign in').click()
+        expect(page.get_by_role('alert')).to_have_text('Email or password is incorrect.')
+        expect(page.get_by_role('button', name='Sign in')).to_be_visible()
+        self.assertEqual(page.url, self._workspace_url('admin', '/login'))
+        page.close()
+
+    def test_admin_host_sign_in_shows_administrator_workspace_links(self):
+        page = self.browser.new_page()
+        self._mock_auth_api(page, roles=['Administrator'])
+        page.goto(self._workspace_url('admin', '/login'), wait_until='networkidle')
+        page.get_by_label('Email', exact=True).fill('admin@example.test')
+        page.get_by_label('Password', exact=True).fill('FictionalPassword123!')
+        page.get_by_role('button', name='Sign in').click()
+        expect(page.get_by_role('heading', name='Welcome, Fictional User')).to_be_visible()
+        expect(page.get_by_role('link', name='Assistance requests')).to_be_visible()
+        self.assertEqual(page.get_by_role('link', name='Request support').count(), 0)
+        page.close()
 
     def _check_email_field(self, path, email_label, setup_values, submit_label, endpoint, payload_key, success_heading):
         page = self.browser.new_page()

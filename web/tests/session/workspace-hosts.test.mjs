@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { hasWorkspaceRole, workspaceForPath, workspaceFromHostname, workspaceHostUrl } from '../../src/navigation/workspaces.js';
+
+test('recognizes only the three named presentation hosts', () => {
+  assert.equal(workspaceFromHostname('admin.example.test'), 'admin');
+  assert.equal(workspaceFromHostname('charity.localhost'), 'charity');
+  assert.equal(workspaceFromHostname('requester.example.test'), 'requester');
+  assert.equal(workspaceFromHostname('www.example.test'), null);
+  assert.equal(workspaceFromHostname('administer.example.test'), null);
+});
+
+test('maps existing browser routes to their intended host experience', () => {
+  assert.equal(workspaceForPath('/coordinator/requests'), 'admin');
+  assert.equal(workspaceForPath('/charity/services'), 'charity');
+  assert.equal(workspaceForPath('/requests/progress'), 'requester');
+  assert.equal(workspaceForPath('/register/charity'), 'charity');
+  assert.equal(workspaceForPath('/register/beneficiary'), 'requester');
+  assert.equal(workspaceForPath('/login'), null);
+});
+
+test('host membership is matched only against server-provided roles', () => {
+  assert.equal(hasWorkspaceRole('admin', ['Administrator']), true);
+  assert.equal(hasWorkspaceRole('admin', ['Coordinator']), true);
+  assert.equal(hasWorkspaceRole('charity', ['RecipientRepresentative']), true);
+  assert.equal(hasWorkspaceRole('requester', ['Beneficiary']), true);
+  assert.equal(hasWorkspaceRole('admin', []), false);
+  assert.equal(hasWorkspaceRole('requester', ['Coordinator']), false);
+});
+
+test('constructs a placeholder host URL without changing its origin scheme or port', () => {
+  assert.equal(workspaceHostUrl('charity', {
+    protocol: 'https:', hostname: 'admin.example.test', port: '8444',
+  }), 'https://charity.example.test:8444');
+});

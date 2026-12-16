@@ -1,0 +1,15 @@
+import './public-nav.css';
+import { workspaceFromHostname } from '../navigation/workspaces';
+
+export function PublicNav({ active }) {
+  const workspace = typeof window === 'undefined' ? null : workspaceFromHostname(window.location.hostname);
+  return (
+    <nav aria-label="Main navigation" className="public-nav">
+      <a href="/how-it-works">How it works</a>
+      <a className="nav-button" href="/login" aria-current={active === 'login' ? 'page' : undefined}>Sign in</a>
+      {workspace !== 'admin' && (
+        <a className="nav-button nav-button-primary" href="/register" aria-current={active === 'register' ? 'page' : undefined}>Register</a>
+      )}
+    </nav>
+  );
+}

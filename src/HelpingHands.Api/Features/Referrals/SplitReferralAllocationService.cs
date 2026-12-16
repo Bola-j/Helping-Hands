@@ -88,6 +88,9 @@ public sealed partial class SplitReferralAllocationService(
             return Failure("RequestNotFound", "Assistance request was not found.", command.RequestId, command.NeedId, "Open", null, 0m, 0m, leaveOpen: true);
         }
 
+        if (await database.RequesterFeedback.AnyAsync(x => x.RequestId == request.Id && x.Choice == "Disputed" && x.ResolvedAt == null, cancellationToken))
+            return Failure("Disputed", "An open dispute requires coordinator follow-up.", request.Id, command.NeedId, request.Status, null, 0m, 0m, leaveOpen: true);
+
         if (command.ExpectedRequestVersion.HasValue && request.Version != command.ExpectedRequestVersion)
         {
             await transaction.RollbackAsync(cancellationToken);

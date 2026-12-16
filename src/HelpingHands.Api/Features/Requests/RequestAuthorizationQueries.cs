@@ -21,6 +21,8 @@ public static partial class DemoEndpoints
         if (Staff(user)) return query;
         if (!Beneficiary(user)) return query.Where(_ => false);
         var userId = Actor(user);
-        return query.Where(item => item.SubmittedByUserId == userId || database.Beneficiaries.Any(beneficiary => beneficiary.Id == item.BeneficiaryId && beneficiary.LinkedUserId == userId));
+        return query.Where(item => item.SubmittedByUserId == userId ||
+            (!database.ThirdPartyIntakes.Any(intake => intake.RequestId == item.Id) &&
+             database.Beneficiaries.Any(beneficiary => beneficiary.Id == item.BeneficiaryId && beneficiary.LinkedUserId == userId)));
     }
 }

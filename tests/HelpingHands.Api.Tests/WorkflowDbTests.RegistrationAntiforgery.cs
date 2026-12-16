@@ -13,7 +13,10 @@ public sealed partial class WorkflowDbTests
         { DisplayName = "Fictional beneficiary", Email = $"beneficiary-{Guid.NewGuid():N}@example.test", Password = $"{Guid.NewGuid():N}Aa1!", ContactDetails = "Fictional contact", IsFamily = false });
         using var charity = await client.PostAsJsonAsync("/api/v1/auth/register/charity", new
         { RepresentativeDisplayName = "Fictional representative", Email = $"charity-{Guid.NewGuid():N}@example.test", Password = $"{Guid.NewGuid():N}Aa1!", OrganizationName = "Fictional charity", ContactDetails = "Fictional contact" });
+        using var requester = await client.PostAsJsonAsync("/api/v1/auth/register/requester", new
+        { DisplayName = "Fictional requester", Email = $"requester-{Guid.NewGuid():N}@example.test", Password = $"{Guid.NewGuid():N}Aa1!" });
         Assert.Equal(HttpStatusCode.BadRequest, beneficiary.StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, charity.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, requester.StatusCode);
     }
 }

@@ -11,29 +11,11 @@ class WelcomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Row(
-          textDirection: TextDirection.ltr,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const _LanguageSwitch(),
-            Flexible(
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: _PhaseBadge(
-                    text: AppLocalizations.of(context).phaseBadge,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        textDirection: TextDirection.ltr,
+        children: [const _LanguageSwitch(), const Spacer()],
       ),
     );
   }
@@ -48,91 +30,51 @@ class _LanguageSwitch extends StatelessWidget {
     final nextLocale = locale.languageCode == 'ar'
         ? const Locale('en')
         : const Locale('ar');
+    final strings = AppLocalizations.of(context);
+    final label = nextLocale.languageCode == 'ar'
+        ? strings.switchToArabic
+        : strings.switchToEnglish;
     return Semantics(
       button: true,
-      label: AppLocalizations.of(context).switchLanguage,
-      child: Material(
-        color: AppColors.white,
-        shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: () => context.read<LocaleCubit>().select(nextLocale),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: SizedBox(
-              height: 40,
-              child: Row(
-                textDirection: TextDirection.ltr,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    AppLocalizations.of(context).switchLanguage,
-                    style: const TextStyle(
-                      color: AppColors.navy,
-                      fontFamily: 'Cabin',
-                      fontSize: 13,
-                      height: 18 / 13,
-                      letterSpacing: 0.2,
-                      fontVariations: [
-                        FontVariation('wght', 600),
-                        FontVariation('wdth', 75),
-                      ],
+      label: label,
+      child: ExcludeSemantics(
+        child: Material(
+          color: AppColors.white,
+          shape: const StadiumBorder(side: BorderSide(color: AppColors.line)),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: () => context.read<LocaleCubit>().select(nextLocale),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Row(
+                  textDirection: TextDirection.ltr,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      strings.switchLanguage,
+                      style: const TextStyle(
+                        color: AppColors.ink,
+                        fontFamily: 'DMSans',
+                        fontSize: 13,
+                        height: 18 / 13,
+                        letterSpacing: 0.2,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  SvgPicture.asset('assets/icons/language-globe.svg'),
-                ],
+                    const SizedBox(width: 6),
+                    SvgPicture.asset(
+                      'assets/icons/language-globe.svg',
+                      width: 16,
+                      height: 16,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PhaseBadge extends StatelessWidget {
-  const _PhaseBadge({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.phaseBadge,
-        borderRadius: BorderRadius.all(Radius.circular(9999)),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Row(
-        textDirection: TextDirection.ltr,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            text,
-            textAlign: TextAlign.right,
-            style: const TextStyle(
-              color: AppColors.phaseText,
-              fontFamily: 'Cabin',
-              fontSize: 12,
-              height: 16 / 12,
-              letterSpacing: 0.2,
-              fontVariations: [
-                FontVariation('wght', 500),
-                FontVariation('wdth', 75),
-              ],
-            ),
-          ),
-          const SizedBox(width: 6),
-          Container(
-            width: 8,
-            height: 8,
-            decoration: const BoxDecoration(
-              color: AppColors.teal,
-              shape: BoxShape.circle,
-            ),
-          ),
-        ],
       ),
     );
   }

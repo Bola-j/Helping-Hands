@@ -4,7 +4,9 @@ on:
   push:
     branches:
       - main
+      - 'phase2/mobile-*'
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -53,7 +55,10 @@ jobs:
         run: flutter test --reporter expanded
 
       - name: Build Android debug APK
-        run: flutter build apk --debug --no-pub
+        run: flutter build apk --debug --no-pub --build-number="$GITHUB_RUN_NUMBER"
+
+      - name: Record Android build evidence
+        run: bash tool/record_build_evidence.sh "Android debug APK" build/app/outputs/flutter-apk/app-debug.apk
 
   ios:
     name: iOS build (unsigned)
@@ -77,4 +82,7 @@ jobs:
         run: flutter pub get --enforce-lockfile
 
       - name: Build iOS app without code signing
-        run: flutter build ios --no-codesign --no-pub
+        run: flutter build ios --release --no-codesign --no-pub --build-number="$GITHUB_RUN_NUMBER"
+
+      - name: Record iOS build evidence
+        run: bash tool/record_build_evidence.sh "iOS unsigned app executable" build/ios/iphoneos/Runner.app/Runner

@@ -1,11 +1,12 @@
 using HelpingHands.Api.Data;
+using HelpingHands.Api.Email;
 using Microsoft.AspNetCore.Identity;
 
 namespace HelpingHands.Api.Auth;
 
 public static partial class AuthSetup
 {
-    private static async Task<IResult> RegisterCharity(CharitySignupRequest request, UserManager<AppUser> users, RoleManager<AppRole> roles, HelpingHandsDbContext database, CancellationToken cancellationToken)
+    private static async Task<IResult> RegisterCharity(CharitySignupRequest request, UserManager<AppUser> users, RoleManager<AppRole> roles, HelpingHandsDbContext database, WelcomeEmailService welcomeEmail, CancellationToken cancellationToken)
     {
         if (!IsValidCharitySignup(request)) return InvalidSignup("Provide a valid representative, email, password, organization and contact details.");
         if (!await roles.RoleExistsAsync("RecipientRepresentative")) return RolesUnavailable();
@@ -19,6 +20,7 @@ public static partial class AuthSetup
         var recipient = await NewPendingCharityAsync(request, user.Id, database, cancellationToken);
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        await welcomeEmail.SendAsync(user.Id, user.Email!, WelcomeAccountType.CharityRepresentative);
         return Results.Created($"/api/v1/recipients/{recipient.Id}", new { accountId = user.Id, recipientId = recipient.Id, recipient.Reference, recipient.DisplayName, recipient.ApprovalStatus, recipient.Active, user.Email });
     }
 

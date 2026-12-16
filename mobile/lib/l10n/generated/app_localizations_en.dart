@@ -9,10 +9,13 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get switchLanguage => 'English';
+  String get switchLanguage => 'العربية';
 
   @override
-  String get phaseBadge => 'Phase 1 & 2 · Beneficiary';
+  String get switchToEnglish => 'Switch language to English';
+
+  @override
+  String get switchToArabic => 'Switch language to Arabic';
 
   @override
   String get welcomeTitle => 'Welcome to Helping Hands';
@@ -193,12 +196,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter the email and password you used to create your account.';
 
   @override
-  String get phaseSignIn => 'Phase 1 · Sign in';
-
-  @override
-  String get phaseSessionExpired => 'Session expired · Phases 1 & 2';
-
-  @override
   String get noBeneficiaryAccount => 'Don\'t have a beneficiary account?';
 
   @override
@@ -223,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Account & settings';
 
   @override
-  String get profileSubtitle => 'Phase 1 & 2 · Language and sign out';
+  String get profileSubtitle => 'Language and sign out';
 
   @override
   String get englishLtr => 'English (LTR)';
@@ -254,10 +251,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the type of support that best matches your current need. You can review the details before submitting.';
 
   @override
-  String get singleNeedRequest => 'Request one need (Phase 1)';
+  String get singleNeedRequest => 'Request one need';
 
   @override
-  String get multipleNeedsRequest => 'Request multiple needs (Phase 2)';
+  String get multipleNeedsRequest => 'Request multiple needs';
 
   @override
   String get requestsTitle => 'My requests';
@@ -269,8 +266,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewAllRequests => 'View all';
 
   @override
-  String requestMetadata(Object count, Object date, Object phase) {
-    return 'Phase $phase · $count need(s) · $date';
+  String requestMetadata(Object count, Object date) {
+    return '$count need(s) · $date';
   }
 
   @override
@@ -359,18 +356,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportSingleNeedUnavailable =>
       'Request submission is not available in this build yet.';
-
-  @override
-  String get phaseSingleNeed => 'Phase 1 · One need';
-
-  @override
-  String get phaseConfirmRequest => 'Phase 1 · Confirmations';
-
-  @override
-  String get phaseSubmittingRequest => 'Phase 1 · Submission';
-
-  @override
-  String get phaseReceipt => 'Phase 1 · Received';
 
   @override
   String get singleNeedTitle => 'Describe the support you need';
@@ -519,4 +504,343 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noProfileForAccount =>
       'No single matching beneficiary profile was found.';
+
+  @override
+  String get multiNeedTitle => 'Choose needs from the current catalog';
+
+  @override
+  String get multiNeedSubtitle =>
+      'Choose distinct standards. The catalog may change before you submit.';
+
+  @override
+  String get multiNeedCatalog => 'Catalog';
+
+  @override
+  String get multiNeedQuantities => 'Quantities';
+
+  @override
+  String get multiNeedReview => 'Review';
+
+  @override
+  String get multiNeedSelected => 'Selected needs';
+
+  @override
+  String get multiNeedQuantity => 'Quantity';
+
+  @override
+  String get multiNeedDescription => 'Request description';
+
+  @override
+  String get multiNeedDescriptionHint =>
+      'Share only what is needed to understand your request';
+
+  @override
+  String get multiNeedDescriptionRequired =>
+      'Add a short description before continuing.';
+
+  @override
+  String get multiNeedAdd => 'Add';
+
+  @override
+  String get multiNeedRemove => 'Remove';
+
+  @override
+  String get multiNeedContinue => 'Continue';
+
+  @override
+  String get multiNeedNoSelection => 'Select at least one catalog standard.';
+
+  @override
+  String get multiNeedInvalidLine =>
+      'Enter a positive quantity with up to three decimal places for each need.';
+
+  @override
+  String get multiNeedLimit => 'You can select up to 50 distinct needs.';
+
+  @override
+  String get multiNeedCatalogEmpty =>
+      'There are no current catalog choices available.';
+
+  @override
+  String get multiNeedCatalogUnavailable =>
+      'The current catalog is unavailable.';
+
+  @override
+  String get multiNeedCatalogStale =>
+      'A selected standard is no longer current. Refresh and choose its current version; your quantities are retained.';
+
+  @override
+  String get multiNeedRefreshCatalog => 'Refresh catalog';
+
+  @override
+  String get multiNeedConfirmAuthority =>
+      'I confirm I am authorized to submit this request for myself or my family.';
+
+  @override
+  String get multiNeedConfirmSharing =>
+      'I agree to share necessary request details with participating charities.';
+
+  @override
+  String get multiNeedSubmit => 'Submit request now';
+
+  @override
+  String get multiNeedConfirmationsRequired =>
+      'Confirm both statements before submitting.';
+
+  @override
+  String get multiNeedProgress => 'Submitting your request…';
+
+  @override
+  String get multiNeedWait =>
+      'Please wait while the service records your request.';
+
+  @override
+  String get multiNeedSuccess => 'Your request was submitted';
+
+  @override
+  String get multiNeedReference => 'Reference number';
+
+  @override
+  String get multiNeedStatus => 'Current status';
+
+  @override
+  String get multiNeedOutcomeUnknown =>
+      'We couldn\'t confirm the result. The request may have been recorded. Check My requests before trying again; this app will not resubmit automatically.';
+
+  @override
+  String get multiNeedFailure =>
+      'The request was not confirmed. Your selections remain available for review.';
+
+  @override
+  String get multiNeedDenied =>
+      'This account is not allowed to submit this request.';
+
+  @override
+  String get multiNeedProfileMissing =>
+      'We could not identify your beneficiary profile.';
+
+  @override
+  String get multiNeedUnavailable =>
+      'The service is unavailable. Check My requests before resubmitting.';
+
+  @override
+  String get multiNeedGoRequests => 'Check My requests';
+
+  @override
+  String get multiNeedTryAgain => 'Try again';
+
+  @override
+  String get requestDetailsTitle => 'Request details';
+
+  @override
+  String get requestDetailsSubtitle => 'Progress and updates for your request';
+
+  @override
+  String get requestProgressOverview => 'Request status';
+
+  @override
+  String get requestProgressNeedsTitle => 'Progress by need';
+
+  @override
+  String get requestProgressRequired => 'Requested';
+
+  @override
+  String get requestProgressAssigned => 'Assigned';
+
+  @override
+  String get requestProgressAccepted => 'Accepted quantity';
+
+  @override
+  String get requestProgressReported => 'Participant-reported quantity';
+
+  @override
+  String requestProgressAcceptedPercent(int percent) {
+    return 'Accepted $percent% of requested quantity';
+  }
+
+  @override
+  String get requestProgressRemaining => 'Remaining';
+
+  @override
+  String get requestProgressNoAssignments =>
+      'No portions have been assigned yet.';
+
+  @override
+  String get requestProgressHistoryButton => 'View request history';
+
+  @override
+  String get requestProgressRefresh => 'Refresh status';
+
+  @override
+  String get requestProgressStale => 'Showing the last loaded status';
+
+  @override
+  String get requestProgressStaleBody =>
+      'The latest update could not be loaded. Refresh before acting on this information.';
+
+  @override
+  String get requestProgressUnavailable =>
+      'Request details are temporarily unavailable.';
+
+  @override
+  String get requestProgressNotAvailable =>
+      'This request is not available to this account or no longer exists.';
+
+  @override
+  String get requestProgressDenied =>
+      'This account is not allowed to view this request.';
+
+  @override
+  String get requestProgressExpired =>
+      'Your session has expired. Sign in to view this request again.';
+
+  @override
+  String get requestProgressUnexpected =>
+      'We could not load this request. Try again.';
+
+  @override
+  String get requestProgressParticipantReport => 'Participant report';
+
+  @override
+  String get requestProgressReportDisclaimer =>
+      'A report or review is a recorded update; it does not independently prove assistance was delivered.';
+
+  @override
+  String get requestProgressUnresolved =>
+      'Some of this need remains unresolved. Assistance is arranged outside the platform; check here for later recorded updates.';
+
+  @override
+  String get requestHistoryTitle => 'Request history';
+
+  @override
+  String requestHistorySubtitle(Object reference) {
+    return 'Recorded updates for $reference';
+  }
+
+  @override
+  String get requestHistoryEmpty =>
+      'No history updates are available for this request yet.';
+
+  @override
+  String get requestHistoryDisclaimer =>
+      'This timeline shows updates available to your account. A participant report or review is not proof that assistance was delivered.';
+
+  @override
+  String get requestHistoryRequest => 'Request';
+
+  @override
+  String get requestHistoryNeed => 'Need';
+
+  @override
+  String get requestHistoryReferral => 'Assigned portion';
+
+  @override
+  String get requestHistoryUpdate => 'Recorded update';
+
+  @override
+  String get requestHistorySubmitted => 'Request submitted';
+
+  @override
+  String get requestHistoryRequestAccepted => 'Request accepted after review';
+
+  @override
+  String get requestHistoryRequestRejected => 'Request rejected after review';
+
+  @override
+  String get requestHistoryRequestUpdated => 'Request details updated';
+
+  @override
+  String get requestHistoryAssigned => 'A portion was assigned';
+
+  @override
+  String get requestHistorySplitAllocated => 'Assigned portions updated';
+
+  @override
+  String get requestHistoryClarification => 'Clarification requested';
+
+  @override
+  String get requestHistoryClarificationSubmitted =>
+      'Clarification response submitted';
+
+  @override
+  String get requestHistoryAccepted => 'Need accepted after review';
+
+  @override
+  String get requestHistoryRejected => 'Need rejected after review';
+
+  @override
+  String get requestHistoryPartiallyAccepted => 'Request partially accepted';
+
+  @override
+  String get requestHistoryFullyAccepted => 'All needs accepted';
+
+  @override
+  String get requestHistoryFullyRejected => 'All needs rejected';
+
+  @override
+  String get requestHistoryClosed => 'Request closed';
+
+  @override
+  String get requestClarificationTitle => 'Clarification needed';
+
+  @override
+  String get requestClarificationBody =>
+      'Review the requested clarification and provide the missing information.';
+
+  @override
+  String get requestClarificationReason => 'Requested information';
+
+  @override
+  String get requestClarificationRespond => 'Respond to clarification';
+
+  @override
+  String get requestClarificationUpdateRequest => 'Update request description';
+
+  @override
+  String get requestClarificationExplain => 'Your response';
+
+  @override
+  String get requestClarificationDescriptionHint =>
+      'Update the request description with the requested information';
+
+  @override
+  String get requestClarificationSubmit => 'Send response';
+
+  @override
+  String get requestClarificationCancel => 'Cancel';
+
+  @override
+  String get requestClarificationSubmitted =>
+      'Your clarification response was recorded.';
+
+  @override
+  String get requestClarificationFailureTitle =>
+      'The clarification response needs attention';
+
+  @override
+  String get requestClarificationStale =>
+      'This request changed. Refresh its status before responding again.';
+
+  @override
+  String get requestClarificationInvalid =>
+      'Enter the requested information before sending.';
+
+  @override
+  String get requestClarificationOutcomeUnknown =>
+      'We couldn\'t confirm whether the response was recorded. Refresh the request status before sending again.';
+
+  @override
+  String get requestClarificationUnavailable =>
+      'The response could not be confirmed. Refresh the request before trying again.';
+
+  @override
+  String get requestClarificationDenied =>
+      'This account is not allowed to respond to this request.';
+
+  @override
+  String get requestClarificationUnexpected =>
+      'The response could not be completed. Refresh the request and try again.';
+
+  @override
+  String get requestHistoryTimeUnknown => 'Time unavailable';
 }

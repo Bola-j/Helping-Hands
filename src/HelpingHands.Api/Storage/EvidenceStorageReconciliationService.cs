@@ -16,7 +16,8 @@ public sealed class EvidenceStorageReconciliationService(
             .Select(attachment => attachment.StorageKey).ToListAsync(cancellationToken);
         var applicationKeys = await database.ApplicationAttachments.AsNoTracking()
             .Select(attachment => attachment.StorageKey).ToListAsync(cancellationToken);
-        var retainedKeys = evidenceKeys.Concat(applicationKeys).ToHashSet(StringComparer.Ordinal);
+        var priorHelpKeys = await database.PriorHelpAttachments.AsNoTracking().Select(attachment => attachment.StorageKey).ToListAsync(cancellationToken);
+        var retainedKeys = evidenceKeys.Concat(applicationKeys).Concat(priorHelpKeys).ToHashSet(StringComparer.Ordinal);
         var cutoff = timeProvider.GetUtcNow().AddHours(-options.Value.OrphanRetentionHours);
         var stagedCount = await storage.CleanupStagedBeforeAsync(cutoff, cancellationToken);
         var orphanCount = await storage.CleanupOrphanedFinalBeforeAsync(retainedKeys, cutoff, cancellationToken);

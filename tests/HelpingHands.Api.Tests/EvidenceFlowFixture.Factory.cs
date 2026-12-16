@@ -19,6 +19,7 @@ public sealed partial class EvidenceFlowFixture
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment("Development");
+            builder.UseSetting("RateLimiting:AuthPermitLimit", "1000");
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<IEvidenceStorage>();
@@ -37,6 +38,7 @@ public sealed partial class EvidenceFlowFixture
                 ["EvidenceStorage:Bucket"] = Required("P1_TEST_S3_BUCKET"),
                 ["EvidenceStorage:AccessKey"] = Required("P1_TEST_S3_ACCESS_KEY"),
                 ["EvidenceStorage:SecretKey"] = Required("P1_TEST_S3_SECRET_KEY"),
+                ["RateLimiting:AuthPermitLimit"] = "1000",
                 ["DemoSeed:AdminEmail"] = Administrator, ["DemoSeed:AdminPassword"] = Password,
                 ["DemoSeed:CoordinatorEmail"] = Coordinator, ["DemoSeed:CoordinatorPassword"] = Password
             }));

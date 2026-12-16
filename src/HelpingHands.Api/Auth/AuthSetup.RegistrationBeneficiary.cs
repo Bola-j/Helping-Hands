@@ -1,11 +1,12 @@
 using HelpingHands.Api.Data;
+using HelpingHands.Api.Email;
 using Microsoft.AspNetCore.Identity;
 
 namespace HelpingHands.Api.Auth;
 
 public static partial class AuthSetup
 {
-    private static async Task<IResult> RegisterBeneficiary(BeneficiarySignupRequest request, UserManager<AppUser> users, RoleManager<AppRole> roles, HelpingHandsDbContext database, CancellationToken cancellationToken)
+    private static async Task<IResult> RegisterBeneficiary(BeneficiarySignupRequest request, UserManager<AppUser> users, RoleManager<AppRole> roles, HelpingHandsDbContext database, WelcomeEmailService welcomeEmail, CancellationToken cancellationToken)
     {
         if (!IsValidBeneficiarySignup(request)) return InvalidSignup("Provide a valid name, email, password and contact details.");
         if (!await roles.RoleExistsAsync("Beneficiary")) return RolesUnavailable();
@@ -20,6 +21,7 @@ public static partial class AuthSetup
         database.Beneficiaries.Add(beneficiary);
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        await welcomeEmail.SendAsync(user.Id, user.Email!, WelcomeAccountType.Beneficiary);
         return Results.Created($"/api/v1/beneficiaries/{beneficiary.Id}", new { accountId = user.Id, beneficiaryId = beneficiary.Id, beneficiary.Reference, user.DisplayName, user.Email });
     }
 

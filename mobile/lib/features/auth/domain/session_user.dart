@@ -19,4 +19,6 @@ class SessionUser {
   );
 
   bool get isBeneficiary => roles.contains('Beneficiary');
+
+  bool get isThirdPartyRequester => roles.contains('ThirdPartyRequester');
 }

@@ -15,9 +15,9 @@ export const WORKSPACES = {
   requester: {
     label: 'Requester',
     hostLabel: 'requester.<domain>',
-    roles: ['Beneficiary'],
+    roles: ['Beneficiary', 'ThirdPartyRequester'],
     signIn: '/login',
-    signUp: '/register/beneficiary',
+    signUp: '/register/requester',
   },
 };
 
@@ -26,6 +26,8 @@ const ROUTE_WORKSPACES = [
   [/^\/charity(?:\/|$)/, 'charity'],
   [/^\/requests(?:\/|$)/, 'requester'],
   [/^\/register\/beneficiary(?:\/|$)/, 'requester'],
+  [/^\/register\/requester(?:\/|$)/, 'requester'],
+  [/^\/requester(?:\/|$)/, 'requester'],
   [/^\/register\/charity(?:\/|$)/, 'charity'],
   [/^\/demo(?:\/|$)/, 'requester'],
 ];

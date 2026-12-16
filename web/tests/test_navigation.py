@@ -53,7 +53,7 @@ class NavigationTests(unittest.TestCase):
 
     def test_role_specific_host_entry_points(self):
         cases = (
-            ('requester', 'Get support from approved charities', 'Create requester account', '/register/beneficiary'),
+            ('requester', 'Get support from approved charities', 'Create requester account', '/register/requester'),
             ('charity', 'Coordinate support through your charity', 'Apply as a charity', '/register/charity'),
             ('admin', 'Coordinate assistance clearly', 'Sign in', '/login'),
         )

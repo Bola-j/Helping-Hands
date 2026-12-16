@@ -2,7 +2,7 @@ import { AuthShell } from './AuthShell';
 import { workspaceFromHostname } from '../navigation/workspaces';
 
 const CHOICES = [
-  { workspace: 'requester', href: '/register/beneficiary', title: 'I need support', text: 'Create an account to ask for help and follow your request.' },
+  { workspace: 'requester', href: '/register/requester', title: 'I need support for someone', text: 'Create a requester account to submit an intake and follow its progress.' },
   { workspace: 'charity', href: '/register/charity', title: 'I represent a charity', text: 'Apply for your charity. A coordinator reviews it before it becomes active.' },
 ];
 

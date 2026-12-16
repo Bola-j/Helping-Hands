@@ -23,13 +23,16 @@ import './recipients/charity-services.css';
 import { CoordinatorMatchingPage } from './referrals/CoordinatorMatchingPage.jsx';
 import './referrals/matching.css';
 import { BeneficiaryRequestProgressPage } from './progress/BeneficiaryRequestProgressPage.jsx';
+import { ThirdPartyRequesterSignupPage } from './auth/ThirdPartyRequesterSignupPage.jsx';
+import { RequesterIntakePage } from './requester/RequesterIntakePage.jsx';
+import { RequesterRequestsPage } from './requester/RequesterRequestsPage.jsx';
 import './progress/request-progress.css';
 import { CharityReferralPage } from './charity-referrals/CharityReferralPage.jsx';
 import './charity-referrals/charity-referrals.css';
 import './navigation/workspace-navigation.css';
 import './ui-system.css';
 import { workspaceFromHostname, workspaceForPath } from './navigation/workspaces';
-import { HostRoleGate, WorkspaceEntryPage, WrongHostRoute } from './navigation/WorkspaceExperience.jsx';
+import { HostRoleGate, ThirdPartyRequesterGate, WorkspaceEntryPage, WrongHostRoute } from './navigation/WorkspaceExperience.jsx';
 
 function HomePage() {
   return (
@@ -50,7 +53,7 @@ function HomePage() {
       <section className="home-paths" aria-labelledby="home-paths-heading">
         <div className="home-section-heading"><p className="eyebrow">Choose your next step</p><h2 id="home-paths-heading">Support, coordinated clearly</h2><p>Start with the path that fits you. You can return here at any time.</p></div>
         <div className="home-path-grid">
-          <article className="home-path-card"><span className="home-path-number">01</span><h3>Request support</h3><p>Share what help is needed and follow the request as it moves through review.</p><a href="/register/beneficiary">Create an account <span aria-hidden="true">→</span></a></article>
+          <article className="home-path-card"><span className="home-path-number">01</span><h3>Request support for someone</h3><p>Submit an intake on someone’s behalf, then follow it as it moves through review.</p><a href="/register/requester">Create a requester account <span aria-hidden="true">→</span></a></article>
           <article className="home-path-card"><span className="home-path-number">02</span><h3>Coordinate assistance</h3><p>Review requests, match needs with services, and follow up on reported outcomes.</p><a href="/login">Sign in to your workspace <span aria-hidden="true">→</span></a></article>
           <article className="home-path-card"><span className="home-path-number">03</span><h3>Partner as a charity</h3><p>Submit an application, manage service capacity, and report on assigned referrals.</p><a href="/register/charity">Register your charity <span aria-hidden="true">→</span></a></article>
         </div>
@@ -96,6 +99,7 @@ function App() {
     if (path === '/') return <SessionProvider><WorkspaceEntryPage workspace={workspace} /></SessionProvider>;
     if (path === '/how-it-works') return <HowItWorksPage />;
     if (path === '/register/beneficiary') return <BeneficiarySignupPage />;
+    if (path === '/register/requester') return <ThirdPartyRequesterSignupPage />;
     if (path === '/register/charity') return <CharitySignupPage />;
     if (path === '/login') return <SessionProvider><LoginPage /></SessionProvider>;
     if (path === '/demo') return <HostedWorkflow workspace={workspace}><DemoPage /></HostedWorkflow>;
@@ -107,6 +111,8 @@ function App() {
     if (path === '/coordinator/matching') return <HostedWorkflow workspace={workspace}><CoordinatorMatchingPage /></HostedWorkflow>;
     if (path === '/requests/new') return <HostedWorkflow workspace={workspace}><BeneficiaryRequestPage /></HostedWorkflow>;
     if (path === '/requests/progress') return <HostedWorkflow workspace={workspace}><BeneficiaryRequestProgressPage /></HostedWorkflow>;
+    if (path === '/requester/intakes/new') return <HostedWorkflow workspace={workspace}><ThirdPartyRequesterGate><RequesterIntakePage /></ThirdPartyRequesterGate></HostedWorkflow>;
+    if (path === '/requester/requests') return <HostedWorkflow workspace={workspace}><ThirdPartyRequesterGate><RequesterRequestsPage /></ThirdPartyRequesterGate></HostedWorkflow>;
     if (path === '/charity/referrals') return <HostedWorkflow workspace={workspace}><CharityReferralPage /></HostedWorkflow>;
     if (path === '/charity/services') return <HostedWorkflow workspace={workspace}><CharityServicesPage /></HostedWorkflow>;
     return <SessionProvider><WorkspaceEntryPage workspace={workspace} /></SessionProvider>;
@@ -114,6 +120,7 @@ function App() {
   if (path === '/how-it-works') return <HowItWorksPage />;
   if (path === '/demo') return <SessionProvider><DemoPage /></SessionProvider>;
   if (path === '/register/beneficiary') return <BeneficiarySignupPage />;
+  if (path === '/register/requester') return <ThirdPartyRequesterSignupPage />;
   if (path === '/register/charity') return <CharitySignupPage />;
   if (path === '/login') return <SessionProvider><LoginPage /></SessionProvider>;
   if (path === '/coordinator/standards') return <SessionProvider><CoordinatorStandardsPage /></SessionProvider>;
@@ -124,6 +131,8 @@ function App() {
   if (path === '/coordinator/matching') return <SessionProvider><CoordinatorMatchingPage /></SessionProvider>;
   if (path === '/requests/new') return <SessionProvider><BeneficiaryRequestPage /></SessionProvider>;
   if (path === '/requests/progress') return <SessionProvider><BeneficiaryRequestProgressPage /></SessionProvider>;
+  if (path === '/requester/intakes/new') return <HostedWorkflow workspace="requester"><ThirdPartyRequesterGate><RequesterIntakePage /></ThirdPartyRequesterGate></HostedWorkflow>;
+  if (path === '/requester/requests') return <HostedWorkflow workspace="requester"><ThirdPartyRequesterGate><RequesterRequestsPage /></ThirdPartyRequesterGate></HostedWorkflow>;
   if (path === '/charity/referrals') return <SessionProvider><CharityReferralPage /></SessionProvider>;
   if (path === '/charity/services') return <SessionProvider><CharityServicesPage /></SessionProvider>;
   return <HomePage />;

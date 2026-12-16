@@ -16,6 +16,9 @@ test('maps existing browser routes to their intended host experience', () => {
   assert.equal(workspaceForPath('/requests/progress'), 'requester');
   assert.equal(workspaceForPath('/register/charity'), 'charity');
   assert.equal(workspaceForPath('/register/beneficiary'), 'requester');
+  assert.equal(workspaceForPath('/register/requester'), 'requester');
+  assert.equal(workspaceForPath('/requester/intakes/new'), 'requester');
+  assert.equal(workspaceForPath('/requester/requests'), 'requester');
   assert.equal(workspaceForPath('/login'), null);
 });
 
@@ -24,6 +27,7 @@ test('host membership is matched only against server-provided roles', () => {
   assert.equal(hasWorkspaceRole('admin', ['Coordinator']), true);
   assert.equal(hasWorkspaceRole('charity', ['RecipientRepresentative']), true);
   assert.equal(hasWorkspaceRole('requester', ['Beneficiary']), true);
+  assert.equal(hasWorkspaceRole('requester', ['ThirdPartyRequester']), true);
   assert.equal(hasWorkspaceRole('admin', []), false);
   assert.equal(hasWorkspaceRole('requester', ['Coordinator']), false);
 });

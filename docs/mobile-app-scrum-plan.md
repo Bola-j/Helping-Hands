@@ -1,5 +1,11 @@
 # Helping Hands Mobile App — Scrum Plan, Product Requirements, and GitHub Issue Samples
 
+## Proposed full requester journey for #142
+
+Delivery dependency: requester API [#217](https://github.com/Bola-j/Helping-Hands/issues/217); parallel requester web delivery: [#218](https://github.com/Bola-j/Helping-Hands/issues/218).
+
+#142 delivers separate requester registration/sign-in, minimum necessary new beneficiary or case intake, prior-help description with optional quantity/date/upload, authority and sharing confirmations, submission receipt, own-request list/detail/progress/history, cleared completion evidence and optional confirmation or dispute. A coordinator alone reviews duplicates and links existing profiles. Prior help does not automatically reduce remaining need; an unresolved dispute requires coordinator follow-up before affected-need resolution, and coordinator closure remains final. Charity reports and acceptance are reviewed claims, not independent proof. The API delivery ticket must complete before #142; the requester web ticket is a separate Project #5 delivery ticket. Flutter must handle validation, loading, session expiry, denied access, conflicts, unavailable service and uncertain submission without claiming success. Isolated fictional-data tests and a full Android/iOS rehearsal should inspect API and persisted state, recording only actual platform coverage, failures and reviewed PRs. This is planned work, not implemented behavior.
+
 **Status:** Planning companion for the live Phase 1/Phase 2 backlogs. Phase 2 includes third-party requester workflows in Flutter (#142), beneficiary multi-need and progress/history (#146–#147), mobile CI/builds (#145), accessibility/RTL (#158), requirements/models (#159), and applying the agreed brand identity across Flutter (#211). Current assignments and milestones live in GitHub Project #5; refine estimates and dates with the team.
 
 For cross-client Phase 1 closure, Phase 2 sequencing, delivery gates and open team decisions, see the [consolidated closure and Phase 2 plan](phase1-closure-and-phase2-plan.md). The mobile tickets below remain subject to team refinement and live Project #5 scheduling.

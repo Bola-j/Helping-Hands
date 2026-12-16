@@ -1,5 +1,9 @@
 # Proposed monolithic architecture and technology compatibility
 
+## Proposed Phase 2 requester boundary
+
+The API owns requester identity and submission-scoped authorization for Flutter and the requester web host. Public self-registration and separate sign-in must not silently broaden the legacy `Requester` role. Intake creates only necessary new beneficiary/case details; coordinators review duplicates and own any existing-profile link. Prior-help claims and optional files are separate from charity outcomes and do not change remaining need automatically. PostgreSQL retains claims, coordinator decisions, requester confirmation/dispute and audit history; protected storage retains evidence bytes. The requester projection includes only its own submissions, approved helping organization, reported help, decision and explicitly cleared evidence. A dispute requires coordinator follow-up before affected-need resolution; closure remains a coordinator action. The requester hostname is only an entry point. This architecture is proposed Phase 2 work and needs isolated migration, authorization, file and client rehearsal evidence before it is claimed delivered.
+
 Status: supporting design for the Phase 1 [SRS](SRS.md). The repository contains API workflow code, PostgreSQL/EF migrations, local container configuration, and an Expo-based browser client; see the [capability assessment](SRS.md#appendix-phase-1-implementation-baseline-and-verification) for evidence and gaps. The roadmap replaces that browser client with React JS and adds a separate Flutter mobile app.
 
 ## System design

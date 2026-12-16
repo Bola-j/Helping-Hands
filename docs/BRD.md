@@ -28,6 +28,10 @@ The [original idea and business model](references/helping-hands-full-idea.md) is
 
 ## 2. Executive summary
 
+### Proposed Phase 2 third-party requester journey
+
+A third-party requester may register separately, report a need observed for another person, describe any prior help, submit for coordinator review, and follow only requests that account submitted. Intake collects only necessary new beneficiary or case details; a coordinator checks duplicates and alone controls links to existing profiles. Authority and necessary-sharing confirmations are required. Prior-help claims, including optional quantity, date and evidence, remain distinct from charity outcomes and do not automatically reduce remaining need. The requester may see an approved helping organization, reported help, coordinator decision and only evidence cleared for requester viewing. The requester may optionally confirm or dispute the result; an unresolved dispute keeps the affected need unresolved until coordinator follow-up. The coordinator alone decides closure. Reports and accepted outcomes are reviewed claims, not independent proof of delivery. This is proposed Phase 2 scope, not an implemented or verified capability.
+
 Helping Hands is a coordination platform that helps people request assistance and helps a platform coordinator refer those requests to approved charities or individual donors and contributors. The platform records decisions, referrals, progress, and evidence of reported delivery and receipt. Money, goods, and services are handled outside the platform by the parties providing and receiving help.
 
 The course project aims to demonstrate a small, functioning service with fictional data. The longer-term idea is a coordination service that could be supported by subscriptions, grants, or sponsorship; adoption and funding have not been validated.

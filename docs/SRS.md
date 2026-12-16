@@ -1,5 +1,7 @@
 # Software Requirements Specification — Helping Hands
 
+> **Phase 2 proposal, not implemented:** A third-party requester self-registers and signs in separately, enters minimum necessary details for a new beneficiary or case, records prior help separately from charity outcomes (description, optional quantity/date/evidence), confirms authority and necessary sharing, and submits for coordinator review. Only a coordinator may resolve duplicates and link an existing beneficiary profile. Requester list, detail, progress and history are limited to that account's submissions and expose only an approved helping organization, reported help, coordinator decision and evidence expressly cleared for requester viewing. Optional confirmation or dispute is recorded apart from the charity report. Prior-help claims do not reduce remaining need automatically; an unresolved dispute keeps the affected need unresolved until coordinator follow-up, and only the coordinator decides closure. Reports and accepted outcomes are reviewed claims rather than independent proof. Isolated fictional-data API checks plus complete Flutter and web rehearsals must verify these boundaries and persisted state; platform and browser coverage are recorded only after execution.
+
 **Version:** 1.5 | **Status:** Working requirements baseline; Scrum Master review accepted; signup and identity role decisions reconciled; other diagram reconciliation remains open | **Authors:** Project team
 
 | Version | Change |
@@ -252,7 +254,7 @@ Purpose: create the correct account and business profile at signup. Actors: bene
 2. A charity representative submits representative name, valid email, password, organization name, valid organization contact email and optional registration information to `/api/v1/auth/register/charity`; the system creates the `RecipientRepresentative` account, membership and pending inactive charity application in one transaction and returns the account/application UUIDs and `REC` reference.
 3. The applicant signs in separately. Charity review and activation follow UC-001; signup itself does not grant referral eligibility.
 
-Alternatives: Invalid fields, weak password, duplicate/case-variant email, concurrent duplicate signup, invalid antiforgery token or failed related-record creation returns a safe error without credentials or partial business records. Email verification and third-party requester signup are outside this increment. Requirements: FR-042, NFR-001–003.
+Alternatives: Invalid fields, weak password, duplicate/case-variant email, concurrent duplicate signup, invalid antiforgery token or failed related-record creation returns a safe error without credentials or partial business records. Email verification and third-party requester signup are outside this Phase 1 increment; separate requester signup is proposed for Phase 2 under [#217](https://github.com/Bola-j/Helping-Hands/issues/217). Requirements: FR-042, NFR-001–003.
 
 **UC-003 — Submit and review a request**  
 Purpose: record and assess a need. Actors: beneficiary, third-party requester or coordinator; coordinator reviewer. Preconditions: the submitter has the authority required to provide information. Trigger: a requester begins recording a need.

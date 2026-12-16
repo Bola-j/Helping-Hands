@@ -41,6 +41,41 @@ void main() {
     expect(find.text('Enter your name'), findsOneWidget);
   });
 
+  testWidgets('requester signup enforces the API password policy', (
+    tester,
+  ) async {
+    final sessions = _FakeSessionRepository();
+    await tester.pumpWidget(
+      _app(
+        BlocProvider(
+          create: (_) => ThirdPartyRequesterSessionBloc(sessions),
+          child: const RequesterRegistrationPage(),
+        ),
+      ),
+    );
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'Fictional Requester');
+    await tester.enterText(fields.at(1), 'requester@example.test');
+    await tester.enterText(fields.at(2), 'password123');
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(sessions.registrations, 0);
+    expect(
+      find.text(
+        'Use 12+ characters with uppercase, lowercase, number and symbol',
+      ),
+      findsOneWidget,
+    );
+
+    await tester.enterText(fields.at(2), 'ValidPass12!');
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(sessions.registrations, 1);
+    expect(find.text('Account created'), findsWidgets);
+  });
+
   testWidgets('requester sign in is separate and describes the role boundary', (
     tester,
   ) async {

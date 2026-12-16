@@ -158,14 +158,14 @@ public sealed class SmtpEmailSenderTests
         return port;
     }
 
-    private enum FakeSmtpBehavior
+    internal enum FakeSmtpBehavior
     {
         AcceptMessage,
         RejectRecipient,
         DropAfterDataPayload
     }
 
-    private sealed class FakeSmtpCatcher : IAsyncDisposable
+    internal sealed class FakeSmtpCatcher : IAsyncDisposable
     {
         private readonly TcpListener _listener;
         private readonly CancellationTokenSource _cts = new();

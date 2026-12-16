@@ -4,6 +4,14 @@ import { apiFetch } from './api';
 import { readUser } from './readUser';
 import { withExpectedUser } from './expectedUser';
 import { currentSessionEpoch } from './sessionEpoch';
+import { workspaceFromHostname } from '../navigation/workspaces';
+
+function returnToMainSite() {
+  if (typeof window === 'undefined' || !workspaceFromHostname(window.location?.hostname)) return;
+  const { protocol, hostname, port } = window.location;
+  const mainHost = hostname.split('.').slice(1).join('.');
+  if (mainHost) window.location.replace(`${protocol}//${mainHost}${port ? `:${port}` : ''}/`);
+}
 
 export function useLogin(setState, generation) {
   return useCallback(async (email, password) => {
@@ -28,6 +36,7 @@ export function useLogout(setState, generation, state) {
       await apiFetch('/api/v1/auth/logout', withExpectedUser(state.current, { method: 'POST' }));
       generation.current++;
       setState({ status: 'anonymous' });
+      returnToMainSite();
     } catch (error) {
       if (generation.current === current && isSessionChanged(error) && error.sessionEpoch === currentSessionEpoch()) {
         generation.current++;

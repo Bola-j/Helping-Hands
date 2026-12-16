@@ -1,0 +1,35 @@
+.task-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.task-cards li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.task-cards h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.task-cards p { margin: 0 0 1rem; color: var(--ui-muted); line-height: 1.5; }
+
+.task-cards a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: auto;
+  border-radius: var(--ui-radius-small);
+  background: var(--ui-accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.task-cards a:hover { background: var(--ui-accent-dark); }

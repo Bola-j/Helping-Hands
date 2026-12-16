@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PASSWORD_MIN } from './validation';
 
 function describedBy(id, hint, error) {
   return [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
@@ -31,6 +32,15 @@ export function Field({ id, label, hint, error, optional, multiline, type = 'tex
 
 export function PasswordField({ id, label, hint, error, value, onChange, autoComplete }) {
   const [shown, setShown] = useState(false);
+  const [capsLock, setCapsLock] = useState(false);
+  const checkCapsLock = event => setCapsLock(Boolean(event.getModifierState?.('CapsLock')));
+  const remaining = autoComplete === 'new-password' && value ? PASSWORD_MIN - value.length : null;
+
+  let status = '';
+  if (capsLock) status = 'Caps Lock is on.';
+  else if (remaining > 0) status = `${remaining} more ${remaining === 1 ? 'character' : 'characters'} needed.`;
+  else if (remaining !== null) status = 'Password is long enough.';
+
   return (
     <div className="auth-field">
       <label htmlFor={id}>{label}</label>
@@ -43,6 +53,9 @@ export function PasswordField({ id, label, hint, error, value, onChange, autoCom
           value={value}
           autoComplete={autoComplete}
           onChange={event => onChange(event.target.value)}
+          onKeyDown={checkCapsLock}
+          onKeyUp={checkCapsLock}
+          onBlur={() => setCapsLock(false)}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy(id, hint, error)}
         />
@@ -55,6 +68,7 @@ export function PasswordField({ id, label, hint, error, value, onChange, autoCom
           {shown ? 'Hide' : 'Show'}
         </button>
       </div>
+      <p className="auth-hint" aria-live="polite">{status}</p>
       {error && <p className="auth-error" id={`${id}-error`}>{error}</p>}
     </div>
   );

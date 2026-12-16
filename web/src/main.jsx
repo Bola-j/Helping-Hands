@@ -6,6 +6,8 @@ import { DemoPage } from './DemoPage.jsx';
 import { BeneficiarySignupPage } from './auth/BeneficiarySignupPage.jsx';
 import { CharitySignupPage } from './auth/CharitySignupPage.jsx';
 import { LoginPage } from './auth/LoginPage.jsx';
+import { RegisterPage } from './auth/RegisterPage.jsx';
+import { PublicNav } from './auth/PublicNav.jsx';
 import { CoordinatorStandardsPage } from './coordinator/CoordinatorStandardsPage.jsx';
 import { CharityApplicationPage } from './applications/CharityApplicationPage.jsx';
 import { CoordinatorApplicationsPage } from './applications/CoordinatorApplicationsPage.jsx';
@@ -34,16 +36,14 @@ function HomePage() {
     <main className="page">
       <header className="topbar">
         <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
-        <nav aria-label="Main navigation">
-          <a href="/how-it-works">How it works</a> <a href="/login">Sign in</a>
-        </nav>
+        <PublicNav />
       </header>
       <section className="hero">
         <p className="eyebrow">Community care, coordinated</p>
         <h1>Coordinate requests for assistance.</h1>
         <p>Helping Hands connects people who need support with charities ready to help.</p>
         <div className="hero-actions">
-          <a className="button" href="/register/beneficiary">Create a beneficiary account</a>
+          <a className="button" href="/register">Get started</a>
           <a className="button button-secondary" href="/how-it-works">See how it works</a>
         </div>
       </section>
@@ -64,9 +64,7 @@ function HowItWorksPage() {
     <main className="page">
       <header className="topbar">
         <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
-        <nav aria-label="Main navigation">
-          <a href="/login">Sign in</a>
-        </nav>
+        <PublicNav />
       </header>
       <section className="content">
         <p className="eyebrow">A clear path to support</p>
@@ -88,6 +86,7 @@ function HostedWorkflow({ workspace, children }) {
 
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/register') return <RegisterPage />;
   const workspace = workspaceFromHostname(window.location.hostname);
   if (workspace) {
     const requiredWorkspace = workspaceForPath(path);

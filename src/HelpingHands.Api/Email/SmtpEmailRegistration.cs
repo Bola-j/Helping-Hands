@@ -11,6 +11,7 @@ public static class SmtpEmailRegistration
             .ValidateDataAnnotations();
 
         services.AddSingleton<ISmtpEmailSender, SmtpEmailSender>();
+        services.AddSingleton<WelcomeEmailService>();
         return services;
     }
 }

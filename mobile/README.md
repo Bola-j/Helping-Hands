@@ -75,6 +75,10 @@ macOS runner. The `integration_test/` cases write fictional accounts and request
 run them only against an isolated disposable API/database with the test certificate
 explicitly trusted, never against a shared or production service.
 
+See the [Phase 2 build and release guide](docs/phase-2-release-guide.md) for
+build evidence, isolated smoke rehearsals, signing requirements and distribution
+decisions.
+
 ## Structure
 
 - `lib/app/`: app setup, route table, and app-wide dependency providers.

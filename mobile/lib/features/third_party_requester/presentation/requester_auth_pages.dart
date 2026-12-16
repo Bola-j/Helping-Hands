@@ -154,7 +154,7 @@ class _RequesterRegistrationPageState extends State<RequesterRegistrationPage> {
                                       autocorrect: false,
                                       enableSuggestions: false,
                                       validator: (value) =>
-                                          (value?.length ?? 0) >= 8
+                                          _requesterPasswordValid(value)
                                           ? null
                                           : copy.passwordShort,
                                     ),
@@ -437,6 +437,14 @@ class _AccountFooterState extends State<_AccountFooter> {
 
 bool _emailValid(String? value) =>
     RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value?.trim() ?? '');
+
+bool _requesterPasswordValid(String? value) =>
+    value != null &&
+    value.length >= 12 &&
+    RegExp(r'[A-Z]').hasMatch(value) &&
+    RegExp(r'[a-z]').hasMatch(value) &&
+    RegExp(r'\d').hasMatch(value) &&
+    RegExp(r'[^A-Za-z0-9]').hasMatch(value);
 
 String _sessionMessage(RequesterCopy copy, SessionFailureType failure) =>
     switch (failure) {

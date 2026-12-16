@@ -21,13 +21,15 @@ class RequesterCopy {
   String get name => arabic ? 'الاسم الكامل' : 'Full name';
   String get email => arabic ? 'البريد الإلكتروني' : 'Email address';
   String get password => arabic ? 'كلمة المرور' : 'Password';
-  String get passwordHint =>
-      arabic ? '٨ أحرف على الأقل' : 'At least 8 characters';
+  String get passwordHint => arabic
+      ? '١٢ حرفًا على الأقل، مع حرف كبير وصغير ورقم ورمز'
+      : '12+ characters with uppercase, lowercase, number and symbol';
   String get nameRequired => arabic ? 'أدخل الاسم' : 'Enter your name';
   String get emailInvalid =>
       arabic ? 'أدخل بريدًا إلكترونيًا صحيحًا' : 'Enter a valid email';
-  String get passwordShort =>
-      arabic ? 'استخدم ٨ أحرف على الأقل' : 'Use at least 8 characters';
+  String get passwordShort => arabic
+      ? 'استخدم ١٢ حرفًا مع حرف كبير وصغير ورقم ورمز'
+      : 'Use 12+ characters with uppercase, lowercase, number and symbol';
   String get create => arabic ? 'إنشاء الحساب' : 'Create account';
   String get accountCreated => arabic ? 'تم إنشاء الحساب' : 'Account created';
   String get signInNext =>

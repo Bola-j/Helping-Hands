@@ -8,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace HelpingHands.Api.Tests;
 
 [Trait("Category", "PostgresIntegration")]
-public sealed class CoordinatorSeedTests(WorkflowDbFixture fixture) : IClassFixture<WorkflowDbFixture>
+public sealed class CoordinatorSeedTests(CoordinatorSeedFixture fixture) : IClassFixture<CoordinatorSeedFixture>
 {
     [Fact]
     public async Task ExplicitDemoExceptionCreatesCoordinatorWithoutResettingExistingPassword()

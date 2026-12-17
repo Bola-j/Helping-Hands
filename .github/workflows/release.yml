@@ -36,12 +36,12 @@ jobs:
         run: |
           set -euo pipefail
           registry="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build --platform linux/amd64 -f Dockerfile -t "$registry/api:$GITHUB_SHA" .
-          docker build --platform linux/amd64 --target production -f web/Dockerfile -t "$registry/web:$GITHUB_SHA" .
-          docker build --platform linux/amd64 -f infra/docker/migrations.Dockerfile -t "$registry/migrate:$GITHUB_SHA" .
-          docker push "$registry/api:$GITHUB_SHA"
-          docker push "$registry/web:$GITHUB_SHA"
-          docker push "$registry/migrate:$GITHUB_SHA"
+          docker build --platform linux/amd64 --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -f Dockerfile -t "$registry-api:$GITHUB_SHA" .
+          docker build --platform linux/amd64 --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --target production -f web/Dockerfile -t "$registry-web:$GITHUB_SHA" .
+          docker build --platform linux/amd64 --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -f infra/docker/migrations.Dockerfile -t "$registry-migrate:$GITHUB_SHA" .
+          docker push "$registry-api:$GITHUB_SHA"
+          docker push "$registry-web:$GITHUB_SHA"
+          docker push "$registry-migrate:$GITHUB_SHA"
       - name: Sign out of container registry
         if: always()
         run: docker logout ghcr.io

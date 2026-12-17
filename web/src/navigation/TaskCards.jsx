@@ -2,6 +2,8 @@ import './task-cards.css';
 import { workspaceFromHostname } from './workspaces';
 
 const TASKS = [
+  { role: 'ThirdPartyRequester', workspace: 'requester', href: '/requester/intakes/new', title: 'Request support for someone', text: 'Submit a new intake with authority and sharing confirmations.', action: 'Start an intake' },
+  { role: 'ThirdPartyRequester', workspace: 'requester', href: '/requester/requests', title: 'Follow your submissions', text: 'See request progress, cleared evidence and coordinator updates.', action: 'View my requests' },
   { role: 'Beneficiary', workspace: 'requester', href: '/requests/new', title: 'Ask for help', text: 'Tell us what you need so a coordinator can review it.', action: 'Start a request' },
   { role: 'Beneficiary', workspace: 'requester', href: '/requests/progress', title: 'Check on your requests', text: 'See where each request is and answer any questions.', action: 'Track progress' },
   { role: 'RecipientRepresentative', workspace: 'charity', href: '/charity/application', title: 'Charity approval', text: 'See the review status of your charity.', action: 'Check application status' },

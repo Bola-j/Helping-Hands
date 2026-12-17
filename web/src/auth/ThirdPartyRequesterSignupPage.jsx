@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import { AuthShell } from './AuthShell';
+import { Field, FormAlert, PasswordField, SubmitButton } from './fields';
+import { ApiError } from '../session/ApiError';
+import { authErrorMessage } from '../session/authErrorMessage';
+import { registerThirdPartyRequester } from '../session/registerThirdPartyRequester';
+import { useRequesterLanguage } from '../requester/useRequesterLanguage';
+
+const TEXT = {
+  en: { title: 'Request support for someone', intro: 'Create an account to submit and follow requests on behalf of a beneficiary.', name: 'Your name', email: 'Email', password: 'Password', passwordHint: 'At least 8 characters.', create: 'Create requester account', creating: 'Creating account…', created: 'Requester account created', createdText: 'Your account is ready. Registration did not sign you in. Use the sign-in button to continue to the requester workspace.', signIn: 'Sign in to requester workspace', nameError: 'Enter your name.', emailError: 'Enter a valid email address.', passwordError: 'Use at least 8 characters.', formError: 'Check the highlighted fields and try again.' },
+  ar: { title: 'طلب المساعدة لشخص آخر', intro: 'أنشئ حساباً لإرسال الطلبات ومتابعتها نيابةً عن المستفيد.', name: 'اسمك', email: 'البريد الإلكتروني', password: 'كلمة المرور', passwordHint: 'ثمانية أحرف على الأقل.', create: 'إنشاء حساب مقدّم طلب', creating: 'جارٍ إنشاء الحساب…', created: 'تم إنشاء حساب مقدّم الطلب', createdText: 'حسابك جاهز. لم يتم تسجيل الدخول تلقائياً. استخدم زر تسجيل الدخول للمتابعة إلى مساحة مقدّم الطلب.', signIn: 'تسجيل الدخول إلى مساحة مقدّم الطلب', nameError: 'أدخل اسمك.', emailError: 'أدخل بريداً إلكترونياً صحيحاً.', passwordError: 'استخدم ثمانية أحرف على الأقل.', formError: 'راجع الحقول المحددة ثم حاول مرة أخرى.' },
+};
+
+const emailIsValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+export function ThirdPartyRequesterSignupPage() {
+  const [locale, setLocale] = useRequesterLanguage();
+  const t = TEXT[locale];
+  const [values, setValues] = useState({ displayName: '', email: '', password: '' });
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [created, setCreated] = useState(null);
+
+  function setValue(name, value) {
+    setValues(current => ({ ...current, [name]: value }));
+    setErrors(current => ({ ...current, [name]: '' }));
+  }
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const found = {
+      displayName: values.displayName.trim() ? '' : t.nameError,
+      email: emailIsValid(values.email) ? '' : t.emailError,
+      password: values.password.length >= 8 ? '' : t.passwordError,
+    };
+    setErrors(found);
+    setFormError('');
+    if (Object.values(found).some(Boolean)) {
+      setFormError(t.formError);
+      requestAnimationFrame(() => form.querySelector('[aria-invalid="true"]')?.focus());
+      return;
+    }
+    setBusy(true);
+    try {
+      const result = await registerThirdPartyRequester(values);
+      setCreated(result);
+      setValues({ displayName: '', email: '', password: '' });
+    } catch (error) {
+      setFormError(error instanceof ApiError && error.kind === 'conflict'
+        ? (locale === 'ar' ? 'قد يكون هناك حساب بهذا البريد الإلكتروني. سجّل الدخول أو استخدم بريداً آخر.' : 'An account with this email may already exist. Sign in or use a different email.')
+        : locale === 'ar' && error instanceof ApiError
+          ? (error.kind === 'network' || error.kind === 'unavailable' ? 'الخدمة غير متاحة. تحقق من تشغيل الخدمات ثم حاول مرة أخرى.' : error.kind === 'invalid' ? 'راجع البيانات وأعد المحاولة.' : 'تعذر إنشاء الحساب الآن. حاول مرة أخرى.')
+          : authErrorMessage(error, 'signup'));
+    } finally { setBusy(false); }
+  }
+
+  return <AuthShell active="requester" locale={locale} onLocaleChange={setLocale}>
+    <div className="requester-auth-content">
+      {created ? <section className="auth-slip auth-slip-ready" aria-labelledby="requester-signup-success">
+        <h2 id="requester-signup-success" tabIndex={-1}>{t.created}</h2>
+        <p>{t.createdText}</p>
+        <a className="auth-button" href="/login">{t.signIn}</a>
+      </section> : <form onSubmit={onSubmit} noValidate>
+        <h2>{t.title}</h2>
+        <FormAlert>{formError}</FormAlert>
+        <Field id="displayName" label={t.name} autoComplete="name" value={values.displayName} error={errors.displayName} onChange={value => setValue('displayName', value)} />
+        <Field id="email" type="email" label={t.email} autoComplete="email" value={values.email} error={errors.email} onChange={value => setValue('email', value)} />
+        <PasswordField id="password" label={t.password} hint={t.passwordHint} autoComplete="new-password" value={values.password} error={errors.password} onChange={value => setValue('password', value)} />
+        <SubmitButton busy={busy} label={t.create} busyLabel={t.creating} />
+      </form>}
+    </div>
+  </AuthShell>;
+}

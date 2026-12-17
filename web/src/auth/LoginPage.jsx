@@ -9,6 +9,7 @@ import { TaskCards } from '../navigation/TaskCards';
 
 const ROLE_NAMES = {
   Beneficiary: 'Requester',
+  ThirdPartyRequester: 'Requester',
   RecipientRepresentative: 'Charity representative',
 };
 

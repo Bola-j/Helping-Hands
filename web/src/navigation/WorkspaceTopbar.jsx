@@ -7,6 +7,7 @@ const ANONYMOUS_SESSION_STATE = { status: 'anonymous' };
 export function workspaceLinks(roles = [], workspace = null) {
   const links = [];
   if ((!workspace || workspace === 'requester') && roles.includes('Beneficiary')) links.push(['/requests/new', 'Request support'], ['/requests/progress', 'My request progress']);
+  if ((!workspace || workspace === 'requester') && roles.includes('ThirdPartyRequester')) links.push(['/requester/intakes/new', 'Requester intake'], ['/requester/requests', 'My requests']);
   if ((!workspace || workspace === 'charity') && roles.includes('RecipientRepresentative')) links.push(
     ['/charity/application', 'Your application'], ['/charity/services', 'Services and capacity'],
     ['/charity/referrals', 'Assigned referrals'],
@@ -20,7 +21,15 @@ export function workspaceLinks(roles = [], workspace = null) {
   return links;
 }
 
-export function WorkspaceTopbar() {
+const REQUESTER_LABELS_AR = {
+  'Request support': 'طلب المساعدة',
+  'My request progress': 'تقدم طلباتي',
+  'Requester intake': 'طلب المساعدة',
+  'My requests': 'طلباتي',
+  Account: 'الحساب',
+};
+
+export function WorkspaceTopbar({ locale = 'en', onLocaleChange }) {
   const session = useContext(SessionContext);
   const state = session?.state ?? ANONYMOUS_SESSION_STATE;
   const [cachedRoles, setCachedRoles] = useState(readCachedRoles);
@@ -28,7 +37,8 @@ export function WorkspaceTopbar() {
   const workspace = typeof window === 'undefined' ? null : workspaceFromHostname(window.location.hostname);
   const loadingRoles = currentPath.startsWith('/coordinator/') ? ['Coordinator']
     : currentPath.startsWith('/charity/') ? ['RecipientRepresentative']
-      : currentPath.startsWith('/requests/') ? ['Beneficiary'] : [];
+      : currentPath.startsWith('/requests/') ? ['Beneficiary']
+        : currentPath.startsWith('/requester/') ? ['ThirdPartyRequester'] : [];
   const roles = state.status === 'authenticated' ? (state.user?.roles ?? [])
     : state.status === 'loading' ? (cachedRoles.length ? cachedRoles : loadingRoles) : cachedRoles;
 
@@ -49,9 +59,11 @@ export function WorkspaceTopbar() {
       <nav aria-label="Workspace services">
         {workspaceLinks(roles, workspace).map(([href, label]) => {
           const active = currentPath === href || currentPath.startsWith(`${href}/`);
-          return <a href={href} key={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{label}</a>;
+          const renderedLabel = locale === 'ar' ? REQUESTER_LABELS_AR[label] ?? label : label;
+          return <a href={href} key={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{renderedLabel}</a>;
         })}
-        {state.status !== 'authenticated' && <a href="/login">Sign in</a>}
+        {state.status !== 'authenticated' && <a href="/login">{locale === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</a>}
+        {onLocaleChange && <button type="button" className="workspace-language-toggle" aria-label={locale === 'ar' ? 'Change language to English' : 'Change language to Arabic'} onClick={() => onLocaleChange(locale === 'ar' ? 'en' : 'ar')}>{locale === 'ar' ? 'English' : 'العربية'}</button>}
       </nav>
     </header>
   </>;

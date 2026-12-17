@@ -7,8 +7,8 @@ import './workspace-experience.css';
 const ENTRY_COPY = {
   requester: {
     heading: 'Get support from approved charities',
-    description: 'Create an account to request assistance, then follow your request as it moves through review.',
-    steps: ['Create your account', 'Sign in', 'Request support and track progress'],
+    description: 'Create a requester account to ask for help on someone’s behalf, then follow the request as it moves through review.',
+    steps: ['Create a requester account', 'Sign in separately', 'Submit an intake and follow progress'],
   },
   charity: {
     heading: 'Coordinate support through your charity',
@@ -86,6 +86,15 @@ export function HostRoleGate({ workspace, children }) {
   if (state.status === 'authenticated' && !hasWorkspaceRole(workspace, state.user.roles)) {
     return <WrongWorkspace current={workspace} expected={null} roles={state.user.roles} />;
   }
+  return children;
+}
+
+export function ThirdPartyRequesterGate({ children }) {
+  const { state, refresh } = useSession();
+  if (state.status === 'loading') return <main className="workspace-entry"><p className="workspace-entry-status" role="status">Checking your session…</p></main>;
+  if (state.status === 'unavailable') return <main className="workspace-entry"><section className="workspace-entry-panel"><h1>Workspace cannot be checked</h1><p role="alert">The session service is unavailable. Try again when it is running.</p><button className="workspace-entry-button" type="button" onClick={() => void refresh()}>Try again</button></section></main>;
+  if (state.status !== 'authenticated') return <main className="workspace-entry"><section className="workspace-entry-panel"><h1>Sign in to use requester services</h1><p>Sign in with your third-party requester account to submit intakes and follow your submissions.</p><a className="workspace-entry-button" href="/login">Sign in</a></section></main>;
+  if (!state.user.roles.includes('ThirdPartyRequester')) return <main className="workspace-entry"><section className="workspace-entry-panel" role="alert"><h1>Requester account required</h1><p>This journey is for a third-party requester account. Your current account does not have access to these submissions.</p><p>The API still checks account and record access for every request.</p><a className="workspace-entry-button" href="/login">Open account</a></section></main>;
   return children;
 }
 

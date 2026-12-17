@@ -499,7 +499,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
         page.goto(requester_host + "/register/requester", wait_until="networkidle")
         page.get_by_label("Your name").fill("Fictional Intake Helper")
         page.get_by_label("Email").fill("intake-helper@example.invalid")
-        page.get_by_label("Password").fill("FictionalPassword123!")
+        page.get_by_role("textbox", name="Password").fill("FictionalPassword123!")
         page.get_by_role("button", name="Create requester account").click()
         expect(page.get_by_role("heading", name="Requester account created")).to_be_visible()
         self.assertIsNone(api.user, "Registration must remain separate from sign-in.")
@@ -508,7 +508,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
 
         page.get_by_role("link", name="Sign in to requester workspace").click()
         page.get_by_label("Email").fill("intake-helper@example.invalid")
-        page.get_by_label("Password").fill("FictionalPassword123!")
+        page.get_by_role("textbox", name="Password").fill("FictionalPassword123!")
         page.get_by_role("button", name="Sign in").click()
         expect(page.get_by_role("link", name="Start an intake")).to_be_visible()
         page.get_by_role("link", name="Start an intake").click()

@@ -16,7 +16,7 @@ Use Brevo Free authenticated SMTP on port 587 for online reminders, subject to s
 
 ## Releases and recovery
 
-GitHub Actions runs existing software checks, builds commit-tagged images and publishes them to GHCR. After merge to `main` and successful checks, deploy automatically with a dedicated SSH account and key. GitHub-hosted runner addresses change; choose a restricted network access mechanism before enabling CD. Never open SSH to the entire internet. Store credentials in protected secrets and runtime configuration outside the repository and images.
+GitHub Actions runs software checks on main. The release workflow verifies those checks. The deployment workflow builds commit-tagged images and transfers them over pinned SSH using a dedicated account and key after backup confirmation. GitHub-hosted runner addresses change; choose a restricted network access mechanism before enabling CD. Never open SSH to the entire internet. Store credentials in protected secrets and runtime configuration outside the repository and images.
 
 Back up PostgreSQL and SeaweedFS together before each deployment, reset and teardown. Coordinate writes for a consistent backup, encrypt the download to the operator's computer, and verify a paired restore in an isolated environment. Stop a release if migration fails. Roll back application images only when compatible with the database; otherwise follow the verified recovery procedure.
 
@@ -30,7 +30,7 @@ First setup seeds an operator-selected coordinator. A demo-only reset clears all
 
 `compose.production.yaml` runs Caddy, the web image, API, PostgreSQL and private SeaweedFS. Only Caddy publishes ports. The API trusts forwarded headers from Caddy's fixed internal address. Check that the Compose subnet does not overlap another network on the VM. The database, object store, Caddy certificates and API data protection keys use named volumes.
 
-Build the API from `Dockerfile`, the web image from `web/Dockerfile` with target `production`, and the migration image from `infra/docker/migrations.Dockerfile`. Publish commit-tagged images to the registry during the release workflow. Copy the production environment example to a protected, Git-ignored file on the VM and replace every placeholder. Use an approved Brevo sender and SMTP key. Use unique alphanumeric values for the database password and S3 keys.
+Build the API from `Dockerfile`, the web image from `web/Dockerfile` with target `production`, and the migration image from `infra/docker/migrations.Dockerfile`. Build commit-tagged images during deployment and transfer them to the VM over SSH. Copy the production environment example to a protected, Git-ignored file on the VM and replace every placeholder. Use an approved Brevo sender and SMTP key. Use unique alphanumeric values for the database password and S3 keys.
 
 Before each release, back up PostgreSQL and SeaweedFS together and verify recovery. From the repository deployment directory, load the environment file explicitly with `--env-file` and select `-f compose.production.yaml`. Pull the selected images, run `run --rm migrate`, and start the stack with `up -d` only if migration succeeds. Keep the Caddyfile in its repository-relative location.
 
@@ -38,7 +38,7 @@ The production Compose configuration and images were tested with disposable loca
 
 ## Release setup
 
-The release workflow publishes images tagged with the commit SHA after the API, web and Flutter checks pass on `main`. The deployment workflow runs manually from `main` after local backup confirmation. Use `initial` only for the first deployment to an empty installation. Later deployments require the verified encrypted backup filename.
+The release workflow verifies the API, web and Flutter checks on main. The deployment workflow builds images tagged with the commit SHA and transfers them to the VM. The deployment workflow runs manually from `main` after local backup confirmation. Use `initial` only for the first deployment to an empty installation. Later deployments require the verified encrypted backup filename.
 
 The release identity is federated to the repository's `main` branch and has Network Contributor access scoped to the demo network security group. The deployment job temporarily permits SSH from the runner's IPv4 address and removes the rule afterward. Check for a leftover `ssh-release-*` rule if a runner is interrupted. The dedicated deployment user has Docker access, which is equivalent to root access on the VM. SSH host verification uses the key retrieved through Azure.
 

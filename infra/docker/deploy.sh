@@ -4,7 +4,7 @@ set -euo pipefail
 registry=${1:?}
 sha=${2:?}
 backup=${3:?}
-[[ "$registry" =~ ^ghcr\.io/[a-z0-9_.-]+/[a-z0-9_.-]+$ ]]
+[[ "$registry" == hh-release ]]
 [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
 [[ "$backup" =~ ^[a-zA-Z0-9._-]+$ ]]
 root=/opt/helping-hands
@@ -22,7 +22,7 @@ fi
 export API_IMAGE="$registry-api:$sha" WEB_IMAGE="$registry-web:$sha" MIGRATOR_IMAGE="$registry-migrate:$sha"
 compose=(docker compose --project-name helping-hands-production --env-file "$env_file" -f "$release/compose.production.yaml")
 "${compose[@]}" config --quiet
-"${compose[@]}" pull api web migrate
+for image in "$API_IMAGE" "$WEB_IMAGE" "$MIGRATOR_IMAGE"; do docker image inspect "$image" >/dev/null; done
 "${compose[@]}" stop api
 "${compose[@]}" run --rm migrate
 if [[ "$backup" == initial ]]; then

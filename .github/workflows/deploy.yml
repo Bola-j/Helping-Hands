@@ -25,18 +25,17 @@ concurrency:
 permissions:
   contents: read
   actions: read
-  packages: read
   id-token: write
 
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && inputs.backup_confirmed
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Check out release
         uses: actions/checkout@v7.0.1
-      - name: Verify published release
+      - name: Verify release checks
         env:
           GH_TOKEN: ${{ github.token }}
           BACKUP_REFERENCE: ${{ inputs.backup_reference }}
@@ -44,7 +43,13 @@ jobs:
           set -euo pipefail
           [[ "$BACKUP_REFERENCE" =~ ^[a-zA-Z0-9._-]+$ ]] || exit 1
           result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?head_sha=$GITHUB_SHA&event=push&per_page=10" --jq '.workflow_runs[0] | .conclusion // "missing"')
-          [[ "$result" == success ]] || { echo "Release images have not been published successfully."; exit 1; }
+          [[ "$result" == success ]] || { echo "Release checks have not passed."; exit 1; }
+      - name: Build verified commit images
+        run: |
+          set -euo pipefail
+          docker build --platform linux/amd64 -f Dockerfile -t "hh-release-api:$GITHUB_SHA" .
+          docker build --platform linux/amd64 --target production -f web/Dockerfile -t "hh-release-web:$GITHUB_SHA" .
+          docker build --platform linux/amd64 -f infra/docker/migrations.Dockerfile -t "hh-release-migrate:$GITHUB_SHA" .
       - name: Sign in to Azure
         uses: azure/login@v2
         with:
@@ -65,7 +70,6 @@ jobs:
         env:
           SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
-          REGISTRY_TOKEN: ${{ github.token }}
           BACKUP_REFERENCE: ${{ inputs.backup_reference }}
           ALLOW_WEAK_DEMO_PASSWORD: ${{ inputs.allow_weak_demo_password }}
         run: bash .github/scripts/deploy-release.sh

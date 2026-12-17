@@ -19,7 +19,7 @@ if [[ "$backup" == initial ]]; then
     fi
   done
 fi
-export API_IMAGE="$registry/api:$sha" WEB_IMAGE="$registry/web:$sha" MIGRATOR_IMAGE="$registry/migrate:$sha"
+export API_IMAGE="$registry-api:$sha" WEB_IMAGE="$registry-web:$sha" MIGRATOR_IMAGE="$registry-migrate:$sha"
 compose=(docker compose --project-name helping-hands-production --env-file "$env_file" -f "$release/compose.production.yaml")
 "${compose[@]}" config --quiet
 "${compose[@]}" pull api web migrate

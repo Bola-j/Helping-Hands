@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PASSWORD_MIN } from './validation';
 
+import { tr, trAttribute, trTemplate } from '../i18n/translate.js';
 function describedBy(id, hint, error) {
   return [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
 }
@@ -10,10 +11,10 @@ export function Field({ id, label, hint, error, optional, multiline, type = 'tex
   return (
     <div className="auth-field">
       <label htmlFor={id}>
-        {label}
-        {optional && <span className="auth-optional"> (optional)</span>}
+        {tr(label)}
+        {optional && <span className="auth-optional"> {tr("(optional)")}</span>}
       </label>
-      {hint && <p className="auth-hint" id={`${id}-hint`}>{hint}</p>}
+      {hint && <p className="auth-hint" id={`${id}-hint`}>{tr(hint)}</p>}
       <Control
         id={id}
         name={id}
@@ -25,7 +26,7 @@ export function Field({ id, label, hint, error, optional, multiline, type = 'tex
         aria-describedby={describedBy(id, hint, error)}
         {...rest}
       />
-      {error && <p className="auth-error" id={`${id}-error`}>{error}</p>}
+      {error && <p className="auth-error" id={`${id}-error`}>{tr(error)}</p>}
     </div>
   );
 }
@@ -37,14 +38,14 @@ export function PasswordField({ id, label, hint, error, value, onChange, autoCom
   const remaining = autoComplete === 'new-password' && value ? PASSWORD_MIN - value.length : null;
 
   let status = '';
-  if (capsLock) status = 'Caps Lock is on.';
-  else if (remaining > 0) status = `${remaining} more ${remaining === 1 ? 'character' : 'characters'} needed.`;
-  else if (remaining !== null) status = 'Password is long enough.';
+  if (capsLock) status = tr('Caps Lock is on.');
+  else if (remaining > 0) status = trTemplate('{count} more characters needed.', { count: remaining });
+  else if (remaining !== null) status = tr('Password is long enough.');
 
   return (
     <div className="auth-field">
-      <label htmlFor={id}>{label}</label>
-      {hint && <p className="auth-hint" id={`${id}-hint`}>{hint}</p>}
+      <label htmlFor={id}>{tr(label)}</label>
+      {hint && <p className="auth-hint" id={`${id}-hint`}>{tr(hint)}</p>}
       <div className="auth-password">
         <input
           id={id}
@@ -63,13 +64,13 @@ export function PasswordField({ id, label, hint, error, value, onChange, autoCom
           type="button"
           className="auth-reveal"
           onClick={() => setShown(current => !current)}
-          aria-label={shown ? 'Hide password' : 'Show password'}
+          aria-label={shown ? tr("Hide password") : tr("Show password")}
         >
-          {shown ? 'Hide' : 'Show'}
+          {shown ? tr("Hide") : tr("Show")}
         </button>
       </div>
       <p className="auth-hint" aria-live="polite">{status}</p>
-      {error && <p className="auth-error" id={`${id}-error`}>{error}</p>}
+      {error && <p className="auth-error" id={`${id}-error`}>{tr(error)}</p>}
     </div>
   );
 }
@@ -86,8 +87,8 @@ export function CheckField({ id, label, hint, checked, onChange }) {
         aria-describedby={hint ? `${id}-hint` : undefined}
       />
       <label htmlFor={id}>
-        {label}
-        {hint && <span className="auth-hint" id={`${id}-hint`}>{hint}</span>}
+        {tr(label)}
+        {hint && <span className="auth-hint" id={`${id}-hint`}>{tr(hint)}</span>}
       </label>
     </div>
   );
@@ -95,13 +96,13 @@ export function CheckField({ id, label, hint, checked, onChange }) {
 
 export function FormAlert({ children }) {
   if (!children) return null;
-  return <div className="auth-alert" role="alert">{children}</div>;
+  return <div className="auth-alert" role="alert">{tr(children)}</div>;
 }
 
 export function SubmitButton({ busy, label, busyLabel }) {
   return (
     <button className="auth-button" type="submit" disabled={busy}>
-      {busy ? busyLabel : label}
+      {tr(busy ? busyLabel : label)}
     </button>
   );
 }

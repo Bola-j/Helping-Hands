@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from '../session/ApiError';
 
+import { formatLocalizedDateTime, tr, trAttribute } from '../i18n/translate.js';
 const categories = ['Goods', 'Money', 'OrganizationalReferral'];
 
 export function CoordinatorRequestReviewWorkspace({ request, user }) {
@@ -61,7 +62,7 @@ export function CoordinatorRequestReviewWorkspace({ request, user }) {
     const reason = String(values.get('reason') ?? '').trim();
     const category = String(values.get('category') ?? '');
     if ((decision === 'Rejected' || decision === 'Clarification') && !reason) {
-      setError(decision === 'Rejected' ? 'Enter a reason before rejecting this need.' : 'Enter what information is needed before requesting clarification.');
+      setError(decision === 'Rejected' ? tr("Enter a reason before rejecting this need.") : tr("Enter what information is needed before requesting clarification."));
       return;
     }
     if ((decision === 'Accepted' || decision === 'Rejected') && !categories.includes(category)) {
@@ -81,34 +82,34 @@ export function CoordinatorRequestReviewWorkspace({ request, user }) {
   }
 
   return <>
-    <p className="request-review-eyebrow">Coordinator workspace</p>
-    <h1>Assistance requests</h1>
-    <p className="request-review-lead">Review each need against the standard selected when the request was submitted. Use fictional records for demos.</p>
-    <p className="request-review-signed">Signed in as {user.displayName}</p>
-    {error && <p role="alert" className="request-review-error">{error}</p>}
-    {notice && <p role="status" className="request-review-notice">{notice}</p>}
+    <p className="request-review-eyebrow">{tr("Coordinator workspace")}</p>
+    <h1>{tr("Assistance requests")}</h1>
+    <p className="request-review-lead">{tr("Review each need against the standard selected when the request was submitted. Use fictional records for demos.")}</p>
+    <p className="request-review-signed">{tr("Signed in as")} {user.displayName}</p>
+    {error && <p role="alert" className="request-review-error">{tr(error)}</p>}
+    {notice && <p role="status" className="request-review-notice">{tr(notice)}</p>}
     <div className="request-review-layout">
-      <aside className="request-review-card" aria-label="Request list">
-        <div className="request-review-heading"><h2>Requests</h2><button type="button" onClick={() => void refresh(selectedId)} disabled={loading}>Refresh</button></div>
-        {loading && <p role="status">Loading requests…</p>}
-        {!loading && items.length === 0 && <p>No requests are available.</p>}
+      <aside className="request-review-card" aria-label={trAttribute("aria-label", "Request list")}>
+        <div className="request-review-heading"><h2>{tr("Requests")}</h2><button type="button" onClick={() => void refresh(selectedId)} disabled={loading}>{tr("Refresh")}</button></div>
+        {loading && <p role="status">{tr("Loading requests…")}</p>}
+        {!loading && items.length === 0 && <p>{tr("No requests are available.")}</p>}
         <ul className="request-review-list">{items.map(item => <li key={item.id}>
           <button type="button" aria-current={item.id === selectedId ? 'true' : undefined} onClick={() => void selectRequest(item.id)}>
-            <strong>{item.reference}</strong><span>{item.status}</span><small>{item.needs?.length ?? 0} needs{!item.isMultiNeed ? ' · legacy request' : ''}</small>
+            <strong>{item.reference}</strong><span>{tr(item.status)}</span><small>{item.needs?.length ?? 0} {tr("needs")}{!item.isMultiNeed ? tr(' · legacy request') : ''}</small>
           </button>
         </li>)}</ul>
       </aside>
       <section className="request-review-detail" aria-live="polite">
-        {!details && !loading && <div className="request-review-card"><h2>Select a request</h2><p>Choose a request from the list to see its needs and history.</p></div>}
+        {!details && !loading && <div className="request-review-card"><h2>{tr("Select a request")}</h2><p>{tr("Choose a request from the list to see its needs and history.")}</p></div>}
         {details && <>
           <article className="request-review-card">
-            <div className="request-review-heading"><div><p className="request-review-eyebrow">{details.reference}</p><h2>{details.status}</h2></div><span className="request-review-pill">{details.isMultiNeed ? 'Multi-need' : 'Legacy single-need'}</span></div>
+            <div className="request-review-heading"><div><p className="request-review-eyebrow">{details.reference}</p><h2>{tr(details.status)}</h2></div><span className="request-review-pill">{details.isMultiNeed ? tr('Multi-need') : tr("Legacy single-need")}</span></div>
             <p className="request-review-description">{details.description}</p>
             {details.needs?.map(need => <NeedCard key={`${need.id}-${need.status}-${details.version}`} need={need} requestId={details.id} request={request} requestStatus={details.status} busy={busy} onDecision={decide} />)}
-            {!details.isMultiNeed && <p className="request-review-help">This older single-need record uses a separate review contract and cannot be decided from this multi-need workspace.</p>}
+            {!details.isMultiNeed && <p className="request-review-help">{tr("This older single-need record uses a separate review contract and cannot be decided from this multi-need workspace.")}</p>}
           </article>
-          <article className="request-review-card"><h2>Request history</h2>
-            {history.length === 0 ? <p>No request history is available.</p> : <ol className="request-review-history">{history.map((entry, index) => <li key={`${entry.action}-${entry.occurredAt}-${index}`}><strong>{entry.action}</strong>{entry.reason && <p>{entry.reason}</p>}<time>{formatDate(entry.occurredAt)}</time></li>)}</ol>}
+          <article className="request-review-card"><h2>{tr("Request history")}</h2>
+            {history.length === 0 ? <p>{tr("No request history is available.")}</p> : <ol className="request-review-history">{history.map((entry, index) => <li key={`${entry.action}-${entry.occurredAt}-${index}`}><strong>{entry.action}</strong>{entry.reason && <p>{entry.reason}</p>}<time>{formatDate(entry.occurredAt)}</time></li>)}</ol>}
           </article>
         </>}
       </section>
@@ -122,37 +123,37 @@ function NeedCard({ need, requestId, request, requestStatus, busy, onDecision })
   const [history, setHistory] = useState(null);
   const [historyError, setHistoryError] = useState(false);
   return <section className="request-review-need">
-    <div className="request-review-heading"><h3>{need.serviceName} · {need.standardName}</h3><span className="request-review-pill">{need.status}</span></div>
-    <p>{need.categoryCode} · service v{need.serviceVersionNumber} · standard v{need.standardVersionNumber}</p>
-    <p><strong>Requested quantity:</strong> {need.quantity}</p>
-    {need.category && <p><strong>Classified as:</strong> {need.category}{need.serviceSubtype ? ` — ${need.serviceSubtype}` : ''}</p>}
-    <details><summary>Selected standard contents</summary>
-      {need.components?.length ? <ul>{need.components.map((component, index) => <li key={`${component.name}-${index}`}>{component.name}: {component.quantity} {component.unit}</li>)}</ul> : <p>No component details were recorded for this standard.</p>}
+    <div className="request-review-heading"><h3>{need.serviceName} · {need.standardName}</h3><span className="request-review-pill">{tr(need.status)}</span></div>
+    <p>{need.categoryCode} {tr("· service v")}{need.serviceVersionNumber} {tr("· standard v")}{need.standardVersionNumber}</p>
+    <p><strong>{tr("Requested quantity:")}</strong> {need.quantity}</p>
+    {need.category && <p><strong>{tr("Classified as:")}</strong> {need.category}{need.serviceSubtype ? ` — ${need.serviceSubtype}` : ''}</p>}
+    <details><summary>{tr("Selected standard contents")}</summary>
+      {need.components?.length ? <ul>{need.components.map((component, index) => <li key={`${component.name}-${index}`}>{component.name}: {component.quantity} {component.unit}</li>)}</ul> : <p>{tr("No component details were recorded for this standard.")}</p>}
     </details>
     {canReview && <form className="request-review-form" onSubmit={event => event.preventDefault()}>
-      <label>Classification<select name="category" defaultValue={need.category ?? ''}><option value="">Choose classification</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
-      <label>Service subtype (optional)<input name="subtype" defaultValue={need.serviceSubtype ?? ''} maxLength="100" /></label>
-      <label>Reason or clarification request<textarea name="reason" maxLength="2000" rows="3" placeholder="Required for rejection or clarification" /></label>
+      <label>{tr("Classification")}<select name="category" defaultValue={need.category ?? ''}><option value="">{tr("Choose classification")}</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>{tr("Service subtype (optional)")}<input name="subtype" defaultValue={need.serviceSubtype ?? ''} maxLength="100" /></label>
+      <label>{tr("Reason or clarification request")}<textarea name="reason" maxLength="2000" rows="3" placeholder={trAttribute("placeholder", "Required for rejection or clarification")} /></label>
       <div className="request-review-actions">
-        <button type="button" disabled={busy} onClick={event => void onDecision(need, 'Accepted', event.currentTarget.form)}>Accept</button>
-        <button type="button" className="request-review-secondary" disabled={busy} onClick={event => void onDecision(need, 'Clarification', event.currentTarget.form)}>Request clarification</button>
-        <button type="button" className="request-review-danger" disabled={busy} onClick={event => void onDecision(need, 'Rejected', event.currentTarget.form)}>Reject</button>
+        <button type="button" disabled={busy} onClick={event => void onDecision(need, 'Accepted', event.currentTarget.form)}>{tr("Accept")}</button>
+        <button type="button" className="request-review-secondary" disabled={busy} onClick={event => void onDecision(need, 'Clarification', event.currentTarget.form)}>{tr("Request clarification")}</button>
+        <button type="button" className="request-review-danger" disabled={busy} onClick={event => void onDecision(need, 'Rejected', event.currentTarget.form)}>{tr("Reject")}</button>
       </div>
     </form>}
-    {!canReview && <p className="request-review-help">This need is {need.status.toLowerCase()} and has no available coordinator decision.</p>}
+    {!canReview && <p className="request-review-help">{tr("This need is")} {tr(need.status.toLowerCase())} {tr("and has no available coordinator decision.")}</p>}
     <button type="button" className="request-review-history-toggle" onClick={async () => {
       if (!showHistory && history === null) {
         try { const response = await request(`/api/v1/requests/${requestId}/needs/${need.id}/history`); setHistory(await response.json()); }
         catch { setHistory([]); setHistoryError(true); }
       }
       setShowHistory(value => !value);
-    }}>{showHistory ? 'Hide need history' : 'View need history'}</button>
-    {showHistory && (historyError ? <p className="request-review-help">Need history could not be loaded.</p> : <NeedHistoryEntries entries={history ?? []} />)}
+    }}>{showHistory ? tr("Hide need history") : tr("View need history")}</button>
+    {showHistory && (historyError ? <p className="request-review-help">{tr("Need history could not be loaded.")}</p> : <NeedHistoryEntries entries={history ?? []} />)}
   </section>;
 }
 
 function NeedHistoryEntries({ entries }) {
-  if (!entries.length) return <p className="request-review-help">No need history is available.</p>;
+  if (!entries.length) return <p className="request-review-help">{tr("No need history is available.")}</p>;
   return <ol className="request-review-history">{entries.map((entry, index) => <li key={`${entry.action}-${entry.occurredAt}-${index}`}><strong>{entry.action}</strong>{entry.category && <span> · {entry.category}</span>}{entry.reason && <p>{entry.reason}</p>}<time>{formatDate(entry.occurredAt)}</time></li>)}</ol>;
 }
 
@@ -172,5 +173,5 @@ async function explainError(error, fallback) {
 
 function formatDate(value) {
   const date = new Date(value);
-  return Number.isNaN(date.valueOf()) ? 'Time not provided' : date.toLocaleString();
+  return Number.isNaN(date.valueOf()) ? tr("Time not provided") : formatLocalizedDateTime(date);
 }

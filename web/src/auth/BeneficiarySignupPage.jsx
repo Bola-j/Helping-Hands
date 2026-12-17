@@ -5,6 +5,7 @@ import { useSignupForm } from './useSignupForm';
 import { PASSWORD_MIN, required, validEmail, validPassword } from './validation';
 import { registerBeneficiary } from '../session/registerBeneficiary';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 const INITIAL = { displayName: '', email: '', password: '', contactDetails: '', isFamily: false };
 
 function validate(values) {
@@ -36,28 +37,28 @@ export function BeneficiarySignupPage() {
           tone="ready"
           heading="Your account is created"
           reference={result.reference}
-          action={<a className="auth-button" href="/login">Sign in</a>}
+          action={<a className="auth-button" href="/login">{tr("Sign in")}</a>}
         >
-          <p>Save this reference. It identifies your beneficiary profile.</p>
-          <p>Creating your account did not sign you in. Sign in to send a request.</p>
+          <p>{tr("Save this reference. It identifies your beneficiary profile.")}</p>
+          <p>{tr("Creating your account did not sign you in. Sign in to send a request.")}</p>
         </ReferenceSlip>
       ) : (
         <form onSubmit={onSubmit} noValidate>
-          <h2>Create your account</h2>
-          <FormAlert>{formError}</FormAlert>
-          <Field id="displayName" label="Your name" autoComplete="name"
+          <h2>{tr("Create your account")}</h2>
+          <FormAlert>{tr(formError)}</FormAlert>
+          <Field id="displayName" label={trAttribute("label", "Your name")} autoComplete="name"
             value={values.displayName} error={errors.displayName} onChange={v => setValue('displayName', v)} />
-          <Field id="email" type="email" label="Email" autoComplete="email" required
+          <Field id="email" type="email" label={trAttribute("label", "Email")} autoComplete="email" required
             value={values.email} error={errors.email} onChange={v => setValue('email', v)} />
-          <PasswordField id="password" label="Password" autoComplete="new-password"
+          <PasswordField id="password" label={trAttribute("label", "Password")} autoComplete="new-password"
             hint={`At least ${PASSWORD_MIN} characters.`}
             value={values.password} error={errors.password} onChange={v => setValue('password', v)} />
-          <Field id="contactDetails" label="Contact details" optional multiline
-            hint="A phone number or another way to reach you."
+          <Field id="contactDetails" label={trAttribute("label", "Contact details")} optional multiline
+            hint={trAttribute("hint", "A phone number or another way to reach you.")}
             value={values.contactDetails} error={errors.contactDetails} onChange={v => setValue('contactDetails', v)} />
-          <CheckField id="isFamily" label="This account is for a family or household"
+          <CheckField id="isFamily" label={trAttribute("label", "This account is for a family or household")}
             checked={values.isFamily} onChange={v => setValue('isFamily', v)} />
-          <SubmitButton busy={busy} label="Create account" busyLabel="Creating account…" />
+          <SubmitButton busy={busy} label={trAttribute("label", "Create account")} busyLabel={trAttribute("busyLabel", "Creating account…")} />
         </form>
       )}
     </AuthShell>

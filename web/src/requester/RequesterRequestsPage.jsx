@@ -116,16 +116,16 @@ function RequestDetail({ progress, locale, t, disputeId, setDisputeId, disputeRe
   const openDispute = responses.some(item => item.choice === 'Disputed' && !item.resolvedAt);
   const hasAccepted = reports.some(item => item.status === 'Accepted');
   return <>
-    <article className="requester-card requester-progress-card"><div className="requester-detail-heading"><div><p className="requester-eyebrow">{t.reference}</p><h2>{request.reference}</h2></div><span className="requester-status">{request.status}</span></div>
+    <article className="requester-card requester-progress-card"><div className="requester-detail-heading"><div><p className="requester-eyebrow">{t.reference}</p><h2>{request.reference}</h2></div><span className="requester-status">{translateStatus(request.status, locale)}</span></div>
       <h3>{t.requestDetails}</h3><p>{request.description}</p><p><strong>{t.status}:</strong> {translateStatus(request.status, locale)}</p>
-      <section className="requester-subsection"><h3>{t.requestedNeeds}</h3>{needs.length ? <ul className="requester-data-list">{needs.map(need => <li key={need.id}><strong>{need.serviceName}{need.standardName ? ` · ${need.standardName}` : ''}</strong><span>{t.quantity}: {formatQuantity(need.quantity)}</span><small>{translateStatus(need.status, locale)}</small></li>)}</ul> : <p>{locale === 'ar' ? 'لم تُسجل احتياجات منفصلة.' : 'No individual needs are available.'}</p>}</section>
-      {priorHelp?.priorHelpDescription && <section className="requester-subsection"><h3>{t.priorHelp}</h3><p>{priorHelp.priorHelpDescription}</p>{priorHelp.priorHelpQuantity && <p>{t.priorHelpQuantity}: {formatQuantity(priorHelp.priorHelpQuantity)}</p>}{priorHelp.priorHelpDate && <p>{t.priorHelpDate}: {priorHelp.priorHelpDate}</p>}{priorHelpFiles.length > 0 && <div><h4>{t.priorHelpFiles}</h4><ul className="requester-files">{priorHelpFiles.map(file => <li key={file.id}><EvidenceButton file={file} busy={downloadBusy === file.id} onClick={() => downloadFile(file, true)} label={t.download} /></li>)}</ul></div>}</section>}
-      {request.status === 'Completed' && hasAccepted && <section className="requester-completion"><p className="requester-eyebrow">{t.completionSummary}</p><h3>{t.approvedHelp}</h3><p>{[...new Set(reports.filter(item => item.status === 'Accepted').map(item => item.organization))].join(', ')}</p><h4>{t.reportedHelp}</h4><ul>{reports.filter(item => item.status === 'Accepted').map(item => <li key={item.id}>{item.organization}: {formatQuantity(item.reportedQuantity)} · {item.description}</li>)}</ul></section>}
+      <section className="requester-subsection"><h3>{t.requestedNeeds}</h3>{needs.length ? <ul className="requester-data-list">{needs.map(need => <li key={need.id}><strong>{need.serviceName}{need.standardName ? ` · ${need.standardName}` : ''}</strong><span>{t.quantity}: {formatQuantity(need.quantity, locale)}</span><small>{translateStatus(need.status, locale)}</small></li>)}</ul> : <p>{locale === 'ar' ? 'لم تُسجل احتياجات منفصلة.' : 'No individual needs are available.'}</p>}</section>
+      {priorHelp?.priorHelpDescription && <section className="requester-subsection"><h3>{t.priorHelp}</h3><p>{priorHelp.priorHelpDescription}</p>{priorHelp.priorHelpQuantity && <p>{t.priorHelpQuantity}: {formatQuantity(priorHelp.priorHelpQuantity, locale)}</p>}{priorHelp.priorHelpDate && <p>{t.priorHelpDate}: {priorHelp.priorHelpDate}</p>}{priorHelpFiles.length > 0 && <div><h4>{t.priorHelpFiles}</h4><ul className="requester-files">{priorHelpFiles.map(file => <li key={file.id}><EvidenceButton file={file} busy={downloadBusy === file.id} onClick={() => downloadFile(file, true)} label={t.download} /></li>)}</ul></div>}</section>}
+      {request.status === 'Completed' && hasAccepted && <section className="requester-completion"><p className="requester-eyebrow">{t.completionSummary}</p><h3>{t.approvedHelp}</h3><p>{[...new Set(reports.filter(item => item.status === 'Accepted').map(item => item.organization))].join(', ')}</p><h4>{t.reportedHelp}</h4><ul>{reports.filter(item => item.status === 'Accepted').map(item => <li key={item.id}>{item.organization}: {formatQuantity(item.reportedQuantity, locale)} · {item.description}</li>)}</ul></section>}
       <section className="requester-subsection"><h3>{t.reportedHelp}</h3>{reports.length ? <div className="requester-reports">{reports.map(report => {
         const previous = responses.filter(response => response.outcomeId === report.id);
         const existing = previous.at(-1);
         const relatedFiles = files.filter(file => file.outcomeId === report.id);
-        return <article className="requester-report" key={report.id}><div className="requester-detail-heading"><div><h4>{report.organization}</h4><p>{report.reference}</p></div><span className="requester-status">{translateStatus(report.status, locale)}</span></div><p>{report.description}</p><p>{t.quantity}: {formatQuantity(report.reportedQuantity)}</p>
+        return <article className="requester-report" key={report.id}><div className="requester-detail-heading"><div><h4>{report.organization}</h4><p>{report.reference}</p></div><span className="requester-status">{translateStatus(report.status, locale)}</span></div><p>{report.description}</p><p>{t.quantity}: {formatQuantity(report.reportedQuantity, locale)}</p>
           {relatedFiles.length > 0 && <div><h5>{t.clearedEvidence}</h5><ul className="requester-files">{relatedFiles.map(file => <li key={file.id}><EvidenceButton file={file} busy={downloadBusy === file.id} onClick={() => downloadFile(file)} label={t.download} /></li>)}</ul></div>}
           {report.status === 'Accepted' && existing && <p className={existing.choice === 'Disputed' && !existing.resolvedAt ? 'requester-error' : 'requester-note'}>{existing.choice === 'Disputed' && !existing.resolvedAt ? t.openDispute : existing.choice === 'Disputed' ? t.resolvedDispute : (locale === 'ar' ? 'تم تأكيد التقرير.' : 'You confirmed this report.')}</p>}
           {report.status === 'Accepted' && !existing && !openDispute && <div className="requester-actions requester-feedback-actions">
@@ -144,13 +144,13 @@ function EvidenceButton({ file, busy, onClick, label }) {
   return <><span>{file.originalName}</span> <button className="requester-text-button" type="button" disabled={busy} onClick={onClick}>{busy ? '…' : label}</button></>;
 }
 
-function formatQuantity(value) {
-  return new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 }).format(Number(value ?? 0));
+function formatQuantity(value, locale) {
+  return new Intl.NumberFormat(locale === 'ar' ? 'ar' : undefined, { maximumFractionDigits: 3 }).format(Number(value ?? 0));
 }
 
 function translateStatus(value, locale) {
   if (locale !== 'ar') return value;
-  return ({ Submitted: 'تم الإرسال', Open: 'مفتوح', Completed: 'مكتمل', Accepted: 'مقبول', Rejected: 'مرفوض', Clarification: 'بانتظار توضيح', Assigned: 'تمت الإحالة', Draft: 'مسودة' })[value] ?? value;
+  return ({ Submitted: 'تم الإرسال', InReview: 'قيد المراجعة', Open: 'مفتوح', Completed: 'مكتمل', Accepted: 'مقبول', PartiallyAccepted: 'مقبول جزئياً', FullyAccepted: 'مقبول بالكامل', Rejected: 'مرفوض', Clarification: 'بانتظار توضيح', Assigned: 'تمت الإحالة', Draft: 'مسودة', Unresolved: 'دون حسم', Approved: 'تمت الموافقة', Pending: 'قيد الانتظار' })[value] ?? value;
 }
 
 function mapError(error, fallback, t) {

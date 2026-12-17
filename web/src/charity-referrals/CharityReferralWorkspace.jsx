@@ -4,6 +4,7 @@ import { createOutcome, submitOutcome, updateOutcome, uploadOutcomeEvidence } fr
 import { referralError, validateEvidence, validateOutcomeReport } from './referralMessages.js';
 import { ReferralQueue, ReferralReportPanel } from './ReferralViews.jsx';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 export function CharityReferralWorkspace({ request, user }) {
   const [referrals, setReferrals] = useState([]); const [outcomes, setOutcomes] = useState([]); const [selectedId, setSelectedId] = useState('');
   const [quantity, setQuantity] = useState(''); const [description, setDescription] = useState(''); const [error, setError] = useState(''); const [notice, setNotice] = useState('');
@@ -76,11 +77,11 @@ export function CharityReferralWorkspace({ request, user }) {
     finally { setBusy(false); }
   }
 
-  return <><header className="charity-referrals-heading"><div><p className="charity-referrals-eyebrow">Charity workspace</p><h1>Assigned referrals</h1><p>Record delivery and send a report with private evidence for coordinator review.</p></div><span>Signed in as {user.displayName}</span></header>
-    {error && <p role="alert" className="charity-referrals-alert">{error}</p>}{notice && <p role="status" className="charity-referrals-notice">{notice}</p>}
+  return <><header className="charity-referrals-heading"><div><p className="charity-referrals-eyebrow">{tr("Charity workspace")}</p><h1>{tr("Assigned referrals")}</h1><p>{tr("Record delivery and send a report with private evidence for coordinator review.")}</p></div><span>{tr("Signed in as")} {user.displayName}</span></header>
+    {error && <p role="alert" className="charity-referrals-alert">{tr(error)}</p>}{notice && <p role="status" className="charity-referrals-notice">{tr(notice)}</p>}
     <div className="charity-referrals-layout"><ReferralQueue referrals={referrals} selectedId={selectedId} loading={loading} onSelect={choose} onRefresh={() => void refresh(selectedId)} />
-      <section className="charity-referrals-detail" aria-live="polite">{loading && !referrals.length && <p role="status">Loading your assigned referrals…</p>}
-        {!loading && !error && !referrals.length && <article className="charity-referrals-card"><h2>No assigned referrals</h2><p>Referrals assigned to your active charity memberships will appear here.</p></article>}
+      <section className="charity-referrals-detail" aria-live="polite">{loading && !referrals.length && <p role="status">{tr("Loading your assigned referrals…")}</p>}
+        {!loading && !error && !referrals.length && <article className="charity-referrals-card"><h2>{tr("No assigned referrals")}</h2><p>{tr("Referrals assigned to your active charity memberships will appear here.")}</p></article>}
         {selected && <ReferralReportPanel referral={selected} outcomes={outcomes.filter(item => item.referralId === selected.id)} report={report} clarificationReason={clarificationReason} quantity={quantity} description={description} evidenceName={evidenceName} busy={busy} onQuantity={setQuantity} onDescription={setDescription} onSave={saveDraft} onUpload={uploadEvidence} onSubmit={sendReport} />}
       </section>
     </div>

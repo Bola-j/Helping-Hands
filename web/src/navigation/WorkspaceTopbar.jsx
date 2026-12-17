@@ -1,7 +1,10 @@
 import { useContext } from 'react';
 import { SessionContext } from '../session/SessionContext';
 import { workspaceFromHostname } from './workspaces';
-
+import { getLocale } from '../i18n/translate.js';
+import { tr, trAttribute } from '../i18n/translate.js';
+import { BrandLink } from '../BrandLink.jsx';
+import { LanguageControl } from '../i18n/LanguageControl.jsx';
 const ANONYMOUS_SESSION_STATE = { status: 'anonymous' };
 
 export function workspaceLinks(roles = [], workspace = null) {
@@ -21,15 +24,8 @@ export function workspaceLinks(roles = [], workspace = null) {
   return links;
 }
 
-const REQUESTER_LABELS_AR = {
-  'Request support': 'طلب المساعدة',
-  'My request progress': 'تقدم طلباتي',
-  'Requester intake': 'طلب المساعدة',
-  'My requests': 'طلباتي',
-  Account: 'الحساب',
-};
-
-export function WorkspaceTopbar({ locale = 'en', onLocaleChange }) {
+export function WorkspaceTopbar({ locale, onLocaleChange }) {
+  locale ??= getLocale();
   const session = useContext(SessionContext);
   const state = session?.state ?? ANONYMOUS_SESSION_STATE;
   const currentPath = typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/+$/, '') || '/';
@@ -38,15 +34,14 @@ export function WorkspaceTopbar({ locale = 'en', onLocaleChange }) {
 
   return <>
     <header className="workspace-topbar">
-      <a className="workspace-brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
-      <nav aria-label="Workspace services">
+      <BrandLink className="workspace-brand" />
+      <nav aria-label={trAttribute("aria-label", "Workspace services")}>
         {workspaceLinks(roles, workspace).map(([href, label]) => {
           const active = currentPath === href || currentPath.startsWith(`${href}/`);
-          const renderedLabel = locale === 'ar' ? REQUESTER_LABELS_AR[label] ?? label : label;
-          return <a href={href} key={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{renderedLabel}</a>;
+          return <a href={href} key={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{tr(label)}</a>;
         })}
-        {state.status !== 'authenticated' && <a href="/login">{locale === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</a>}
-        {onLocaleChange && <button type="button" className="workspace-language-toggle" aria-label={locale === 'ar' ? 'Change language to English' : 'Change language to Arabic'} onClick={() => onLocaleChange(locale === 'ar' ? 'en' : 'ar')}>{locale === 'ar' ? 'English' : 'العربية'}</button>}
+        {state.status !== 'authenticated' && <a href="/login">{tr('Sign in')}</a>}
+        <LanguageControl />
       </nav>
     </header>
   </>;

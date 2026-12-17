@@ -5,6 +5,7 @@ import { uploadApplicationFile } from './applicationApi';
 import { applicationError } from './applicationError';
 import { useRecipientApplications } from './useRecipientApplications';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 export function CharityApplicationWorkspace({ request, user }) {
   const data = useRecipientApplications(request);
   const [busy, setBusy] = useState(false);
@@ -17,11 +18,11 @@ export function CharityApplicationWorkspace({ request, user }) {
     catch (error) { data.setError(await applicationError(error, 'The document could not be uploaded. Check the file and try again.')); }
     finally { setBusy(false); }
   }
-  return <ApplicationShell workspace="charity"><p className="application-eyebrow">Charity account</p><h1>Your application</h1><p className="application-lead">Signed in as {user.displayName}. Documents are visible only to your organization and authorized staff.</p>
-    {data.loading && <p role="status">Loading your application…</p>}{data.error && <p className="application-error" role="alert">{data.error}</p>}{notice && <p className="application-notice" role="status">{notice}</p>}
+  return <ApplicationShell workspace="charity"><p className="application-eyebrow">{tr("Charity account")}</p><h1>{tr("Your application")}</h1><p className="application-lead">{tr("Signed in as")} {user.displayName}{tr(". Documents are visible only to your organization and authorized staff.")}</p>
+    {data.loading && <p role="status">{tr("Loading your application…")}</p>}{data.error && <p className="application-error" role="alert">{tr(data.error)}</p>}{notice && <p className="application-notice" role="status">{tr(notice)}</p>}
     {data.application && <><ApplicationDetails application={data.application} />{data.application.approvalStatus === 'Pending' && <form className="application-card application-form" onSubmit={submitFile}>
-      <h2>Add a supporting document</h2><p>Accepted: PDF, JPEG or PNG, up to 10 MiB.</p><label htmlFor="application-document">Choose a document</label><input id="application-document" name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
-      <button disabled={busy}>{busy ? 'Uploading…' : 'Upload document'}</button></form>}</>}
-    {!data.loading && !data.application && !data.error && <p>No charity application is linked to this account.</p>}
+      <h2>{tr("Add a supporting document")}</h2><p>{tr("Accepted: PDF, JPEG or PNG, up to 10 MiB.")}</p><label htmlFor="application-document">{tr("Choose a document")}</label><input id="application-document" name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
+      <button disabled={busy}>{busy ? tr("Uploading…") : tr("Upload document")}</button></form>}</>}
+    {!data.loading && !data.application && !data.error && <p>{tr("No charity application is linked to this account.")}</p>}
   </ApplicationShell>;
 }

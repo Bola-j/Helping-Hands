@@ -1,6 +1,7 @@
 import { AuthShell } from './AuthShell';
 import { workspaceFromHostname } from '../navigation/workspaces';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 const CHOICES = [
   { workspace: 'requester', href: '/register/beneficiary', title: 'I need support for myself', text: 'Create an account to request support for yourself and follow its progress.' },
   { workspace: 'requester', href: '/register/requester', title: 'I am requesting support for someone', text: 'Create a requester account to submit an intake on someone else’s behalf and follow it.' },
@@ -16,11 +17,11 @@ export function RegisterPage() {
       <div className="register-choices">
         {choices.map(choice => (
           <a key={choice.href} href={choice.href}>
-            <strong>{choice.title}</strong>
-            {choice.text}
+            <strong>{tr(choice.title)}</strong>
+            {tr(choice.text)}
           </a>
         ))}
-        {!choices.length && <p>Coordinator accounts are set up for you. Please sign in.</p>}
+        {!choices.length && <p>{tr("Coordinator accounts are set up for you. Please sign in.")}</p>}
       </div>
     </AuthShell>
   );

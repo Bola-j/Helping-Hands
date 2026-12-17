@@ -30,6 +30,10 @@ OUTCOME_ID = "66666666-6666-4666-8666-666666666666"
 VERSION = "77777777-7777-4777-8777-777777777777"
 EVIDENCE_ID = "88888888-8888-4888-8888-888888888888"
 REQUESTER_ID = "99999999-9999-4999-8999-999999999999"
+BROWSER_ARGS = [
+    '--no-proxy-server',
+    '--host-resolver-rules=MAP localhost 127.0.0.1,MAP *.localhost 127.0.0.1',
+]
 
 
 class ThirdPartyRequesterApi:
@@ -218,7 +222,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.playwright = sync_playwright().start()
-        cls.browser = cls.playwright.chromium.launch(headless=True)
+        cls.browser = cls.playwright.chromium.launch(headless=True, args=BROWSER_ARGS)
         cls.base = os.environ.get("WEB_TEST_URL", "http://localhost:8081")
 
     @classmethod

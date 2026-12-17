@@ -17,7 +17,7 @@ export const WORKSPACES = {
     hostLabel: 'requester.<domain>',
     roles: ['Beneficiary', 'ThirdPartyRequester'],
     signIn: '/login',
-    signUp: '/register/requester',
+    signUp: '/register',
   },
 };
 

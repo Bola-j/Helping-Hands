@@ -7,8 +7,8 @@ import './workspace-experience.css';
 const ENTRY_COPY = {
   requester: {
     heading: 'Get support from approved charities',
-    description: 'Create a requester account to ask for help on someone’s behalf, then follow the request as it moves through review.',
-    steps: ['Create a requester account', 'Sign in separately', 'Submit an intake and follow progress'],
+    description: 'Ask for support for yourself or someone else, then follow the request as it moves through review.',
+    steps: ['Choose the right requester account', 'Sign in separately', 'Submit a request and follow progress'],
   },
   charity: {
     heading: 'Coordinate support through your charity',
@@ -22,11 +22,11 @@ const ENTRY_COPY = {
   },
 };
 
-function WorkspaceLink({ workspace, children, className }) {
-  return <a className={className} href={workspaceHostUrl(workspace)}>{children}</a>;
+function WorkspaceLink({ workspace, path = '', children, className }) {
+  return <a className={className} href={`${workspaceHostUrl(workspace)}${path}`}>{children}</a>;
 }
 
-export function WrongWorkspace({ expected, current, roles = [] }) {
+export function WrongWorkspace({ expected, current, roles = [], path = '/' }) {
   const { logout } = useSession();
   const [signOutError, setSignOutError] = useState('');
   const [signingOut, setSigningOut] = useState(false);
@@ -53,7 +53,7 @@ export function WrongWorkspace({ expected, current, roles = [] }) {
           : `This host is for ${WORKSPACES[current].label.toLowerCase()} tasks. The address does not change your account permissions.`}</p>
         {destinations.length > 0 && <p>{roles.length ? 'Your signed-in account is authorized for:' : `Open the ${WORKSPACES[expected].label.toLowerCase()} host to continue:`}</p>}
         <div className="workspace-entry-actions">
-          {destinations.map(destination => <WorkspaceLink key={destination} workspace={destination} className="workspace-entry-button">Open {WORKSPACES[destination].label} workspace</WorkspaceLink>)}
+          {destinations.map(destination => <WorkspaceLink key={destination} workspace={destination} path={destination === expected ? path : ''} className="workspace-entry-button">Open {WORKSPACES[destination].label} workspace</WorkspaceLink>)}
           {destinations.length === 0 && !roles.length && <a className="workspace-entry-button" href="/login">Sign in on this host</a>}
           {roles.length > 0 && <button className="workspace-entry-button secondary" type="button" disabled={signingOut} onClick={() => void signOut()}>{signingOut ? 'Signing out…' : 'Sign out'}</button>}
         </div>
@@ -64,14 +64,14 @@ export function WrongWorkspace({ expected, current, roles = [] }) {
   );
 }
 
-export function WrongHostRoute({ current, expected }) {
+export function WrongHostRoute({ current, expected, path = '/' }) {
   const { state, refresh } = useSession();
   if (state.status === 'loading') return <main className="workspace-entry"><p className="workspace-entry-status" role="status">Checking your session…</p></main>;
   if (state.status === 'unavailable') return (
     <main className="workspace-entry"><section className="workspace-entry-panel"><h1>Workspace cannot be checked</h1><p role="alert">The session service is unavailable. Try again when it is running.</p><div className="workspace-entry-actions"><button className="workspace-entry-button" type="button" onClick={() => void refresh()}>Try again</button><a className="workspace-entry-button secondary" href="/">Return to this workspace</a></div></section></main>
   );
   const roles = state.status === 'authenticated' ? state.user.roles : [];
-  return <WrongWorkspace current={current} expected={expected} roles={roles} />;
+  return <WrongWorkspace current={current} expected={expected} roles={roles} path={path} />;
 }
 
 export function HostRoleGate({ workspace, children }) {
@@ -129,7 +129,7 @@ export function WorkspaceEntryPage({ workspace }) {
         <p className="workspace-entry-intro">{copy.description}</p>
         <ol className="workspace-entry-steps">{copy.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
         <div className="workspace-entry-actions">
-          {config.signUp && <a className="workspace-entry-button" href={config.signUp}>{workspace === 'charity' ? 'Apply as a charity' : 'Create requester account'}</a>}
+          {config.signUp && <a className="workspace-entry-button" href={config.signUp}>{workspace === 'charity' ? 'Apply as a charity' : 'Choose a requester account'}</a>}
           <a className="workspace-entry-button secondary" href={config.signIn}>Sign in</a>
         </div>
         <p className="workspace-entry-note">Wrong workspace? Check the address before signing in. The host helps choose the interface; it never grants access.</p>

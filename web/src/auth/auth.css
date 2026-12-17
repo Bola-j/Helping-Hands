@@ -49,6 +49,7 @@
   font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; letter-spacing: -0.01em;
   margin: 0 0 1rem;
 }
+.auth-host-context { margin: 0 0 .5rem; color: var(--pine); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .auth-aside p { color: var(--muted); max-width: 34ch; margin: 0 0 1.5rem; font-size: 1.05rem; }
 .auth-aside ol { margin: 0; padding-left: 1.25rem; max-width: 34ch; }
 .auth-aside li { padding: 0.25rem 0 0.25rem 0.25rem; }

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import { SessionContext } from '../session/SessionContext';
 import { workspaceFromHostname } from './workspaces';
 
@@ -32,26 +32,9 @@ const REQUESTER_LABELS_AR = {
 export function WorkspaceTopbar({ locale = 'en', onLocaleChange }) {
   const session = useContext(SessionContext);
   const state = session?.state ?? ANONYMOUS_SESSION_STATE;
-  const [cachedRoles, setCachedRoles] = useState(readCachedRoles);
   const currentPath = typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/+$/, '') || '/';
   const workspace = typeof window === 'undefined' ? null : workspaceFromHostname(window.location.hostname);
-  const loadingRoles = currentPath.startsWith('/coordinator/') ? ['Coordinator']
-    : currentPath.startsWith('/charity/') ? ['RecipientRepresentative']
-      : currentPath.startsWith('/requests/') ? ['Beneficiary']
-        : currentPath.startsWith('/requester/') ? ['ThirdPartyRequester'] : [];
-  const roles = state.status === 'authenticated' ? (state.user?.roles ?? [])
-    : state.status === 'loading' ? (cachedRoles.length ? cachedRoles : loadingRoles) : cachedRoles;
-
-  useEffect(() => {
-    if (!session) return;
-    if (state.status === 'authenticated') {
-      setCachedRoles(state.user.roles);
-      try { window.sessionStorage.setItem('helping-hands-workspace-roles', JSON.stringify(state.user.roles)); } catch { /* Navigation still works without storage. */ }
-    } else if (state.status === 'anonymous') {
-      setCachedRoles([]);
-      try { window.sessionStorage.removeItem('helping-hands-workspace-roles'); } catch { /* Storage may be disabled. */ }
-    }
-  }, [state]);
+  const roles = state.status === 'authenticated' ? (state.user?.roles ?? []) : [];
 
   return <>
     <header className="workspace-topbar">
@@ -67,14 +50,4 @@ export function WorkspaceTopbar({ locale = 'en', onLocaleChange }) {
       </nav>
     </header>
   </>;
-}
-
-function readCachedRoles() {
-  try {
-    if (typeof window === 'undefined') return [];
-    const roles = JSON.parse(window.sessionStorage.getItem('helping-hands-workspace-roles') || '[]');
-    return Array.isArray(roles) ? roles.filter(role => typeof role === 'string') : [];
-  } catch {
-    return [];
-  }
 }

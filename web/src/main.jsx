@@ -94,7 +94,7 @@ function App() {
   if (workspace) {
     const requiredWorkspace = workspaceForPath(path);
     if (requiredWorkspace && requiredWorkspace !== workspace) {
-      return <SessionProvider><WrongHostRoute current={workspace} expected={requiredWorkspace} /></SessionProvider>;
+      return <SessionProvider><WrongHostRoute current={workspace} expected={requiredWorkspace} path={path} /></SessionProvider>;
     }
     if (path === '/') return <SessionProvider><WorkspaceEntryPage workspace={workspace} /></SessionProvider>;
     if (path === '/how-it-works') return <HowItWorksPage />;

@@ -6,6 +6,8 @@ import { useSession } from '../session/SessionProvider';
 import { authErrorMessage } from '../session/authErrorMessage';
 import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
 import { TaskCards } from '../navigation/TaskCards';
+import { WrongWorkspace } from '../navigation/WorkspaceExperience';
+import { hasWorkspaceRole, workspaceFromHostname } from '../navigation/workspaces';
 
 const ROLE_NAMES = {
   Beneficiary: 'Requester',
@@ -60,6 +62,10 @@ export function LoginPage() {
   if (state.status === 'loading') {
     body = <p role="status">Checking your session…</p>;
   } else if (state.status === 'authenticated') {
+    const workspace = typeof window === 'undefined' ? null : workspaceFromHostname(window.location.hostname);
+    if (workspace && !hasWorkspaceRole(workspace, state.user.roles)) {
+      return <WrongWorkspace current={workspace} roles={state.user.roles} />;
+    }
     return (
       <main className="auth-page auth-workspace-page">
         <WorkspaceTopbar />

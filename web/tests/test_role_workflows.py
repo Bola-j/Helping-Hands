@@ -551,7 +551,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
         expect(page.get_by_text("Completion summary")).to_be_visible()
         expect(page.get_by_text("fictional-cleared-evidence.pdf")).to_be_visible()
         page.get_by_role("button", name="Confirm this reported help").click()
-        expect(page.get_by_role("status")).to_contain_text("You confirmed this report")
+        expect(page.get_by_role("status")).to_contain_text("Your response was sent")
         feedback = next(call for call in api.calls if call["path"].endswith("/feedback") and call["method"] == "POST")
         self.assertEqual(feedback["body"]["choice"], "Confirmed")
         self.assertEqual(feedback["body"]["version"], VERSION)

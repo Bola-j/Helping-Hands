@@ -45,6 +45,11 @@ export function hasWorkspaceRole(workspace, roles = []) {
   return Boolean(workspace && WORKSPACES[workspace].roles.some(role => roles.includes(role)));
 }
 
+export function workspaceForRoles(roles = [], preferredWorkspace = null) {
+  if (hasWorkspaceRole(preferredWorkspace, roles)) return preferredWorkspace;
+  return Object.keys(WORKSPACES).find(workspace => hasWorkspaceRole(workspace, roles)) ?? null;
+}
+
 export function workspaceHostUrl(workspace, location = window.location) {
   const labels = location.hostname.split('.');
   const domain = labels.length > 1 ? labels.slice(1).join('.') : location.hostname;

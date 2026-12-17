@@ -7,7 +7,7 @@ import { authErrorMessage } from '../session/authErrorMessage';
 import { WorkspaceTopbar } from '../navigation/WorkspaceTopbar';
 import { TaskCards } from '../navigation/TaskCards';
 import { WrongWorkspace } from '../navigation/WorkspaceExperience';
-import { hasWorkspaceRole, workspaceFromHostname } from '../navigation/workspaces';
+import { hasWorkspaceRole, workspaceForRoles, workspaceFromHostname, workspaceHostUrl } from '../navigation/workspaces';
 
 const ROLE_NAMES = {
   Beneficiary: 'Requester',
@@ -49,7 +49,14 @@ export function LoginPage() {
     }
     setBusy(true);
     try {
-      await login(email.trim(), password);
+      const user = await login(email.trim(), password);
+      const currentWorkspace = workspaceFromHostname(window.location.hostname);
+      const destinationWorkspace = workspaceForRoles(user?.roles ?? [], currentWorkspace);
+      if (destinationWorkspace && destinationWorkspace !== currentWorkspace) {
+        const destination = new URL('/login', workspaceHostUrl(destinationWorkspace));
+        window.location.assign(destination.href);
+        return;
+      }
     } catch (error) {
       setFormError(authErrorMessage(error, 'login'));
     } finally {

@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: helping-hands-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    name: Publish release images
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    steps:
+      - name: Check out release commit
+        uses: actions/checkout@v7.0.1
+      - name: Wait for software checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/wait-for-release-checks.sh
+      - name: Sign in to container registry
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Publish commit-tagged images
+        run: |
+          set -euo pipefail
+          registry="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build --platform linux/amd64 -f Dockerfile -t "$registry/api:$GITHUB_SHA" .
+          docker build --platform linux/amd64 --target production -f web/Dockerfile -t "$registry/web:$GITHUB_SHA" .
+          docker build --platform linux/amd64 -f infra/docker/migrations.Dockerfile -t "$registry/migrate:$GITHUB_SHA" .
+          docker push "$registry/api:$GITHUB_SHA"
+          docker push "$registry/web:$GITHUB_SHA"
+          docker push "$registry/migrate:$GITHUB_SHA"
+      - name: Sign out of container registry
+        if: always()
+        run: docker logout ghcr.io

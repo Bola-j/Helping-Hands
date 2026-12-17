@@ -546,7 +546,7 @@ class RoleWorkflowBrowserTests(unittest.TestCase):
         self.assertTrue(any(call["path"].endswith("/prior-help-attachments") and call["method"] == "POST" for call in api.calls))
 
         page.get_by_role("link", name="View my requests").click()
-        expect(page.get_by_role("heading", name="My requests")).to_be_visible()
+        expect(page.locator("main h1")).to_have_text("My requests")
         expect(page.get_by_text("Fictional approved charity")).to_be_visible()
         expect(page.get_by_text("Completion summary")).to_be_visible()
         expect(page.get_by_text("fictional-cleared-evidence.pdf")).to_be_visible()

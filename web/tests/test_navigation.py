@@ -124,7 +124,7 @@ class NavigationTests(unittest.TestCase):
         page.route('**/api/v1/**', handle)
         page.goto(self._workspace_url('requester', '/requests/progress'), wait_until='networkidle')
         expect(page.get_by_role('heading', name='Sign in to use this workspace')).to_be_visible()
-        expect(page.get_by_role('link', name='Sign in')).to_have_attribute('href', '/login')
+        expect(page.get_by_role('navigation', name='Public navigation').get_by_role('link', name='Sign in')).to_have_attribute('href', '/login')
         self.assertFalse(any(path.startswith('/api/v1/requests') for path in requests))
         page.close()
 
@@ -359,7 +359,7 @@ class EmailValidationTests(unittest.TestCase):
             'Sign in', '/api/v1/auth/login', 'email', 'Welcome, Fictional User',
         )
 
-    def test_wrong_role_login_shows_only_the_authorized_workspace_guidance(self):
+    def test_wrong_role_login_redirects_to_the_authorized_workspace(self):
         page = self.browser.new_page()
         requests = self._mock_auth_api(page, roles=['Coordinator'])
         page.goto(self._workspace_url('requester', '/login'), wait_until='networkidle')
@@ -367,13 +367,12 @@ class EmailValidationTests(unittest.TestCase):
         page.get_by_label('Password', exact=True).fill('FictionalPassword123!')
         page.get_by_role('button', name='Sign in').click()
 
-        expect(page.get_by_role('heading', name='This account cannot use this workspace')).to_be_visible()
-        expect(page.get_by_role('link', name='Open Admin workspace')).to_have_attribute(
-            'href', self._workspace_url('admin').rstrip('/'),
-        )
+        expect(page).to_have_url(self._workspace_url('admin', '/login?workspaceRedirect=admin'))
+        expect(page.get_by_role('heading', name='Welcome, Fictional User')).to_be_visible()
+        expect(page.get_by_role('link', name='Assistance requests')).to_be_visible()
         self.assertEqual([request['path'] for request in requests], ['/api/v1/auth/login'])
         self.assertEqual(page.get_by_role('link', name='Requester intake').count(), 0)
-        self.assertEqual(page.get_by_role('link', name='Assistance requests').count(), 0)
+        self.assertEqual(page.get_by_role('link', name='Assistance requests').count(), 1)
         page.close()
 
 

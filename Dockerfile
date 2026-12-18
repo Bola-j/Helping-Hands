@@ -7,7 +7,8 @@ RUN dotnet publish src/HelpingHands.Api/HelpingHands.Api.csproj -c Release -o /a
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
-EXPOSE 8443
+EXPOSE 8080
 COPY --from=build /app/publish .
+RUN mkdir -p /home/app/.aspnet/DataProtection-Keys && chown -R $APP_UID /home/app/.aspnet
 USER $APP_UID
 ENTRYPOINT ["dotnet", "HelpingHands.Api.dll"]

@@ -1,6 +1,6 @@
 .charity-referrals-page { min-height:100vh; color:#173a3d; background:#f2f6f4; font-family:"Segoe UI",system-ui,sans-serif; line-height:1.5; }
 .charity-referrals-page * { box-sizing:border-box; }
-.charity-referrals-page :focus-visible { outline:3px solid #256b66; outline-offset:2px; }
+.charity-referrals-page :focus-visible { outline:3px solid var(--ui-accent); outline-offset:2px; }
 .charity-referrals-topbar,.charity-referrals-content { max-width:1320px; margin:auto; padding:1rem clamp(1rem,4vw,3rem); }
 .charity-referrals-topbar,.charity-referrals-topbar nav { display:flex; justify-content:space-between; gap:1rem; }
 .charity-referrals-brand { color:inherit; font:700 1.35rem Georgia,serif; text-decoration:none; }
@@ -13,11 +13,11 @@
 .charity-referrals-queue { position:sticky; top:1rem; }
 .charity-referrals-queue-heading,.charity-referrals-summary { display:flex; justify-content:space-between; align-items:center; gap:.7rem; }
 .charity-referrals-queue-heading h2,.charity-referrals-card h2 { margin:.15rem 0 .65rem; }
-.charity-referrals-queue button,.charity-referrals-form button,.charity-referrals-submit button { padding:.58rem .85rem; border:1px solid #1d6a66; border-radius:6px; color:white; background:#1d6a66; font:inherit; font-weight:700; cursor:pointer; }
+.charity-referrals-queue button,.charity-referrals-form button,.charity-referrals-submit button { padding:.58rem .85rem; border:1px solid var(--ui-accent); border-radius:6px; color:white; background:var(--ui-accent); font:inherit; font-weight:700; cursor:pointer; }
 .charity-referrals-queue button:disabled,.charity-referrals-form button:disabled,.charity-referrals-submit button:disabled { opacity:.55; cursor:wait; }
 .charity-referrals-queue ul { display:grid; gap:.55rem; margin:.75rem 0 0; padding:0; list-style:none; }
 .charity-referrals-queue li button { display:grid; width:100%; gap:.15rem; padding:.75rem; color:inherit; background:#fbfdfc; text-align:left; }
-.charity-referrals-queue li button[aria-current="true"] { border-color:#39846b; background:#eff7f3; }
+.charity-referrals-queue li button[aria-current="true"] { border-color:var(--ui-accent); background:var(--ui-accent-soft); }
 .charity-referrals-queue li button span,.charity-referrals-queue li button small { color:#52666a; }
 .charity-referrals-detail { display:grid; min-width:0; gap:.8rem; }
 .charity-referrals-card h2 { font-size:1.2rem; }

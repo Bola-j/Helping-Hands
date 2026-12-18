@@ -17,7 +17,7 @@ export const WORKSPACES = {
     hostLabel: 'requester.<domain>',
     roles: ['Beneficiary', 'ThirdPartyRequester'],
     signIn: '/login',
-    signUp: '/register/requester',
+    signUp: '/register',
   },
 };
 
@@ -43,6 +43,11 @@ export function workspaceForPath(path) {
 
 export function hasWorkspaceRole(workspace, roles = []) {
   return Boolean(workspace && WORKSPACES[workspace].roles.some(role => roles.includes(role)));
+}
+
+export function workspaceForRoles(roles = [], preferredWorkspace = null) {
+  if (hasWorkspaceRole(preferredWorkspace, roles)) return preferredWorkspace;
+  return Object.keys(WORKSPACES).find(workspace => hasWorkspaceRole(workspace, roles)) ?? null;
 }
 
 export function workspaceHostUrl(workspace, location = window.location) {

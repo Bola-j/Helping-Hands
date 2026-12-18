@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { catalogCommand, catalogPage, catalogRequest } from './catalogApi';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 export function CatalogServicePanel({ request, category, selected, onSelect }) {
   const [items, setItems] = useState([]); const [name, setName] = useState('');
   const [editing, setEditing] = useState(null); const [editName, setEditName] = useState('');
@@ -21,16 +22,16 @@ export function CatalogServicePanel({ request, category, selected, onSelect }) {
   }
   return (
     <section className="catalog-card" aria-labelledby="services-heading">
-      <h2 id="services-heading">2. Services</h2><p className="catalog-help">Category <strong>{category.code}</strong>. Create a service version, then publish it before publishing its standards.</p>
-      {error && <p className="catalog-error" role="alert">{error}</p>}{notice && <p className="catalog-notice" role="status">{notice}</p>}
+      <h2 id="services-heading">{tr("2. Services")}</h2><p className="catalog-help">{tr("Category")} <strong>{category.code}</strong>{tr(". Create a service version, then publish it before publishing its standards.")}</p>
+      {error && <p className="catalog-error" role="alert">{tr(error)}</p>}{notice && <p className="catalog-notice" role="status">{tr(notice)}</p>}
       <ul className="catalog-list">{items.map(item => <li key={item.id} className={selected === item.id ? 'is-selected' : ''}>
-        <button type="button" className="catalog-select" onClick={() => onSelect(item)}><strong>{item.name} · v{item.versionNumber}</strong><span>{item.isPublished ? 'Published' : 'Draft'} · open standards</span></button>
-        {!item.isPublished && <div className="catalog-row-actions"><button type="button" className="catalog-small-button" onClick={() => { setEditing(item.id); setEditName(item.name); setName(''); }}>Edit</button><button type="button" className="catalog-small-button" disabled={busy} onClick={() => publish(item.id)}>Publish</button></div>}
+        <button type="button" className="catalog-select" onClick={() => onSelect(item)}><strong>{item.name} · v{item.versionNumber}</strong><span>{item.isPublished ? tr("Published") : tr("Draft")} {tr("· open standards")}</span></button>
+        {!item.isPublished && <div className="catalog-row-actions"><button type="button" className="catalog-small-button" onClick={() => { setEditing(item.id); setEditName(item.name); setName(''); }}>{tr("Edit")}</button><button type="button" className="catalog-small-button" disabled={busy} onClick={() => publish(item.id)}>{tr("Publish")}</button></div>}
       </li>)}</ul>
       <form className="catalog-form" onSubmit={save}>
-        <label htmlFor="service-name">{editing ? 'Edit service name' : 'New service version'}</label>
+        <label htmlFor="service-name">{editing ? tr("Edit service name") : tr("New service version")}</label>
         <input id="service-name" value={editing ? editName : name} onChange={event => editing ? setEditName(event.target.value) : setName(event.target.value)} maxLength={200} required />
-        <div className="catalog-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save service' : 'Add service'}</button>{editing && <button type="button" className="catalog-secondary" onClick={() => setEditing(null)}>Cancel edit</button>}</div>
+        <div className="catalog-actions"><button type="submit" disabled={busy}>{busy ? tr("Saving…") : editing ? tr("Save service") : tr("Add service")}</button>{editing && <button type="button" className="catalog-secondary" onClick={() => setEditing(null)}>{tr("Cancel edit")}</button>}</div>
       </form>
     </section>
   );

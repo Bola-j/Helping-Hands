@@ -1,24 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+
 :root {
   color-scheme: light;
-  --ui-ink: #173238;
-  --ui-muted: #5a6f72;
-  --ui-canvas: #f3f7f6;
-  --ui-surface: #ffffff;
-  --ui-surface-soft: #f7faf9;
-  --ui-line: #d8e3e1;
-  --ui-line-strong: #b9cbc7;
-  --ui-accent: #14766f;
-  --ui-accent-dark: #105f59;
-  --ui-accent-soft: #e6f4f1;
-  --ui-warning: #9b6500;
+  --ui-ink: #282521;
+  --ui-muted: #756c63;
+  --ui-canvas: #f7f1e7;
+  --ui-surface: #fffdfa;
+  --ui-surface-soft: #fbf7f0;
+  --ui-line: #d9cfc2;
+  --ui-line-strong: #bcae9e;
+  --ui-accent: #c8563b;
+  --ui-accent-dark: #a9432d;
+  --ui-accent-soft: #f0d8c8;
+  --ui-warning: #8b5b12;
   --ui-warning-soft: #fff5df;
-  --ui-danger: #a63a32;
+  --ui-danger: #a33d32;
   --ui-danger-soft: #fff0ee;
-  --ui-shadow: 0 12px 32px rgb(19 50 56 / 7%);
-  --ui-shadow-hover: 0 16px 36px rgb(19 50 56 / 11%);
+  --ui-shadow: 0 12px 32px rgb(40 37 33 / 7%);
+  --ui-shadow-hover: 0 16px 36px rgb(40 37 33 / 11%);
   --ui-radius: 14px;
   --ui-radius-small: 9px;
-  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --ui-font-ui: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --ui-font-ar: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  font-family: var(--ui-font-ui);
   color: var(--ui-ink);
   background: var(--ui-canvas);
   font-synthesis: none;
@@ -26,12 +31,76 @@
 }
 
 body { color: var(--ui-ink); background: var(--ui-canvas); }
+body, button, input, select, textarea { font-family: var(--ui-font-ui); }
+h1, h2, h3 { font-family: var(--ui-font-display); }
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  font-family: var(--ui-font-ar);
+}
+html[dir="rtl"] body { direction: rtl; text-align: right; line-height: 1.8; }
+html[dir="rtl"] :is(input[type="email"], input[type="password"], input[type="url"], input[type="number"], input[type="datetime-local"], input[type="file"], code, pre, .request-reference, [dir="ltr"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+html[dir="rtl"] :is(.workspace-topbar, .auth-topbar, .topbar, .workspace-nav, .workspace-entry-header) { direction: rtl; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: 999px;
+  color: var(--ui-accent-dark);
+  background: var(--ui-surface);
+  font: 700 .9rem var(--ui-font-ui);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.language-switch:hover { border-color: var(--ui-accent); color: var(--ui-accent-dark); background: var(--ui-accent-soft); }
+html[dir="rtl"] .language-switch { font-family: var(--ui-font-ar); }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-  outline: 3px solid #39a99d;
+  outline: 3px solid #c8563b;
   outline-offset: 3px;
 }
+
+/* Brand-kit colors and reading direction also cover legacy page styles. */
+.auth-page {
+  --ink: var(--ui-ink);
+  --muted: var(--ui-muted);
+  --paper: var(--ui-canvas);
+  --panel: var(--ui-surface);
+  --line: var(--ui-line);
+  --pine: var(--ui-accent);
+  --pine-dark: var(--ui-accent-dark);
+  --marigold: #d2a44a;
+  --marigold-soft: #fff5df;
+  --danger: var(--ui-danger);
+  --danger-soft: var(--ui-danger-soft);
+  --serif: var(--ui-font-display);
+  --sans: var(--ui-font-ui);
+  border-radius: 0;
+}
+
+html[dir="rtl"] :is(.application-list button, .request-review-list button, .follow-up-list button, .matching-queue li button, .matching-needs button, .request-progress-list button, .charity-referrals-queue li button, .catalog-select, .catalog-version-choice) { text-align: right; }
+html[dir="rtl"] :is(.application-history li, .request-review-history li, .follow-up-history li, .follow-up-assignment, .request-progress-portions li, .charity-referrals-outcome) { border-left: 0; border-right: 3px solid var(--ui-accent); }
+html[dir="rtl"] :is(.auth-alert, .auth-notice, .catalog-error, .catalog-notice) { border-left: 0; border-right: 4px solid currentColor; }
+html[dir="rtl"] .auth-slip { border-left: 1px solid var(--ui-line); border-right: 8px solid var(--ui-accent); }
+html[dir="rtl"] .auth-aside ol,
+html[dir="rtl"] .demo-list,
+html[dir="rtl"] .follow-up-evidence,
+html[dir="rtl"] .follow-up-blockers,
+html[dir="rtl"] .follow-up-history,
+html[dir="rtl"] .request-review-history { padding-left: 0; padding-right: 1.25rem; }
+html[dir="rtl"] .application-history time { margin-left: 0; margin-right: .4rem; }
 
 :is(.page, .auth-page, .application-page, .catalog-page, .beneficiary-request-page, .request-review-page, .follow-up-page, .matching-page, .charity-referrals-page, .charity-services-page, .request-progress-page) {
   color: var(--ui-ink);
@@ -66,6 +135,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: -.035em;
   text-decoration: none;
 }
+
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  flex: 0 0 180px;
+  width: 180px;
+  max-width: 100%;
+  min-height: 44px;
+  text-decoration: none !important;
+}
+.brand-logo-link:hover { opacity: .88; }
+.brand-logo-mark { display: block; flex: none; width: 44px; height: 44px; object-fit: contain; }
+.brand-logo-wordmark { color: var(--ui-ink); font-family: var(--ui-font-display); font-size: .94rem; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
 
 :is(.topbar nav, .auth-topbar nav, .application-topbar nav, .catalog-topbar nav, .beneficiary-request-topbar nav, .request-review-topbar nav, .follow-up-topbar nav, .matching-topbar nav, .charity-referrals-topbar nav, .charity-services-topbar nav, .request-progress-topbar nav) {
   display: flex;
@@ -312,7 +395,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   max-width: none;
   margin: 0;
   padding: clamp(4.5rem, 10vw, 8rem) max(calc((100vw - 1180px) / 2), clamp(1.25rem, 6vw, 5rem)) clamp(3rem, 7vw, 5rem);
-  background: radial-gradient(circle at 88% 20%, rgb(193 232 219 / 48%), transparent 23rem), linear-gradient(135deg, #edf7f3 0%, #f9fbfa 70%);
+  background: radial-gradient(circle at 88% 20%, rgb(200 86 59 / 10%), transparent 23rem), linear-gradient(135deg, var(--ui-canvas) 0%, var(--ui-surface) 74%);
   border-bottom: 1px solid var(--ui-line);
 }
 .hero h1 { max-width: 780px; margin: .9rem 0 1.1rem; color: var(--ui-ink); font-size: clamp(2.65rem, 7vw, 5rem); font-weight: 780; line-height: 1.02; letter-spacing: -.06em; }

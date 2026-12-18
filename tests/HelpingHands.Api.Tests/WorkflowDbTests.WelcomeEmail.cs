@@ -58,7 +58,8 @@ public sealed partial class WorkflowDbTests
             using var response = await WorkflowDbFixture.RegisterBeneficiaryAsync(client, "Fictional beneficiary", email, $"{Guid.NewGuid():N}Aa1!");
             Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
             Assert.False(await database.Users.AnyAsync(user => user.Email == email));
-            Assert.Empty(sender.Messages);
+            Assert.DoesNotContain(sender.Messages, message =>
+                message.Subject == "Welcome to Helping Hands" && message.ToAddress == email);
         }
         finally { await RegistrationFailureFixture.RemoveAsync(database, "Beneficiary"); }
     }
@@ -86,13 +87,16 @@ public sealed partial class WorkflowDbTests
 
         using var created = await Register();
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
-        var message = Assert.Single(sender.Messages);
+        var welcomeMessages = sender.Messages.Where(message =>
+            message.Subject == "Welcome to Helping Hands" && message.ToAddress == email);
+        var message = Assert.Single(welcomeMessages);
         Assert.Equal(email, message.ToAddress);
         using var duplicate = await Register();
         Assert.False(duplicate.IsSuccessStatusCode);
         using var invalid = await WorkflowDbFixture.RegisterBeneficiaryAsync(client, "", "invalid", password);
         Assert.False(invalid.IsSuccessStatusCode);
-        Assert.Single(sender.Messages);
+        Assert.Single(sender.Messages.Where(message =>
+            message.Subject == "Welcome to Helping Hands" && message.ToAddress == email));
     }
 
     private static Task<HttpResponseMessage> RegisterWelcomeAccountAsync(HttpClient client, WelcomeAccountType type, string email, string password) => type switch

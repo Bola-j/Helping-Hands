@@ -4,6 +4,7 @@ import { loadEligibleCharities, submitSplitAllocation } from './matchingApi.allo
 import { CandidateAllocationPanel } from './CandidateAllocationPanel.jsx';
 import { MatchingQueue, NeedQueue } from './MatchingQueue.jsx';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 export function CoordinatorMatchingWorkspace({ request, user }) {
   const [items, setItems] = useState([]);
   const [selectedId, setSelectedId] = useState('');
@@ -68,7 +69,7 @@ export function CoordinatorMatchingWorkspace({ request, user }) {
       }));
       const result = await submitSplitAllocation(request, details.id, selectedNeed.id, details.version, allocations);
       const summary = (result.legs ?? []).map(leg => `${leg.allocatedQuantity} units · ${leg.referralReference}`).join('; ');
-      setNotice(summary ? `Allocation created: ${summary}` : 'Allocation created.');
+      setNotice(summary ? `Allocation created: ${summary}` : tr("Allocation created."));
       await refreshList(details.id);
     } catch (failure) {
       if (failure?.status === 409) {
@@ -79,15 +80,15 @@ export function CoordinatorMatchingWorkspace({ request, user }) {
   }
 
   return <>
-    <header className="matching-page-heading"><div><p className="matching-eyebrow">Coordinator workspace</p><h1>Match &amp; refer</h1><p>Choose an accepted need, compare charities using its exact recorded versions, then allocate all or part of its remaining quantity.</p></div><span className="matching-user">Signed in as {user.displayName}</span></header>
-    {error && <p role="alert" className="matching-error">{error}</p>}
-    {notice && <p role="status" className="matching-success">{notice}</p>}
+    <header className="matching-page-heading"><div><p className="matching-eyebrow">{tr("Coordinator workspace")}</p><h1>{tr("Match & refer")}</h1><p>{tr("Choose an accepted need, compare charities using its exact recorded versions, then allocate all or part of its remaining quantity.")}</p></div><span className="matching-user">{tr("Signed in as")} {user.displayName}</span></header>
+    {error && <p role="alert" className="matching-error">{tr(error)}</p>}
+    {notice && <p role="status" className="matching-success">{tr(notice)}</p>}
     <div className="matching-layout">
       <MatchingQueue items={items} selectedId={selectedId} loading={loading} onSelect={selectRequest} onRefresh={() => void refreshList(selectedId)} />
       <section className="matching-detail" aria-live="polite">
-        {!details && !loading && <article className="matching-card"><h2>Select a request</h2><p>Choose a request from the list to inspect its needs.</p></article>}
+        {!details && !loading && <article className="matching-card"><h2>{tr("Select a request")}</h2><p>{tr("Choose a request from the list to inspect its needs.")}</p></article>}
         {details && <>
-          <article className="matching-card matching-request-summary"><p className="matching-eyebrow">{details.reference} · {details.status}</p><h2>{details.description || 'Request needs'}</h2><p>Request quantity and assignment progress are refreshed after each successful allocation.</p></article>
+          <article className="matching-card matching-request-summary"><p className="matching-eyebrow">{details.reference} · {tr(details.status)}</p><h2>{details.description || tr('Request needs')}</h2><p>{tr("Request quantity and assignment progress are refreshed after each successful allocation.")}</p></article>
           <article className="matching-card"><NeedQueue needs={details.needs ?? []} progress={progress} selectedId={selectedNeedId} onSelect={setSelectedNeedId} /></article>
           <CandidateAllocationPanel key={`${details.id}-${selectedNeedId}-${details.version}`} need={selectedNeed} matchData={matchData} remaining={remaining} busy={busy} onSubmit={allocate} />
         </>}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hasWorkspaceRole, workspaceForPath, workspaceFromHostname, workspaceHostUrl } from '../../src/navigation/workspaces.js';
+import { WORKSPACES, hasWorkspaceRole, workspaceForPath, workspaceFromHostname, workspaceHostUrl } from '../../src/navigation/workspaces.js';
 
 test('recognizes only the three named presentation hosts', () => {
   assert.equal(workspaceFromHostname('admin.example.test'), 'admin');
@@ -36,4 +36,8 @@ test('constructs a placeholder host URL without changing its origin scheme or po
   assert.equal(workspaceHostUrl('charity', {
     protocol: 'https:', hostname: 'admin.example.test', port: '8444',
   }), 'https://charity.example.test:8444');
+});
+
+test('requester entry sends people to the account-choice page', () => {
+  assert.equal(WORKSPACES.requester.signUp, '/register');
 });

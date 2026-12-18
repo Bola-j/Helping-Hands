@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useBeneficiaryDemo } from './session/useBeneficiaryDemo';
+import { BrandLink } from './BrandLink.jsx';
+import { LanguageControl } from './i18n/LanguageControl.jsx';
 
+import { tr, trAttribute } from './i18n/translate.js';
 export function DemoPage() {
   const demo = useBeneficiaryDemo();
   const [mode, setMode] = useState('register');
@@ -38,74 +41,74 @@ export function DemoPage() {
   return (
     <main className="page">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Helping Hands home">Helping Hands</a>
-        <nav aria-label="Main navigation"><a href="/how-it-works">How it works</a></nav>
+        <BrandLink />
+        <nav aria-label={trAttribute("aria-label", "Main navigation")}><a href="/how-it-works">{tr("How it works")}</a><LanguageControl /></nav>
       </header>
       <section className="content">
-        <p className="eyebrow">Fictional data demo</p>
-        <h1>Beneficiary request demo</h1>
-        <p>Create a demo account, sign in, submit one request for a single need, and see its reference and status.</p>
+        <p className="eyebrow">{tr("Fictional data demo")}</p>
+        <h1>{tr("Beneficiary request demo")}</h1>
+        <p>{tr("Create a demo account, sign in, submit one request for a single need, and see its reference and status.")}</p>
 
-        {demo.error && <p role="alert" className="demo-error">{demo.error}</p>}
-        {demo.notice && <p role="status" className="demo-notice">{demo.notice}</p>}
-        {status === 'loading' && <p>Checking your session…</p>}
-        {status === 'unavailable' && <p className="demo-error">The session service is unavailable. Check that the API is running, then reload this page.</p>}
+        {demo.error && <p role="alert" className="demo-error">{tr(demo.error)}</p>}
+        {demo.notice && <p role="status" className="demo-notice">{tr(demo.notice)}</p>}
+        {status === 'loading' && <p>{tr("Checking your session…")}</p>}
+        {status === 'unavailable' && <p className="demo-error">{tr("The session service is unavailable. Check that the API is running, then reload this page.")}</p>}
 
         {status === 'anonymous' && (
           <form className="demo-card" onSubmit={submitAuth}>
             <div className="demo-modes">
-              <button type="button" aria-pressed={mode === 'register'} onClick={() => setMode('register')}>Create account</button>
-              <button type="button" aria-pressed={mode === 'login'} onClick={() => setMode('login')}>Sign in</button>
+              <button type="button" aria-pressed={mode === 'register'} onClick={() => setMode('register')}>{tr("Create account")}</button>
+              <button type="button" aria-pressed={mode === 'login'} onClick={() => setMode('login')}>{tr("Sign in")}</button>
             </div>
             {mode === 'register' && (
-              <label>Display name<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" required /></label>
+              <label>{tr("Display name")}<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" required /></label>
             )}
-            <label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required /></label>
-            <label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required /></label>
-            <button type="submit" disabled={demo.busy}>{mode === 'register' ? 'Create beneficiary account' : 'Sign in'}</button>
-            <small>Use fictional details. Registration and sign-in are separate steps.</small>
+            <label>{tr("Email")}<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required /></label>
+            <label>{tr("Password")}<input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required /></label>
+            <button type="submit" disabled={demo.busy}>{mode === 'register' ? tr("Create beneficiary account") : tr("Sign in")}</button>
+            <small>{tr("Use fictional details. Registration and sign-in are separate steps.")}</small>
           </form>
         )}
 
         {status === 'authenticated' && !isBeneficiary && (
           <div className="demo-card">
-            <h2>This demo is for beneficiary accounts</h2>
-            <p>Sign out and use a fictional beneficiary account to continue.</p>
-            <button type="button" onClick={demo.logout} disabled={demo.busy}>Sign out</button>
+            <h2>{tr("This demo is for beneficiary accounts")}</h2>
+            <p>{tr("Sign out and use a fictional beneficiary account to continue.")}</p>
+            <button type="button" onClick={demo.logout} disabled={demo.busy}>{tr("Sign out")}</button>
           </div>
         )}
 
         {isBeneficiary && (
           <div className="demo-card">
-            <h2>Welcome, {demo.session.user.displayName}</h2>
-            <p>Beneficiary reference: {demo.profile?.reference ?? 'Loading…'}</p>
-            <button type="button" onClick={demo.logout} disabled={demo.busy}>Sign out</button>
+            <h2>{tr("Welcome,")} {demo.session.user.displayName}</h2>
+            <p>{tr("Beneficiary reference:")} {demo.profile?.reference ?? 'Loading…'}</p>
+            <button type="button" onClick={demo.logout} disabled={demo.busy}>{tr("Sign out")}</button>
 
             <form onSubmit={submitRequest}>
-              <h3>Submit a single-need request</h3>
-              <label>Describe the one need
-                <textarea value={description} onChange={e => setDescription(e.target.value)} rows={4} placeholder="Describe the support needed (at least 10 characters)" />
+              <h3>{tr("Submit a single-need request")}</h3>
+              <label>{tr("Describe the one need")}
+                <textarea value={description} onChange={e => setDescription(e.target.value)} rows={4} placeholder={trAttribute("placeholder", "Describe the support needed (at least 10 characters)")} />
               </label>
               <label className="demo-check">
                 <input type="checkbox" checked={authorityConfirmed} onChange={e => setAuthorityConfirmed(e.target.checked)} />
-                I am authorized to make this request.
+                {tr("I am authorized to make this request.")}
               </label>
               <label className="demo-check">
                 <input type="checkbox" checked={sharingAgreed} onChange={e => setSharingAgreed(e.target.checked)} />
-                I agree that these details can be shared with relevant support organizations.
+                {tr("I agree that these details can be shared with relevant support organizations.")}
               </label>
-              <button type="submit" disabled={!canSubmitRequest || demo.busy}>Submit request</button>
+              <button type="submit" disabled={!canSubmitRequest || demo.busy}>{tr("Submit request")}</button>
             </form>
 
-            <h3>Your requests</h3>
-            {demo.requests.length === 0 ? <p>No requests yet.</p> : (
+            <h3>{tr("Your requests")}</h3>
+            {demo.requests.length === 0 ? <p>{tr("No requests yet.")}</p> : (
               <ul className="demo-list">
                 {demo.requests.map(r => (
                   <li key={r.id}><strong>{r.reference}</strong> — {r.status}<br />{r.description}</li>
                 ))}
               </ul>
             )}
-            <small>One need per request. Multi-need requests and charity or coordinator workflows are outside this demo.</small>
+            <small>{tr("One need per request. Multi-need requests and charity or coordinator workflows are outside this demo.")}</small>
           </div>
         )}
       </section>

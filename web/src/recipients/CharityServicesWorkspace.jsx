@@ -5,6 +5,7 @@ import { charityServicesError } from './charityServicesMessages.js';
 import { CapacityList, ServiceSelection } from './CharityServicesSections.jsx';
 import { DailyCapacityTasks } from './DailyCapacityTasks.jsx';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 export function CharityServicesWorkspace({ request, user }) {
   const [charities, setCharities] = useState([]);
   const [recipientId, setRecipientId] = useState('');
@@ -95,7 +96,7 @@ export function CharityServicesWorkspace({ request, user }) {
       setCapacityValues(current => ({ ...current, [capacity.charityServiceId]: updated?.available ?? '' }));
       setNotice(`${capacity.serviceName} capacity updated for ${result.cairoDate}.`);
     } catch (failure) {
-      setError(saved ? 'Capacity was saved, but the task list could not refresh. Use Refresh tasks and check the latest status.' : charityServicesError(failure, 'save capacity'));
+      setError(saved ? tr("Capacity was saved, but the task list could not refresh. Use Refresh tasks and check the latest status.") : charityServicesError(failure, 'save capacity'));
     }
     finally { setSavingCapacity(false); }
   }
@@ -111,16 +112,16 @@ export function CharityServicesWorkspace({ request, user }) {
   }
 
   return <>
-    <p className="charity-services-eyebrow">Charity workspace</p>
-    <h1>Services and capacity</h1>
-    <p className="charity-services-lead">Choose the services and unit standards your organization supports, then update how many units are available today.</p>
-    <p className="charity-services-signed">Signed in as {user.displayName}</p>
-    {loadingCharities && <p role="status">Loading your charity accounts…</p>}
-    {!loadingCharities && charities.length === 0 && <p>No active charity membership is linked to this account.</p>}
-    {charities.length > 1 && <label className="charity-services-org">Organization<select value={recipientId} onChange={event => setRecipientId(event.target.value)}><option value="">Choose an organization</option>{charities.map(item => <option key={item.id} value={item.id}>{item.displayName} · {item.reference}</option>)}</select></label>}
-    {error && <p role="alert" className="charity-services-error">{error}</p>}
-    {notice && <p role="status" className="charity-services-notice">{notice}</p>}
-    {loadingWorkspace && <p role="status">Loading service standards and today’s capacity…</p>}
+    <p className="charity-services-eyebrow">{tr("Charity workspace")}</p>
+    <h1>{tr("Services and capacity")}</h1>
+    <p className="charity-services-lead">{tr("Choose the services and unit standards your organization supports, then update how many units are available today.")}</p>
+    <p className="charity-services-signed">{tr("Signed in as")} {user.displayName}</p>
+    {loadingCharities && <p role="status">{tr("Loading your charity accounts…")}</p>}
+    {!loadingCharities && charities.length === 0 && <p>{tr("No active charity membership is linked to this account.")}</p>}
+    {charities.length > 1 && <label className="charity-services-org">{tr("Organization")}<select value={recipientId} onChange={event => setRecipientId(event.target.value)}><option value="">{tr("Choose an organization")}</option>{charities.map(item => <option key={item.id} value={item.id}>{item.displayName} · {item.reference}</option>)}</select></label>}
+    {error && <p role="alert" className="charity-services-error">{tr(error)}</p>}
+    {notice && <p role="status" className="charity-services-notice">{tr(notice)}</p>}
+    {loadingWorkspace && <p role="status">{tr("Loading service standards and today’s capacity…")}</p>}
     {services && !loadingWorkspace && <>
       <DailyCapacityTasks capacities={capacities} hasSelectedServices={(services.selectedServices ?? []).length > 0} refreshing={refreshingTasks} onRefresh={refreshTasks} />
       <ServiceSelection options={services.applicableOptions ?? []} selectedPairs={selectedPairs} busy={savingServices} onToggle={toggleService} onSubmit={submitServices} />

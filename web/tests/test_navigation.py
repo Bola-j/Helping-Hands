@@ -5,12 +5,17 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+BROWSER_ARGS = [
+    '--no-proxy-server',
+    '--host-resolver-rules=MAP localhost 127.0.0.1,MAP *.localhost 127.0.0.1',
+]
+
 
 class NavigationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.playwright = sync_playwright().start()
-        cls.browser = cls.playwright.chromium.launch(headless=True)
+        cls.browser = cls.playwright.chromium.launch(headless=True, args=BROWSER_ARGS)
         cls.base = os.environ.get('WEB_TEST_URL', 'http://localhost:8081')
 
     @classmethod
@@ -53,7 +58,7 @@ class NavigationTests(unittest.TestCase):
 
     def test_role_specific_host_entry_points(self):
         cases = (
-            ('requester', 'Get support from approved charities', 'Create requester account', '/register/requester'),
+            ('requester', 'Get support from approved charities', 'Choose a requester account', '/register'),
             ('charity', 'Coordinate support through your charity', 'Apply as a charity', '/register/charity'),
             ('admin', 'Coordinate assistance clearly', 'Sign in', '/login'),
         )
@@ -68,12 +73,20 @@ class NavigationTests(unittest.TestCase):
                     self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
                     page.close()
 
+    def test_requester_registration_offers_self_and_third_party_paths(self):
+        page = self.browser.new_page()
+        page.goto(self._workspace_url('requester', '/register'), wait_until='networkidle')
+        expect(page.get_by_role('link', name='I need support for myself')).to_have_attribute('href', '/register/beneficiary')
+        expect(page.get_by_role('link', name='I am requesting support for someone')).to_have_attribute('href', '/register/requester')
+        self.assertEqual(page.get_by_role('link', name='I represent a charity').count(), 0)
+        page.close()
+
     def test_wrong_host_path_shows_guidance_without_rendering_workflow(self):
         page = self.browser.new_page()
         page.route('**/api/v1/auth/me', lambda route: route.fulfill(status=401, content_type='application/problem+json', body='{"status":401}'))
         page.goto(self._workspace_url('requester', '/coordinator/requests'), wait_until='networkidle')
         expect(page.get_by_role('heading', name='This page belongs to another workspace')).to_be_visible()
-        expect(page.get_by_role('link', name='Open Admin workspace')).to_have_attribute('href', self._workspace_url('admin').rstrip('/'))
+        expect(page.get_by_role('link', name='Open Admin workspace')).to_have_attribute('href', self._workspace_url('admin', '/coordinator/requests'))
         self.assertFalse(page.get_by_role('heading', name='Assistance requests').is_visible())
         page.close()
 
@@ -111,7 +124,7 @@ class NavigationTests(unittest.TestCase):
         page.route('**/api/v1/**', handle)
         page.goto(self._workspace_url('requester', '/requests/progress'), wait_until='networkidle')
         expect(page.get_by_role('heading', name='Sign in to use this workspace')).to_be_visible()
-        expect(page.get_by_role('link', name='Sign in')).to_have_attribute('href', '/login')
+        expect(page.get_by_role('navigation', name='Public navigation').get_by_role('link', name='Sign in')).to_have_attribute('href', '/login')
         self.assertFalse(any(path.startswith('/api/v1/requests') for path in requests))
         page.close()
 
@@ -150,7 +163,7 @@ class EmailValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.playwright = sync_playwright().start()
-        cls.browser = cls.playwright.chromium.launch(headless=True)
+        cls.browser = cls.playwright.chromium.launch(headless=True, args=BROWSER_ARGS)
         cls.base = os.environ.get('WEB_TEST_URL', 'http://localhost:8081')
 
     @classmethod
@@ -345,6 +358,22 @@ class EmailValidationTests(unittest.TestCase):
             '/login', 'Email', [('Password', 'FictionalPassword123!')],
             'Sign in', '/api/v1/auth/login', 'email', 'Welcome, Fictional User',
         )
+
+    def test_wrong_role_login_redirects_to_the_authorized_workspace(self):
+        page = self.browser.new_page()
+        requests = self._mock_auth_api(page, roles=['Coordinator'])
+        page.goto(self._workspace_url('requester', '/login'), wait_until='networkidle')
+        page.get_by_label('Email', exact=True).fill('coordinator@example.test')
+        page.get_by_label('Password', exact=True).fill('FictionalPassword123!')
+        page.get_by_role('button', name='Sign in').click()
+
+        expect(page).to_have_url(self._workspace_url('admin', '/login?workspaceRedirect=admin'))
+        expect(page.get_by_role('heading', name='Welcome, Fictional User')).to_be_visible()
+        expect(page.get_by_role('link', name='Assistance requests')).to_be_visible()
+        self.assertEqual([request['path'] for request in requests], ['/api/v1/auth/login'])
+        self.assertEqual(page.get_by_role('link', name='Requester intake').count(), 0)
+        self.assertEqual(page.get_by_role('link', name='Assistance requests').count(), 1)
+        page.close()
 
 
 if __name__ == '__main__':

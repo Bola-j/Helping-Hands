@@ -3,6 +3,7 @@ import { ApiError } from '../session/ApiError';
 import { readDemoBeneficiary } from '../session/readDemoBeneficiary';
 import { loadCurrentCatalog, submitMultiNeedRequest } from './beneficiaryRequestApi.js';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 const emptyNeed = () => ({ standardVersionId: '', quantity: '1' });
 
 export function BeneficiaryRequestWorkspace({ request, user }) {
@@ -52,42 +53,42 @@ export function BeneficiaryRequestWorkspace({ request, user }) {
     finally { setBusy(false); }
   }
 
-  if (loading) return <p role="status">Loading your profile and available services…</p>;
+  if (loading) return <p role="status">{tr("Loading your profile and available services…")}</p>;
   return <>
-    <p className="beneficiary-request-eyebrow">Beneficiary workspace</p>
-    <h1>Request support</h1>
-    <p className="beneficiary-request-lead">Choose the services and quantities you need. The coordinator will review your request.</p>
-    <p className="beneficiary-request-signed">Signed in as {user.displayName}{profile ? ` · beneficiary ${profile.reference}` : ''}</p>
-    {error && <p role="alert" className="beneficiary-request-error">{error}</p>}
-    {created ? <section className="beneficiary-request-success" role="status"><h2>Request submitted</h2><p>Your reference is <strong>{created.reference}</strong>. Keep it to check with your coordinator.</p><p>Status: {created.status}</p><a href="/requests/progress">View request progress</a><p><button type="button" onClick={() => { setNeeds([emptyNeed()]); setDescription(''); setConfirmedAuthority(false); setAgreedSharing(false); setCreated(null); }}>Start a new request</button></p></section>
+    <p className="beneficiary-request-eyebrow">{tr("Beneficiary workspace")}</p>
+    <h1>{tr("Request support")}</h1>
+    <p className="beneficiary-request-lead">{tr("Choose the services and quantities you need. The coordinator will review your request.")}</p>
+    <p className="beneficiary-request-signed">{tr("Signed in as")} {user.displayName}{profile ? ` · beneficiary ${profile.reference}` : ''}</p>
+    {error && <p role="alert" className="beneficiary-request-error">{tr(error)}</p>}
+    {created ? <section className="beneficiary-request-success" role="status"><h2>{tr("Request submitted")}</h2><p>{tr("Your reference is")} <strong>{created.reference}</strong>{tr(". Keep it to check with your coordinator.")}</p><p>{tr("Status:")} {tr(created.status)}</p><a href="/requests/progress">{tr("View request progress")}</a><p><button type="button" onClick={() => { setNeeds([emptyNeed()]); setDescription(''); setConfirmedAuthority(false); setAgreedSharing(false); setCreated(null); }}>{tr("Start a new request")}</button></p></section>
       : <RequestForm catalog={catalog} needs={needs} description={description} authority={confirmedAuthority} sharing={agreedSharing} busy={busy} onNeed={updateNeed} onAdd={() => setNeeds(current => current.length < 50 ? [...current, emptyNeed()] : current)} onRemove={index => setNeeds(current => current.filter((_, i) => i !== index))} onDescription={setDescription} onAuthority={setConfirmedAuthority} onSharing={setAgreedSharing} onSubmit={onSubmit} />}
   </>;
 }
 
 function RequestForm({ catalog, needs, description, authority, sharing, busy, onNeed, onAdd, onRemove, onDescription, onAuthority, onSharing, onSubmit }) {
   return <form className="beneficiary-request-form" onSubmit={onSubmit}>
-    <label className="beneficiary-request-label">What support do you need?
+    <label className="beneficiary-request-label">{tr("What support do you need?")}
       <textarea value={description} maxLength="4000" rows="4" onChange={event => onDescription(event.target.value)} />
     </label>
-    <div className="beneficiary-request-heading"><h2>Services and quantities</h2><button type="button" disabled={busy || needs.length >= 50} onClick={onAdd}>Add another need</button></div>
+    <div className="beneficiary-request-heading"><h2>{tr("Services and quantities")}</h2><button type="button" disabled={busy || needs.length >= 50} onClick={onAdd}>{tr("Add another need")}</button></div>
     {needs.map((need, index) => <NeedFields key={index} index={index} need={need} catalog={catalog} needs={needs} busy={busy} onNeed={onNeed} onRemove={onRemove} />)}
-    <label className="beneficiary-request-check"><input type="checkbox" checked={authority} onChange={event => onAuthority(event.target.checked)} /> I have permission to submit this request for the beneficiary.</label>
-    <label className="beneficiary-request-check"><input type="checkbox" checked={sharing} onChange={event => onSharing(event.target.checked)} /> I agree that the request details can be shared with coordinators and suitable charities.</label>
-    <button className="beneficiary-request-submit" type="submit" disabled={busy || catalog.length === 0}>{busy ? 'Submitting…' : 'Submit request'}</button>
-    {catalog.length === 0 && <p className="beneficiary-request-help">There are no current published services to choose from.</p>}
+    <label className="beneficiary-request-check"><input type="checkbox" checked={authority} onChange={event => onAuthority(event.target.checked)} /> {tr("I have permission to submit this request for the beneficiary.")}</label>
+    <label className="beneficiary-request-check"><input type="checkbox" checked={sharing} onChange={event => onSharing(event.target.checked)} /> {tr("I agree that the request details can be shared with coordinators and suitable charities.")}</label>
+    <button className="beneficiary-request-submit" type="submit" disabled={busy || catalog.length === 0}>{busy ? tr("Submitting…") : tr("Submit request")}</button>
+    {catalog.length === 0 && <p className="beneficiary-request-help">{tr("There are no current published services to choose from.")}</p>}
   </form>;
 }
 
 function NeedFields({ index, need, catalog, needs, busy, onNeed, onRemove }) {
   const selected = catalog.find(choice => choice.standardVersionId === need.standardVersionId);
-  return <fieldset className="beneficiary-request-need"><legend>Need {index + 1}</legend>
-    <label className="beneficiary-request-label">Service and unit standard
+  return <fieldset className="beneficiary-request-need"><legend>{tr("Need")} {index + 1}</legend>
+    <label className="beneficiary-request-label">{tr("Service and unit standard")}
       <select value={need.standardVersionId} disabled={busy} onChange={event => onNeed(index, 'standardVersionId', event.target.value)}>
-        <option value="">Choose a current service</option>{catalog.map(choice => <option key={choice.standardVersionId} value={choice.standardVersionId} disabled={needs.some((other, i) => i !== index && other.standardVersionId === choice.standardVersionId)}>{choice.categoryCode} · {choice.serviceName} · {choice.standardName} (v{choice.standardVersionNumber})</option>)}
+        <option value="">{tr("Choose a current service")}</option>{catalog.map(choice => <option key={choice.standardVersionId} value={choice.standardVersionId} disabled={needs.some((other, i) => i !== index && other.standardVersionId === choice.standardVersionId)}>{choice.categoryCode} · {choice.serviceName} · {choice.standardName} (v{choice.standardVersionNumber})</option>)}
       </select>
     </label>
-    {selected && <div className="beneficiary-request-standard"><p><strong>{selected.standardName}</strong> · {selected.serviceName}</p><p>Current standard v{selected.standardVersionNumber}; service v{selected.serviceVersionNumber}</p>{selected.components?.length > 0 && <><p>Included items:</p><ul>{selected.components.map((component, i) => <li key={`${component.name}-${i}`}>{component.name}: {component.quantity} {component.unit}</li>)}</ul></>}</div>}
-    <div className="beneficiary-request-need-row"><label className="beneficiary-request-label">Quantity<input type="number" min="0.01" step="0.01" value={need.quantity} disabled={busy} onChange={event => onNeed(index, 'quantity', event.target.value)} /></label>{needs.length > 1 && <button type="button" className="beneficiary-request-remove" disabled={busy} onClick={() => onRemove(index)}>Remove need {index + 1}</button>}</div>
+    {selected && <div className="beneficiary-request-standard"><p><strong>{selected.standardName}</strong> · {selected.serviceName}</p><p>{tr("Current standard v")}{selected.standardVersionNumber}{tr("; service v")}{selected.serviceVersionNumber}</p>{selected.components?.length > 0 && <><p>{tr("Included items:")}</p><ul>{selected.components.map((component, i) => <li key={`${component.name}-${i}`}>{component.name}: {component.quantity} {component.unit}</li>)}</ul></>}</div>}
+    <div className="beneficiary-request-need-row"><label className="beneficiary-request-label">{tr("Quantity")}<input type="number" min="0.01" step="0.01" value={need.quantity} disabled={busy} onChange={event => onNeed(index, 'quantity', event.target.value)} /></label>{needs.length > 1 && <button type="button" className="beneficiary-request-remove" disabled={busy} onClick={() => onRemove(index)}>{tr("Remove need")} {index + 1}</button>}</div>
   </fieldset>;
 }
 

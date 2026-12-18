@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { catalogCommand, catalogPage, catalogRequest } from './catalogApi';
 
+import { tr, trAttribute } from '../i18n/translate.js';
 export function CatalogStandardsPanel({ request, service, selected, onSelect }) {
   const [items, setItems] = useState([]); const [name, setName] = useState('');
   const [editing, setEditing] = useState(null); const [editName, setEditName] = useState('');
@@ -17,16 +18,16 @@ export function CatalogStandardsPanel({ request, service, selected, onSelect }) 
   }
   return (
     <section className="catalog-card" aria-labelledby="standards-heading">
-      <h2 id="standards-heading">3. Unit standards</h2><p className="catalog-help">{service.name} · service v{service.versionNumber} ({service.isPublished ? 'published' : 'draft'})</p>
-      {error && <p className="catalog-error" role="alert">{error}</p>}{notice && <p className="catalog-notice" role="status">{notice}</p>}
+      <h2 id="standards-heading">{tr("3. Unit standards")}</h2><p className="catalog-help">{service.name} {tr("· service v")}{service.versionNumber} ({service.isPublished ? 'published' : 'draft'})</p>
+      {error && <p className="catalog-error" role="alert">{tr(error)}</p>}{notice && <p className="catalog-notice" role="status">{tr(notice)}</p>}
       <ul className="catalog-list">{items.map(item => <li key={item.id} className={selected === item.id ? 'is-selected' : ''}>
-        <button type="button" className="catalog-select" onClick={() => onSelect(item)}><strong>{item.name}</strong><span>Open version history</span></button>
-        <button type="button" className="catalog-small-button" onClick={() => { setEditing(item.id); setEditName(item.name); setName(''); }}>Edit</button>
+        <button type="button" className="catalog-select" onClick={() => onSelect(item)}><strong>{item.name}</strong><span>{tr("Open version history")}</span></button>
+        <button type="button" className="catalog-small-button" onClick={() => { setEditing(item.id); setEditName(item.name); setName(''); }}>{tr("Edit")}</button>
       </li>)}</ul>
       <form className="catalog-form" onSubmit={save}>
-        <label htmlFor="standard-name">{editing ? 'Edit standard name' : 'New unit standard'}</label>
+        <label htmlFor="standard-name">{editing ? tr("Edit standard name") : tr("New unit standard")}</label>
         <input id="standard-name" value={editing ? editName : name} onChange={event => editing ? setEditName(event.target.value) : setName(event.target.value)} maxLength={200} required />
-        <div className="catalog-actions"><button type="submit" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save standard' : 'Add standard'}</button>{editing && <button type="button" className="catalog-secondary" onClick={() => setEditing(null)}>Cancel edit</button>}</div>
+        <div className="catalog-actions"><button type="submit" disabled={busy}>{busy ? tr("Saving…") : editing ? tr("Save standard") : tr("Add standard")}</button>{editing && <button type="button" className="catalog-secondary" onClick={() => setEditing(null)}>{tr("Cancel edit")}</button>}</div>
       </form>
     </section>
   );

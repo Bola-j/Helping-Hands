@@ -1,15 +1,13 @@
 import { useState } from 'react';
-
-const STORAGE_KEY = 'helping-hands-requester-language';
+import { getLocale, persistLocale } from '../i18n/translate.js';
 
 export function useRequesterLanguage() {
   const [locale, setLocale] = useState(() => {
-    try { return window.localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en'; }
-    catch { return 'en'; }
+    return getLocale();
   });
   function changeLocale(next) {
     setLocale(next);
-    try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* Language still changes for this page. */ }
+    persistLocale(next);
   }
   return [locale, changeLocale];
 }

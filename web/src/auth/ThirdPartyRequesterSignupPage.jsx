@@ -5,6 +5,7 @@ import { ApiError } from '../session/ApiError';
 import { authErrorMessage } from '../session/authErrorMessage';
 import { registerThirdPartyRequester } from '../session/registerThirdPartyRequester';
 import { useRequesterLanguage } from '../requester/useRequesterLanguage';
+import { tr } from '../i18n/translate.js';
 
 const TEXT = {
   en: { title: 'Request support for someone', intro: 'Create an account to submit and follow requests on behalf of a beneficiary.', name: 'Your name', email: 'Email', password: 'Password', passwordHint: 'At least 8 characters.', create: 'Create requester account', creating: 'Creating account…', created: 'Requester account created', createdText: 'Your account is ready. Registration did not sign you in. Use the sign-in button to continue to the requester workspace.', signIn: 'Sign in to requester workspace', nameError: 'Enter your name.', emailError: 'Enter a valid email address.', passwordError: 'Use at least 8 characters.', formError: 'Check the highlighted fields and try again.' },
@@ -64,7 +65,7 @@ export function ThirdPartyRequesterSignupPage() {
         <a className="auth-button" href="/login">{t.signIn}</a>
       </section> : <form onSubmit={onSubmit} noValidate>
         <h2>{t.title}</h2>
-        <FormAlert>{formError}</FormAlert>
+        <FormAlert>{tr(formError)}</FormAlert>
         <Field id="displayName" label={t.name} autoComplete="name" value={values.displayName} error={errors.displayName} onChange={value => setValue('displayName', value)} />
         <Field id="email" type="email" label={t.email} autoComplete="email" value={values.email} error={errors.email} onChange={value => setValue('email', value)} />
         <PasswordField id="password" label={t.password} hint={t.passwordHint} autoComplete="new-password" value={values.password} error={errors.password} onChange={value => setValue('password', value)} />

@@ -160,7 +160,7 @@ export function RequesterIntakePage() {
           {evidenceUpload === 'failed' && <div className="requester-error" role="alert"><p>{evidenceError}</p><button type="button" disabled={evidenceBusy} onClick={() => void uploadEvidence(receipt.id, evidence)}>{evidenceBusy ? t.loading : t.uploadAgain}</button></div>}
           <div className="requester-actions"><a className="requester-button" href="/requester/requests">{t.viewRequests}</a><button className="requester-button secondary" type="button" onClick={clearForAnother}>{t.submitAnother}</button></div>
         </section> : <form className="requester-form" onSubmit={onSubmit} noValidate>
-          {formError && <p className="requester-error" role="alert">{formError}</p>}
+          {formError && <p className="requester-error" role="alert">{tr(formError)}</p>}
           {uncertain && <div className="requester-error requester-uncertain" role="alert"><p>{t.submissionUncertain}</p><div className="requester-actions"><button type="button" disabled={busy} onClick={() => pendingSubmission.current && void submitSnapshot(pendingSubmission.current)}>{busy ? t.submitting : t.retrySame}</button><a href="/requester/requests">{t.checkRequests}</a></div></div>}
           <fieldset className="requester-fieldset"><legend>{t.detailsHeading}</legend>
             <div className="requester-form-grid">
@@ -197,7 +197,7 @@ export function RequesterIntakePage() {
             <label className="requester-check"><input type="checkbox" checked={sharingAgreed} onChange={event => setSharingAgreed(event.target.checked)} />{t.sharing}</label>
             {errors.confirmations && <p className="requester-field-error" role="alert">{errors.confirmations}</p>}
           </fieldset>
-          {notice && <p className="requester-success" role="status">{notice}</p>}
+          {notice && <p className="requester-success" role="status">{tr(notice)}</p>}
           <div className="requester-submit-row"><button className="requester-button" type="submit" disabled={busy || catalogLoading || !catalog.length}>{busy ? t.submitting : t.submit}</button></div>
         </form>}
       </>}
@@ -209,7 +209,7 @@ function Field({ id, label, value, onChange, error, hint, multiline = false, typ
   const Control = multiline ? 'textarea' : 'input';
   return <div className="requester-field"><label htmlFor={id}>{label}</label>{hint && <p id={`${id}-hint`}>{hint}</p>}
     <Control id={id} name={id} type={multiline ? undefined : type} value={value} onChange={event => onChange(event.target.value)} aria-invalid={error ? 'true' : undefined} aria-describedby={[hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined} {...props} />
-    {error && <p className="requester-field-error" id={`${id}-error`}>{error}</p>}
+    {error && <p className="requester-field-error" id={`${id}-error`}>{tr(error)}</p>}
   </div>;
 }
 

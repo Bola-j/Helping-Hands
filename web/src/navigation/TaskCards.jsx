@@ -1,5 +1,6 @@
 import './task-cards.css';
 import { workspaceFromHostname } from './workspaces';
+import { tr } from '../i18n/translate.js';
 
 const TASKS = [
   { role: 'ThirdPartyRequester', workspace: 'requester', href: '/requester/intakes/new', title: 'Request support for someone', text: 'Submit a new intake with authority and sharing confirmations.', action: 'Start an intake' },
@@ -26,9 +27,9 @@ export function TaskCards({ roles = [] }) {
     <ul className="task-cards">
       {tasks.map(task => (
         <li key={task.href}>
-          <h2>{task.title}</h2>
-          <p>{task.text}</p>
-          <a href={task.href}>{task.action}</a>
+          <h2>{tr(task.title)}</h2>
+          <p>{tr(task.text)}</p>
+          <a href={task.href}>{tr(task.action)}</a>
         </li>
       ))}
     </ul>

@@ -13,7 +13,11 @@ export function useLogin(setState, generation) {
     const current = ++generation.current;
     try {
       const user = await readUser();
-      if (generation.current === current) setState({ status: 'authenticated', user });
+      if (generation.current === current) {
+        setState({ status: 'authenticated', user });
+        return user;
+      }
+      return null;
     } catch (error) {
       if (generation.current === current) setState({ status: error instanceof ApiError && error.status === 401 ? 'anonymous' : 'unavailable' });
       throw error;

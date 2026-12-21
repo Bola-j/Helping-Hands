@@ -25,6 +25,7 @@ createdb "$database"
 created=true
 export ConnectionStrings__HelpingHands="Host=127.0.0.1;Port=${PGPORT:-5432};Database=$database;Username=postgres"
 project=src/HelpingHands.Api
+dotnet restore "$temp/previous/$project"
 "$ef" database update --project "$temp/previous/$project" --configuration Release
 psql -v ON_ERROR_STOP=1 -d "$database" -c "CREATE TABLE release_rehearsal_marker (value text NOT NULL); INSERT INTO release_rehearsal_marker VALUES ('fictional');" >/dev/null
 "$ef" database update --project "$project" --configuration Release --no-build

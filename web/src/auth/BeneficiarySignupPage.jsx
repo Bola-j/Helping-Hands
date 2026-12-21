@@ -2,17 +2,18 @@ import { AuthShell } from './AuthShell';
 import { CheckField, Field, FormAlert, PasswordField, SubmitButton } from './fields';
 import { ReferenceSlip } from './ReferenceSlip';
 import { useSignupForm } from './useSignupForm';
-import { PASSWORD_MIN, required, validEmail, validPassword } from './validation';
+import { PASSWORD_MIN, required, validEmail, validPassword, validPasswordConfirmation } from './validation';
 import { registerBeneficiary } from '../session/registerBeneficiary';
 
 import { tr, trAttribute } from '../i18n/translate.js';
-const INITIAL = { displayName: '', email: '', password: '', contactDetails: '', isFamily: false };
+const INITIAL = { displayName: '', email: '', password: '', confirmPassword: '', contactDetails: '', isFamily: false };
 
 function validate(values) {
   return {
     displayName: required(values.displayName, 'Enter your name.'),
     email: validEmail(values.email),
     password: validPassword(values.password),
+    confirmPassword: validPasswordConfirmation(values.password, values.confirmPassword),
   };
 }
 
@@ -53,6 +54,9 @@ export function BeneficiarySignupPage() {
           <PasswordField id="password" label={trAttribute("label", "Password")} autoComplete="new-password"
             hint={`At least ${PASSWORD_MIN} characters.`}
             value={values.password} error={errors.password} onChange={v => setValue('password', v)} />
+          <PasswordField id="confirmPassword" label={trAttribute("label", "Confirm password")} autoComplete="new-password"
+            required showLength={false}
+            value={values.confirmPassword} error={errors.confirmPassword} onChange={v => setValue('confirmPassword', v)} />
           <Field id="contactDetails" label={trAttribute("label", "Contact details")} optional multiline
             hint={trAttribute("hint", "A phone number or another way to reach you.")}
             value={values.contactDetails} error={errors.contactDetails} onChange={v => setValue('contactDetails', v)} />

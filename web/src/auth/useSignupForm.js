@@ -20,7 +20,12 @@ export function useSignupForm({ initial, validate, submit }) {
 
   const setValue = useCallback((name, value) => {
     setValues(current => ({ ...current, [name]: value }));
-    setErrors(current => (current[name] ? { ...current, [name]: '' } : current));
+    setErrors(current => {
+      // A mismatch message is stale once either password field changes.
+      const stale = name === 'password' ? [name, 'confirmPassword'] : [name];
+      if (!stale.some(key => current[key])) return current;
+      return { ...current, ...Object.fromEntries(stale.map(key => [key, ''])) };
+    });
   }, []);
 
   const onSubmit = useCallback(async event => {

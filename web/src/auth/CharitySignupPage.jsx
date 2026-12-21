@@ -2,12 +2,12 @@ import { AuthShell } from './AuthShell';
 import { Field, FormAlert, PasswordField, SubmitButton } from './fields';
 import { ReferenceSlip } from './ReferenceSlip';
 import { useSignupForm } from './useSignupForm';
-import { PASSWORD_MIN, required, validEmail, validPassword } from './validation';
+import { PASSWORD_MIN, required, validEmail, validPassword, validPasswordConfirmation } from './validation';
 import { registerCharity } from '../session/registerCharity';
 
 import { tr, trAttribute } from '../i18n/translate.js';
 const INITIAL = {
-  representativeDisplayName: '', email: '', password: '',
+  representativeDisplayName: '', email: '', password: '', confirmPassword: '',
   organizationName: '', contactDetails: '', registrationInformation: '',
 };
 
@@ -16,6 +16,7 @@ function validate(values) {
     representativeDisplayName: required(values.representativeDisplayName, 'Enter your name.'),
     email: validEmail(values.email),
     password: validPassword(values.password),
+    confirmPassword: validPasswordConfirmation(values.password, values.confirmPassword),
     organizationName: required(values.organizationName, 'Enter the name of your organization.'),
     contactDetails: validEmail(values.contactDetails),
   };
@@ -61,6 +62,9 @@ export function CharitySignupPage() {
           <PasswordField id="password" label={trAttribute("label", "Password")} autoComplete="new-password"
             hint={`At least ${PASSWORD_MIN} characters.`}
             value={values.password} error={errors.password} onChange={v => setValue('password', v)} />
+          <PasswordField id="confirmPassword" label={trAttribute("label", "Confirm password")} autoComplete="new-password"
+            required showLength={false}
+            value={values.confirmPassword} error={errors.confirmPassword} onChange={v => setValue('confirmPassword', v)} />
           <Field id="organizationName" label={trAttribute("label", "Organization name")} autoComplete="organization"
             value={values.organizationName} error={errors.organizationName}
             onChange={v => setValue('organizationName', v)} />

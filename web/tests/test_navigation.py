@@ -246,6 +246,8 @@ class EmailValidationTests(unittest.TestCase):
                 page.goto(self._workspace_url(host, path), wait_until='networkidle')
                 for label, value in fields:
                     page.get_by_label(label, exact=True).fill(value)
+                    if label == 'Password':
+                        page.get_by_label('Confirm password', exact=True).fill(value)
                 page.get_by_role('button', name=submit_label).click()
                 expect(page.get_by_role('heading', name=success_heading)).to_be_visible()
                 page.locator('.auth-slip').get_by_role('link', name='Sign in').click()
@@ -290,8 +292,10 @@ class EmailValidationTests(unittest.TestCase):
         try:
             page.goto(self.base + path, wait_until='networkidle')
             for label, value in setup_values:
-                locator = page.get_by_role('textbox', name=label) if label == 'Password' else page.get_by_label(label, exact=True)
+                locator = page.get_by_role('textbox', name=label, exact=True) if label == 'Password' else page.get_by_label(label, exact=True)
                 locator.fill(value)
+                if label == 'Password' and path != '/login':
+                    page.get_by_label('Confirm password', exact=True).fill(value)
 
             if path == '/register/beneficiary':
                 contact_details = page.get_by_label('Contact details')

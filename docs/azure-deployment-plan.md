@@ -24,7 +24,18 @@ First setup seeds an operator-selected coordinator. A demo-only reset clears all
 
 ## Implementation status
 
-`infra/azure/main.bicep` defines the VM and networking. The Belgium Central deployment succeeded and the VM reported running. TCP connectivity to port 22 was verified. The resource group's metadata remains in Sweden Central, while the deployed resources are in Belgium Central. Docker Engine 29.10.2 and Compose 5.8.1 were installed and the Docker service reported active. The $25 budget has notification thresholds at 60%, 80% and 100%. An initial application deployment exists, but the live site has not yet been updated to the latest merged web commit. Automated release deployment is configured in GitHub Actions and must be verified after this workflow change is merged. Email delivery, paired restore, live security checks, and three-host DNS/TLS remain open acceptance work.
+`infra/azure/main.bicep` defines the VM and networking. The Belgium Central deployment succeeded and the VM (`hh-demo-vm`, `Standard_B2als_v2`, `ubuntu-24_04-lts` `server`, 64 GiB `StandardSSD_LRS` OS disk, static `Standard` IPv4 `hh-live.belgiumcentral.cloudapp.azure.com`) reported running on 21 December 2026. The resource group's metadata remains in Sweden Central, while the deployed resources are in Belgium Central. Docker Compose runs `proxy`, `api`, `web`, `storage`, and `postgres` with named persistent volumes.
+
+At the 21 December 2026 verification:
+- `infra/azure/main.bicep` validated with Bicep CLI `v0.50.24` (`5c5b830cbb`): `az bicep build` exited `0` and `az bicep lint` exited `0` with no errors or warnings.
+- Monthly budget `hh` is `$25.00 USD` (`2026-12-01` to `2027-01-01`, resets monthly). Evaluated spend is **$5.56 USD** (budget blade); Azure for Students subscription overview shows **$5.72 USD** current cost (`hh-demo-vm`: `$4.55`, OS disk: `$0.75`, `hh-demo-ip`: `$0.54`, Networking Data Transfer Out: `0.01 / 15 GB`). Notification alerts at 60% ($15), 80% ($20), and 100% ($25) are enabled. Remaining credit balance/expiry from the Credits blade is not shown in the overview screenshot.
+- Effective NSG rules on `hh-demo-nsg` are `ssh-admin` (priority 100, TCP 22, approved admin CIDR) and `web` (priority 110, TCP 80/443, `Internet`). No leftover temporary `ssh-release-*` rule remained after deployment run `#50851946646`.
+- Live HTTPS returned `200 OK` on `/` (serving commit `bcd08d38a501be552ab509a8691a0903571751d4`), `/health` (`{"status":"ok"}`), and `/ready` (`{"status":"ready"}`).
+- External TCP checks from a Windows client returned `443: True`, `5432: False`, `8333: False`, and `9000: False`.
+- Live persistence verification restarted `postgres`, `storage`, and `api` cleanly; `/ready` returned `200`, row counts matched before and after (`UserAccount=8`, `Beneficiary=4`, `Charity=2`, `EvidenceAttachment=0`, `Migrations=14`), and the ASP.NET Data Protection key file remained present.
+- Paired encrypted backup/restore verification passed in isolated Docker containers (see [azure-recovery-and-verification-report.md](azure-recovery-and-verification-report.md)).
+- Production `/opt/helping-hands/shared/production.env` (mode `600`, `hhdeploy:hhdeploy`) is configured for **Gmail SMTP** (`smtp.gmail.com:587`, STARTTLS, App Password stored outside Git). Recreating `api` on commit `bcd08d38a501be552ab509a8691a0903571751d4` succeeded with `/ready` returning `200`. Prior Brevo settings were backed up on the VM as `production.env.bak` (mode `600`).
+- Three-host role subdomain DNS/TLS remains in #228.
 
 ## Production containers
 
@@ -55,3 +66,57 @@ The local age identity is stored at `~/.config/age/helping-hands.txt`. Keep a se
 Merge reviewed changes to `main` and wait for the Release workflow to succeed. The automatic deployment should then build the matching images, create and retain the encrypted pre-deployment backup, run migrations, start the stack and check API readiness. If deployment fails after backup creation, download the encrypted artifact from that workflow run and retain it with the private age identity. The manually dispatched path still asks for an explicit backup reference and confirmation.
 
 If migration or readiness fails, inspect the deployment before restarting the API. Restore the paired backup when required. Verify public HTTPS and actual Brevo inbox delivery after deployment. Coordinator seeding remains a separate implementation task.
+
+## Operator runbook: access, secrets, rotation, and teardown
+
+### Secret inventory and custody (names only)
+
+| Secret / variable | Where stored | Purpose | Owner |
+| --- | --- | --- | --- |
+| `POSTGRES_PASSWORD` | VM `/opt/helping-hands/shared/production.env` (mode `600`, `hhdeploy:hhdeploy`) | PostgreSQL database credential | Repository / Azure operator |
+| `S3_ACCESS_KEY`, `S3_SECRET_KEY` | VM `/opt/helping-hands/shared/production.env` (mode `600`) | SeaweedFS private S3 API credentials | Repository / Azure operator |
+| `SMTP_USER`, `SMTP_PASSWORD` | VM `/opt/helping-hands/shared/production.env` (mode `600`) | Authenticated SMTP relay key (Brevo Free, port 587 STARTTLS) | Repository / Azure operator |
+| `DEPLOY_SSH_PRIVATE_KEY` | GitHub Actions repository secret | Automated deployment SSH key for `hhdeploy` | Repository / Azure operator |
+| `DEPLOY_SSH_KNOWN_HOSTS` | GitHub Actions repository secret | Pinned VM SSH host public key retrieved via Azure | Repository / Azure operator |
+| `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` | GitHub Actions repository variables | Federated OIDC login for `hh-release-identity` (Network Contributor on `hh-demo-nsg`) | Repository / Azure operator |
+| `AGE_BACKUP_RECIPIENT` | GitHub Actions repository variable | Public `age` recipient for encrypting pre-deployment backups | Repository / Azure operator |
+| Private `age` identity | Operator machine (`~/.config/age/helping-hands.txt`) and offline recovery copy | Required to decrypt backup artifacts; never stored in Git or GitHub | Repository / Azure operator |
+| Operator SSH key | Operator machine (`.local/hh-operator-ed25519`, Git-ignored) | Admin SSH access for `hhadmin` from `ssh-admin` CIDR | Repository / Azure operator |
+
+No secrets are committed to Git (`.gitignore` excludes `.env`, `*.env`, `.env.*`, `.local/`, `/demo-credentials.txt`, with only `infra/docker/production.env.example` tracked) or baked into application images.
+
+### Credential rotation
+
+Rotate any compromised or expired credential immediately; perform routine rotation before reuse outside the demo window:
+
+1. **PostgreSQL password (`POSTGRES_PASSWORD`)**: Take a paired encrypted backup first. Update the role password in PostgreSQL (`ALTER USER helping_hands WITH PASSWORD '...'`), update `POSTGRES_PASSWORD` in `/opt/helping-hands/shared/production.env`, recreate `api` (and verify `migrate` config) with `docker compose up -d api`, and confirm `/ready` returns `200`.
+2. **SeaweedFS credentials (`S3_ACCESS_KEY`, `S3_SECRET_KEY`)**: Take a paired encrypted backup first. Update both keys (alphanumeric only) in `/opt/helping-hands/shared/production.env`, recreate `storage`, `storage-init`, and `api`, and confirm bucket access and `/ready`.
+3. **SMTP credentials (`SMTP_USER`, `SMTP_PASSWORD`)**: Generate a new SMTP key in Brevo (or revoke/recreate the Gmail App Password if switching to `smtp.gmail.com`), update `/opt/helping-hands/shared/production.env`, recreate `api`, send an authorized test email to a real inbox, then revoke the old key.
+4. **Deployment SSH key (`DEPLOY_SSH_PRIVATE_KEY`)**: Generate a new Ed25519 key pair, install the public key in `~hhdeploy/.ssh/authorized_keys`, update the GitHub secret, verify the next deployment succeeds, and remove the old public key.
+5. **VM SSH host key (`DEPLOY_SSH_KNOWN_HOSTS`)**: If the VM is rebuilt or host keys rotate, fetch the new key via `az vm run-command invoke` (not blind trust-on-first-use) and update the GitHub secret.
+6. **`age` recovery key**: Generate a new key pair, update `AGE_BACKUP_RECIPIENT`, retain the old private identity offline until all 90-day artifacts encrypted to it expire, and confirm a fresh backup decrypts with the new identity.
+
+### Recovery procedure
+
+1. Identify the target GitHub Actions `Deploy verified release` run and download `production-backup-<sha>.age`.
+2. Verify the archive checksum and decrypt on a trusted operator machine with `age -d -i ~/.config/age/helping-hands.txt -o restore.tar <file>.age`.
+3. Extract `postgres.dump` and `seaweed.tar`.
+4. Restore into **isolated** disposable PostgreSQL 17 and SeaweedFS 3.90 containers on an internal Docker network (never overwrite production directly during verification).
+5. Run `pg_restore -U helping_hands -d helping_hands --no-owner postgres.dump`, verify table row counts and `__EFMigrationsHistory`, restore `seaweed.tar` to a fresh volume, start SeaweedFS with matching credentials, and verify referenced evidence objects exist and match checksums.
+6. Only for an approved production recovery: stop `api` and `storage`, back up the current state, restore both `postgres.dump` and `seaweed.tar` into the production volumes together, start `storage`, `postgres`, and `api`, and verify `/ready`.
+
+### Email constraints (demo environment)
+
+- Production is configured for **Gmail SMTP** (`smtp.gmail.com:587`, STARTTLS, App Password).
+- Gmail sending limits, account security controls, and spam filtering apply. SMTP acceptance alone does not prove inbox delivery.
+- Only fictional data may be used in the demo environment.
+
+### Teardown and cost control (planned date: 1 January 2027)
+
+Billable Azure resources in `hh-demo-rg`: Linux VM (`hh-demo-vm`), 64 GiB Standard SSD OS disk, Standard static public IPv4 (`hh-demo-ip`), and outbound network traffic/disk operations. Deallocating the VM stops compute charges but **does not stop disk or static IP charges**.
+
+1. Take a final paired encrypted backup via `./scripts/backup-production.ps1` (or trigger a final backup workflow run), download it offline, and verify decryption and isolated restore.
+2. Confirm with the project owner that no demo data or logs remain needed.
+3. Delete the demo resource group: `az group delete --name hh-demo-rg --yes --no-wait` (removes VM, OS disk, NIC, VNet, NSG, public IP, and managed identity together).
+4. Verify deletion completed (`az group show --name hh-demo-rg` returns not found) and review **Cost Management → Cost analysis** and **Subscription → Credits** to confirm no residual billable resources remain.
+5. Revoke any unused deployment credentials (GitHub secrets/OIDC federated credentials, Brevo SMTP key) if the deployment is retired permanently.

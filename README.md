@@ -59,6 +59,30 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 The demo opens the Mailpit inbox at `http://localhost:8025` without a separate browser login. Mailpit remains bound to localhost, and SMTP still requires the configured credentials. Other Compose startup commands retain Mailpit's normal UI authentication.
 
+### Send real email through Gmail
+
+Local development uses Mailpit by default. To send real messages through a Gmail account, enable 2-Step Verification on that Google account and create an App Password if Google offers that option. Google AI Pro does not provide SMTP credentials. Keep the App Password only in the ignored local `.env` file or deployment secret store.
+
+Create `.local/gmail-smtp.env` with the SMTP settings below. The `.local` directory is ignored by Git, so this file stays on your machine. Put your full Gmail address in both address fields and the App Password in the password field. Never commit or share this file.
+
+```dotenv
+Smtp__Host=smtp.gmail.com
+Smtp__Port=587
+Smtp__Username=your-address@gmail.com
+Smtp__Password=your-google-app-password
+Smtp__FromAddress=your-address@gmail.com
+Smtp__UseSsl=true
+```
+
+Then start Compose with the Gmail override:
+
+```powershell
+$env:COMPOSE_FILE = 'compose.yaml;compose.gmail.yaml'
+docker compose up -d --build api
+```
+
+The override configures `smtp.gmail.com` on port `587` with TLS and uses the Gmail account as the sender. Send a test to an inbox you can check. Gmail may block SMTP access or limit sending, and relay acceptance alone does not confirm inbox delivery. Unset `COMPOSE_FILE` after the test to return to the normal Mailpit setup.
+
 After PostgreSQL is running and migrations are applied, `scripts/seed-demo-coordinator.ps1` seeds the local Development demo coordinator. The login email is **`coordinator@example.test`**. If `DemoSeed__CoordinatorPassword` is set in `.env`, the script uses that value; otherwise it generates a password and saves it to the ignored local file `.local/demo-coordinator-credentials.txt`. Read that file locally to sign in at `https://localhost:8444/login`. The script also seeds the demo Administrator required by the existing seed routine, using configured `DemoSeed__AdminEmail` and `DemoSeed__AdminPassword` when provided or local defaults when absent. It never prints the Administrator password. Existing accounts are not promoted or have their password changed; if the configured demo email already belongs to a different role, seeding fails safely. Keep the generated credentials local and use fictional data only.
 
 For an isolated second stack, use a distinct Compose project name and set unique loopback `WEB_HOST_PORT`, `API_HOST_PORT`, `POSTGRES_HOST_PORT`, and `S3_API_HOST_PORT` values in its separate environment file. Set `DEV_HTTPS_DIR` to that stack's certificate directory, containing `dev.pfx`, `dev.crt` and `dev.key` exported from the same certificate. Update the host-side `ConnectionStrings__HelpingHands` and `EvidenceStorage__ServiceUrl` to match those host ports, and keep the host connection username aligned with `POSTGRES_USER`; containers continue to use internal service names and ports. A project name isolates Compose-managed volumes but does not by itself prevent host-port collisions. Keep existing volumes intact.

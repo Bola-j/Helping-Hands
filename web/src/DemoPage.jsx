@@ -3,7 +3,7 @@ import { useBeneficiaryDemo } from './session/useBeneficiaryDemo';
 import { BrandLink } from './BrandLink.jsx';
 import { LanguageControl } from './i18n/LanguageControl.jsx';
 
-import { PASSWORD_MIN, validPassword, validPasswordConfirmation } from './auth/validation.js';
+import { PASSWORD_HINT, validPassword, validPasswordConfirmation } from './auth/validation.js';
 import { tr, trAttribute } from './i18n/translate.js';
 export function DemoPage() {
   const demo = useBeneficiaryDemo();
@@ -76,7 +76,7 @@ export function DemoPage() {
             <label>{tr("Password")}<input type="password" value={password} onChange={e => { setPassword(e.target.value); setPasswordError(''); setConfirmError(''); }} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} aria-invalid={mode === 'register' && passwordError ? 'true' : undefined} aria-describedby={mode === 'register' ? 'demo-password-hint' : undefined} required /></label>
             {mode === 'register' && (
               <>
-                <small id="demo-password-hint">{tr(`At least ${PASSWORD_MIN} characters.`)}</small>
+                <small id="demo-password-hint">{tr(PASSWORD_HINT)}</small>
                 {passwordError && <p role="alert" className="demo-error">{tr(passwordError)}</p>}
                 <label>{tr("Confirm password")}<input type="password" value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setConfirmError(''); }} autoComplete="new-password" aria-invalid={confirmError ? 'true' : undefined} aria-describedby={confirmError ? 'demo-confirm-error' : undefined} required /></label>
                 {confirmError && <p id="demo-confirm-error" role="alert" className="demo-error">{tr(confirmError)}</p>}

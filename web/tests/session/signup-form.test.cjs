@@ -60,7 +60,7 @@ test('server weak-password validation is attached to the password field', async 
   await React.act(async () => mounted.form.onSubmit(submitEvent()));
 
   assert.equal(mounted.form.errors.password, 'Password is too weak.');
-  assert.equal(mounted.form.formError, 'Check the fields below and try again.');
+  assert.equal(mounted.form.formError, 'Password is too weak.');
   assert.equal(mounted.form.result, null);
   await React.act(async () => mounted.view.unmount());
 });
@@ -76,7 +76,8 @@ test('Identity signup errors are shown on their matching fields', async () => {
   await enterValidValues(mounted.form);
   await React.act(async () => mounted.form.onSubmit(submitEvent()));
 
-  assert.equal(mounted.form.errors.password, 'Password is too short.');
+  assert.equal(mounted.form.errors.password, 'Use at least 12 characters.');
+  assert.equal(mounted.form.formError, 'Use at least 12 characters.');
   assert.equal(mounted.form.errors.email, 'Email is already registered.');
   await React.act(async () => mounted.view.unmount());
 });

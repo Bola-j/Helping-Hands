@@ -7,6 +7,7 @@ import './workspace-experience.css';
 import { tr, trAttribute } from '../i18n/translate.js';
 import { BrandLink } from '../BrandLink.jsx';
 import { LanguageControl } from '../i18n/LanguageControl.jsx';
+
 const ENTRY_COPY = {
   requester: {
     heading: 'Get support from approved charities',
@@ -25,8 +26,34 @@ const ENTRY_COPY = {
   },
 };
 
+function profileStorageKey(email) {
+  return `hh_profile_override_${String(email ?? '').toLowerCase()}`;
+}
+
+function readStoredProfile(user) {
+  try {
+    const raw = window.localStorage.getItem(profileStorageKey(user.email));
+    if (!raw) return { displayName: user.displayName ?? '', phone: '' };
+    const parsed = JSON.parse(raw);
+    return {
+      displayName: typeof parsed.displayName === 'string' && parsed.displayName.trim() ? parsed.displayName : user.displayName ?? '',
+      phone: typeof parsed.phone === 'string' ? parsed.phone : '',
+    };
+  } catch {
+    return { displayName: user.displayName ?? '', phone: '' };
+  }
+}
+
+function writeStoredProfile(email, profile) {
+  try {
+    window.localStorage.setItem(profileStorageKey(email), JSON.stringify(profile));
+  } catch {
+    return;
+  }
+}
+
 function WorkspaceLink({ workspace, path = '', children, className }) {
-  return <a className={className} href={`${workspaceHostUrl(workspace)}${path}`}>{children}</a>;
+  return <a className={className} href={`${workspaceHostUrl(workspace) ?? ''}${path}`}>{children}</a>;
 }
 
 function WorkspaceEntryHeader() {
@@ -38,6 +65,99 @@ function WorkspaceEntryHeader() {
       <LanguageControl />
     </nav>
   </header>;
+}
+
+function AccountProfileCard({ user, profile, onProfileSaved }) {
+  const [editing, setEditing] = useState(false);
+  const [displayName, setDisplayName] = useState(profile.displayName);
+  const [phone, setPhone] = useState(profile.phone);
+  const [error, setError] = useState('');
+  const [savedMessage, setSavedMessage] = useState('');
+
+  function startEditing() {
+    setDisplayName(profile.displayName);
+    setPhone(profile.phone);
+    setError('');
+    setSavedMessage('');
+    setEditing(true);
+  }
+
+  function cancelEditing() {
+    setDisplayName(profile.displayName);
+    setPhone(profile.phone);
+    setError('');
+    setEditing(false);
+  }
+
+  function handleSave(event) {
+    event.preventDefault();
+    const trimmedName = displayName.trim();
+    const trimmedPhone = phone.trim();
+    if (!trimmedName) {
+      setError(tr('Display name is required.'));
+      return;
+    }
+    if (trimmedPhone && !/^[+\d\s()-]{6,20}$/.test(trimmedPhone)) {
+      setError(tr('Please enter a valid contact number.'));
+      return;
+    }
+    const nextProfile = { displayName: trimmedName, phone: trimmedPhone };
+    writeStoredProfile(user.email, nextProfile);
+    onProfileSaved(nextProfile);
+    setError('');
+    setEditing(false);
+    setSavedMessage(tr('Profile updated.'));
+  }
+
+  return (
+    <article className="workspace-entry-panel">
+      <div className="account-card-header">
+        <h2>{tr("Account")}</h2>
+        {!editing && (
+          <button type="button" className="workspace-entry-button secondary account-edit-trigger" onClick={startEditing}>
+            {tr("Edit profile")}
+          </button>
+        )}
+      </div>
+      {savedMessage && <p role="status" className="account-save-status">{savedMessage}</p>}
+      {!editing ? (
+        <>
+          <p><strong>{profile.displayName}</strong></p>
+          <p>{user.email}</p>
+          {profile.phone && <p>{tr("Phone:")} {profile.phone}</p>}
+          <p>{tr("Role:")} {user.roles.map(tr).join('، ')}</p>
+          <a href="/login">{tr("Account and sign out")}</a>
+        </>
+      ) : (
+        <form className="account-edit-form" onSubmit={handleSave} noValidate>
+          <label className="account-edit-field">
+            <span>{tr("Display name")}</span>
+            <input
+              type="text"
+              value={displayName}
+              onChange={event => setDisplayName(event.target.value)}
+              placeholder={trAttribute("placeholder", "Enter your name")}
+              required
+            />
+          </label>
+          <label className="account-edit-field">
+            <span>{tr("Phone number (optional)")}</span>
+            <input
+              type="tel"
+              value={phone}
+              onChange={event => setPhone(event.target.value)}
+              placeholder={trAttribute("placeholder", "e.g. +20 100 000 0000")}
+            />
+          </label>
+          {error && <p role="alert" className="account-edit-error">{error}</p>}
+          <div className="workspace-entry-actions">
+            <button type="submit" className="workspace-entry-button">{tr("Save changes")}</button>
+            <button type="button" className="workspace-entry-button secondary" onClick={cancelEditing}>{tr("Cancel")}</button>
+          </div>
+        </form>
+      )}
+    </article>
+  );
 }
 
 export function WrongWorkspace({ expected, current, roles = [], path = '/' }) {
@@ -115,6 +235,7 @@ export function ThirdPartyRequesterGate({ children }) {
 
 export function WorkspaceEntryPage({ workspace }) {
   const { state, refresh } = useSession();
+  const [profileOverride, setProfileOverride] = useState(null);
   const copy = ENTRY_COPY[workspace];
   const config = WORKSPACES[workspace];
   if (state.status === 'loading') return <main className="workspace-entry"><WorkspaceEntryHeader /><p className="workspace-entry-status" role="status">{tr("Checking your session…")}</p></main>;
@@ -123,14 +244,19 @@ export function WorkspaceEntryPage({ workspace }) {
   );
   if (state.status === 'authenticated') {
     if (!hasWorkspaceRole(workspace, state.user.roles)) return <WrongWorkspace current={workspace} roles={state.user.roles} />;
+    const activeProfile = profileOverride ?? readStoredProfile(state.user);
     return (
       <main className="workspace-entry-home">
         <WorkspaceTopbar />
         <section className="workspace-entry-content">
           <p className="workspace-entry-eyebrow">{tr(config.label)} {tr("workspace")}</p>
-          <h1>{tr("Welcome,")} {state.user.displayName}</h1>
+          <h1>{tr("Welcome,")} {activeProfile.displayName}</h1>
           <p>{tr("Choose a service from the navigation to continue.")}</p>
-          <article className="workspace-entry-panel"><h2>{tr("Account")}</h2><p><strong>{state.user.displayName}</strong></p><p>{state.user.email}</p><p>{tr("Role:")} {state.user.roles.map(tr).join('، ')}</p><a href="/login">{tr("Account and sign out")}</a></article>
+          <AccountProfileCard
+            user={state.user}
+            profile={activeProfile}
+            onProfileSaved={setProfileOverride}
+          />
         </section>
       </main>
     );

@@ -1,10 +1,19 @@
 # Helping Hands
 
-[Live application](https://hh-live.belgiumcentral.cloudapp.azure.com) · [Phase 2 delivery plan](docs/phase2-delivery-plan.md)
+[Live application](https://hh-live.belgiumcentral.cloudapp.azure.com) · [Phase 2 delivery plan](docs/phase2-delivery-plan.md) · [SRS](docs/SRS.md) · [Agile tracking](docs/agile/scrum-meetings/)
 
 Helping Hands is a proposed platform that helps people request assistance and lets platform coordinators refer requests to approved charities or individual donors and contributors. It records who handles each referral, its progress, and evidence of reported delivery and receipt.
 
 The platform does not collect or hold money or goods, operate a warehouse, manage inventory or charity accounting, or take a share of contributions. The charity or contributor delivers assistance outside the platform.
+
+| Item | Details |
+| :--- | :--- |
+| **Live Deployment** | [https://hh-live.belgiumcentral.cloudapp.azure.com](https://hh-live.belgiumcentral.cloudapp.azure.com) *(fictional demo data only)* |
+| **Repository** | `Bola-j/Helping-Hands` |
+| **Current Phase** | Phase 1 completed baseline · Phase 2 in delivery/finalization (see [Phase 2 delivery status](#phase-2-delivery-status)) |
+| **Core Stack** | ASP.NET Core (`.NET 10`), PostgreSQL, SeaweedFS (S3-compatible), React (JavaScript / Vite), Flutter, Docker Compose, GitHub Actions, Azure |
+| **Primary Roles** | Beneficiary, Third-Party Requester, Charity Representative (`RecipientRepresentative`), Individual Contributor, Coordinator / Administrator |
+| **Documentation** | [`BRD`](docs/BRD.md) · [`PRD`](docs/PRD.md) · [`SRS`](docs/SRS.md) · [`Milestones`](docs/agile/milestones.md) · [`Scrum Summaries`](docs/agile/scrum-meetings/) |
 
 ## How it works
 
@@ -15,11 +24,31 @@ The platform does not collect or hold money or goods, operate a warehouse, manag
 
 Individual contributors register and need coordinator approval before referral. Recipients provide an outcome description and attachment(s) addressing delivery and receipt; a coordinator reviews them before marking a referral complete. Access is limited by role and involvement. Evidence and review are not a guarantee of independently verified delivery.
 
+### Phase 2 workflow additions
+
+- **Third-party requester workflow:** The backend API workflow is implemented (`[P2-API-01]`, `#217`); the corresponding web workflow (`[P2-WEB-04]`, `#218`) remains open.
+- **Redesigned role surfaces:** The React web client has been redesigned across admin, charity, and requester surfaces (`[P2-WEB-02]`, `#209`; `[P2-WEB-03]`, `#210`), replacing the legacy Expo prototype.
+- **Self-service beneficiary & workspace UX:** Search and status filtering on **My request progress** (`[P2-01]`, `#246`), inline profile editing on **Account** (`[P2-02]`, `#247`), an in-app header **Notification Center** (`[P2-03]`, `#248`), and supporting document/photo uploads in the **Request support** form (`[P2-04]`, `#249`).
+- **Account onboarding & email:** Welcome email sent on account creation (`#229`), complete password requirements and confirmation field during registration (`#242`, `#255`), and optional Gmail SMTP relay override for local testing (PR `#251`).
+
 ## First version
 
 The full first-version scope covers charity and contributor approvals, request submission and review, splitting and referrals, evidence, progress tracking, and role-appropriate access using fictional people and sample data. The Phase 1 target includes beneficiary self-intake, mixed needs, split referrals, charity capacity, reminders, evidence review and explicit closure. Contributor approval, third-party intake and release/reassignment remain later scope. Real donations, payment processing, subscription billing, detailed service delivery management, and live operations are outside the demonstration.
 
 The potential service model may be supported by subscriptions, grants, or sponsorships; adoption and funding require validation. A real launch also requires partner input and appropriate local review.
+
+## Architecture & tech stack
+
+| Layer | Technology / Component | Role & Notes |
+| :--- | :--- | :--- |
+| **Backend API** | ASP.NET Core (`.NET 10`), EF Core (`dotnet-ef`) | REST API (`/api/v1`), code-first PostgreSQL migrations, cookie authentication with antiforgery (`X-CSRF-TOKEN`), fixed-window auth rate limiting (`20/min` default) |
+| **Database** | PostgreSQL | Relational storage for accounts, profiles, charities, published service standards/versions, multi-need requests, referrals, evidence metadata, and decisions |
+| **Object Storage** | SeaweedFS (S3-compatible, private) | Stores private application/evidence uploads; reconciled on startup and every 60 minutes (removes staged/unreferenced objects older than 24 hours) |
+| **Email** | Mailpit (default local) / Gmail SMTP override | Local inbox inspection at `http://localhost:8025`; optional `compose.gmail.yaml` override (`smtp.gmail.com:587`, TLS) |
+| **Web Client** | React (JavaScript, Vite, CSS custom properties) | Role-based browser client (not a PWA), bilingual English/Arabic (`LTR`/`RTL`), session provider in `web/src/session`, served behind an HTTPS reverse proxy |
+| **Mobile Client** | Flutter | Cross-platform native client focused on beneficiary workflows, Arabic RTL/accessibility review, and approved brand identity |
+| **CI/CD & Testing** | GitHub Actions, xUnit/.NET tests, Playwright (Chromium) | `.github/workflows/web-ci.yml` and API CI workflow guarding protected `main`; unit/HTTP, PostgreSQL integration, S3 evidence, session, browser, and proxy integration suites |
+| **Deployment** | Docker Compose (local) · Azure (live demo) | Automated pre-deployment backups (`#239`); live demo at `https://hh-live.belgiumcentral.cloudapp.azure.com` |
 
 ## Project team
 
@@ -35,15 +64,84 @@ These are areas of responsibility; the team collaborates on planning, integratio
 - [Business Requirements Document](docs/BRD.md)
 - [Product Requirements Document](docs/PRD.md)
 - [Software Requirements Specification](docs/SRS.md)
+- [Phase 2 delivery plan](docs/phase2-delivery-plan.md)
+- [Project milestones (Phase 1 & Phase 2)](docs/agile/milestones.md)
+- [Agile tracking — Scrum meeting summaries & milestones](docs/agile/scrum-meetings/)
 - [System models](docs/models.md), [Phase 1 database design proposal](docs/database-design.md), and [architecture and compatibility](docs/architecture.md)
 - [API v1 plan](docs/api-v1-plan.md), [API demo Scrum roadmap](docs/api-demo-scrum-roadmap.md), [API demo walkthrough](docs/api-demo-walkthrough.md), and [full-app Scrum roadmap](docs/scrum-roadmap.md)
 - [Backend delivery breakdown](docs/phase1-backend-delivery-breakdown.md) and [first foundation milestone](docs/phase1-foundation-milestone.md).
 - [Local service restart and recovery verification](docs/local-service-recovery-verification.md) records the isolated P1-56 exercise and its limits.
 - [Full idea and business model — original reference](docs/references/helping-hands-full-idea.md). The current BRD supersedes its inventory, financial management, and direct service-coordination model.
 
+## Phase 2 delivery status
+
+Tracking below reflects the current GitHub issue backlog (`Bola-j/Helping-Hands`: **101 closed**, **6 open**, **3 active**).
+
+### Completed — Phase 2 milestones & entry gate (`M0` / `M1`)
+
+| Issue / PR | Milestone / Workstream | Summary |
+| :--- | :--- | :--- |
+| `#209` (`[P2-WEB-02]`) | `M0` · Web / Design | Redesigned the React website UI/UX before Phase 2 (`phase-2-gate`). |
+| `#210` (`[P2-WEB-03]`) | `M1` · Web | Implemented the redesigned admin, charity, and requester web surfaces. |
+| `#217` (`[P2-API-01]`) | `M1` · API | Added third-party requester API workflow. |
+| `#158` (`[P2-MOB-07]`) | `M1` · Mobile (Flutter) | Reviewed mobile accessibility and Arabic RTL. |
+| `#159` (`[P2-MOB-08]`) | `M1` · Mobile (Flutter) | Traced mobile requirements and system models. |
+| `#211` (`[P2-MOB-09]`) | `M1` · Mobile (Flutter) | Applied the approved brand identity across Flutter. |
+
+### Completed — Phase 2 web features (`@ZiadWaleed5`)
+
+| Issue / PR | Feature | Technical Details |
+| :--- | :--- | :--- |
+| `#246` / PR `#250` (`[P2-01]`) | Search & status filtering | Added search and status filtering to the **My request progress** page. |
+| `#247` / PR `#252` (`[P2-02]`) | Editable profile details | Added inline editing and saving of account details on the **Account** page, persisted per user email. |
+| `#248` (`[P2-03]`) | In-app Notification Center | Added header bell icon (`NotificationCenter.jsx`) with unread badge (`9+` cap), dropdown list, mark-as-read / mark-all-as-read, empty state, navigation to request progress, and per-email `localStorage` persistence. |
+| `#249` (`[P2-04]`) | Supporting documents & photo upload | Added drag-and-drop and file-picker uploader (`EvidenceUploader.jsx`) to the **Request support** form supporting `JPG`, `PNG`, and `PDF` (up to `5 MB` per file, max `5` files), with client-side validation, previews, item removal before submission, and request-linked metadata. |
+
+### Completed — Phase 2 auth, email & infrastructure
+
+| Issue / PR | Workstream | Summary |
+| :--- | :--- | :--- |
+| `#239` (`[P2-DEP-09]`) | Infra / Deployment | Run automated pre-deployment backups as the deploy account. |
+| `#229` | API / Email | Send a welcome email on account creation. |
+| PR `#251` | API / Local Email | Added Gmail SMTP local override (`compose.gmail.yaml`). |
+| `#242` | Auth / Web | Fixed registration password length guidance and added confirmation field. |
+| `#255` | Auth / Web | Show complete password requirements during signup. |
+| `#243` | Web / Routing | Fixed requester workspace redirect to unreachable host. |
+
+### Open / Active / Blocked — Remaining Phase 2 items
+
+| Issue | Milestone / Status | Workstream | Summary |
+| :--- | :--- | :--- | :--- |
+| `#218` (`[P2-WEB-04]`) | `M1` · Open | Web | Add third-party requester web workflow. |
+| `#227` (`[P2-DEP-07]`) | `M2` · Open (Active) | Infra / Deployment | Provision Azure VM deployment infrastructure. |
+| `#51` (`[P2-DEP-03]`) | `M2` · Open (Active, Blocked) | Infra / Deployment | Automate live API deployment. |
+| `#62` (`[P2-DEP-05]`) | `M2` · Open (Blocked) | Infra / Deployment | Automate live web deployment. |
+| `#63` (`[P2-DEP-06]`) | `M2` · Open (Blocked) | Shared | Verify the deployed end-to-end release. |
+| `#228` (`[P2-DEP-08]`) | `M2` · Open (Active, Blocked) | Shared | Verify the redesigned three-host release. |
+
+### Completed — Late Phase 1 stabilization & evidence fixes
+
+- `#205` — Refined Phase 1 demo, workflow fixes, and evidence (API, Web, Mobile).
+- `#203` — Surfaced server-side signup validation errors (Web).
+- `#201` — Avoided apt dependency install for Playwright CI (Web).
+- `#192` / `#193` — Validated charity organization contact email (Web & API).
+
 ## API demo (work in progress)
 
 The .NET 10 API and React website support the Phase 1 fictional-data workflows documented in the [API demo roadmap](docs/api-demo-scrum-roadmap.md). The beneficiary-only Flutter app covers account access, single-need request submission and the beneficiary's own list; mobile multi-need intake, progress details, and third-party requester and charity workflows remain outside Phase 1. The owner reports full manual and automated validation of the app, including the previously listed Phase 1 browser/API, Flutter, recovery and deployment acceptance scenarios. See the [Phase 1 evidence record](docs/phase1-web-test-record-2026-12-01.md) and [implementation checklist](docs/phase1-implementation-checklist.md) for the dated evidence and completion note. Use fictional records only; do not use this build for real operations.
+
+### Local ports & endpoints quick reference
+
+| Service / Endpoint | Local Address | Purpose |
+| :--- | :--- | :--- |
+| Web app (container HTTPS proxy) | `https://localhost:8444` | Full web UI with `/api/v1` proxy to API |
+| Web app (Vite dev server) | `http://localhost:8081` | Frontend-only dev server (no API proxy) |
+| API liveness / readiness | `https://localhost:8443/health` · `/ready` | Health check and PostgreSQL readiness |
+| OpenAPI spec (Development) | `https://localhost:8443/openapi/v1.json` | API schema explorer |
+| API direct on host (`run-api.ps1`) | `https://localhost:5087` | Non-containerized host run |
+| Mailpit inbox (demo startup) | `http://localhost:8025` | Local email catcher UI |
+| PostgreSQL (loopback) | `localhost:55432` | Local database host port |
+| SeaweedFS S3 API (loopback) | `localhost:9000` | Private local object storage |
 
 For local development, install the .NET 10 SDK, a compatible `dotnet-ef` tool and Docker with its engine running. Copy `.env.example` to `.env` and choose local credentials. PostgreSQL and the S3-compatible SeaweedFS service bind to loopback ports 55432 and 9000; make sure they are available. Set matching S3 access and secret keys using ASCII letters and digits only. Add `DEV_CERT_PASSWORD` in `.env`. Demo account seeding uses separate credentials as described below; passwords must satisfy ASP.NET Identity password policy.
 
@@ -58,6 +156,30 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 `run-local-demo.ps1` is the one-command startup path for PowerShell 5.1. It validates/re-exports the certificate, starts PostgreSQL/Mailpit/private storage, waits for bucket setup, applies migrations, seeds the coordinator, builds/starts API and web, and waits for health/readiness. It stops at the first error and preserves existing Docker volumes. On completion, it prints the fictional coordinator email and generated password; the password is also stored in ignored `.local/demo-coordinator-credentials.txt`.
 
 The demo opens the Mailpit inbox at `http://localhost:8025` without a separate browser login. Mailpit remains bound to localhost, and SMTP still requires the configured credentials. Other Compose startup commands retain Mailpit's normal UI authentication.
+
+### Send real email through Gmail
+
+Local development uses Mailpit by default. To send real messages through a Gmail account, enable 2-Step Verification on that Google account and create an App Password if Google offers that option. Google AI Pro does not provide SMTP credentials. Keep the App Password only in the ignored local `.env` file or deployment secret store.
+
+Create `.local/gmail-smtp.env` with the SMTP settings below. The `.local` directory is ignored by Git, so this file stays on your machine. Put your full Gmail address in both address fields and the App Password in the password field. Never commit or share this file.
+
+```dotenv
+Smtp__Host=smtp.gmail.com
+Smtp__Port=587
+Smtp__Username=your-address@gmail.com
+Smtp__Password=your-google-app-password
+Smtp__FromAddress=your-address@gmail.com
+Smtp__UseSsl=true
+```
+
+Then start Compose with the Gmail override:
+
+```powershell
+$env:COMPOSE_FILE = 'compose.yaml;compose.gmail.yaml'
+docker compose up -d --build api
+```
+
+The override configures `smtp.gmail.com` on port `587` with TLS and uses the Gmail account as the sender. Send a test to an inbox you can check. Gmail may block SMTP access or limit sending, and relay acceptance alone does not confirm inbox delivery. Unset `COMPOSE_FILE` after the test to return to the normal Mailpit setup.
 
 After PostgreSQL is running and migrations are applied, `scripts/seed-demo-coordinator.ps1` seeds the local Development demo coordinator. The login email is **`coordinator@example.test`**. If `DemoSeed__CoordinatorPassword` is set in `.env`, the script uses that value; otherwise it generates a password and saves it to the ignored local file `.local/demo-coordinator-credentials.txt`. Read that file locally to sign in at `https://localhost:8444/login`. The script also seeds the demo Administrator required by the existing seed routine, using configured `DemoSeed__AdminEmail` and `DemoSeed__AdminPassword` when provided or local defaults when absent. It never prints the Administrator password. Existing accounts are not promoted or have their password changed; if the configured demo email already belongs to a different role, seeding fails safely. Keep the generated credentials local and use fictional data only.
 
@@ -109,6 +231,32 @@ For browser tests, install the Python dependencies with `python -m pip install -
 
 To test the containerized proxy, install Docker and OpenSSL and start the Docker engine. From the repository root, run `python -m unittest discover -s web/tests -p test_proxy_integration.py`. The tests build the web image and use an isolated HTTPS fixture, temporary certificates and uniquely named Docker resources; they do not test the real API or database.
 
+### Phase 2 web enhancements
+
+Building on the redesigned React surfaces (`#209`, `#210`), Phase 2 adds:
+
+- **Search & status filtering (`[P2-01]`, `#246` / PR `#250`):** Filter and search requests directly inside **My request progress**.
+- **Editable profile details (`[P2-02]`, `#247` / PR `#252`):** Update and persist user account details inline inside the **Account** card.
+- **In-app Notification Center (`[P2-03]`, `#248`):** Header bell (`NotificationCenter.jsx`) with unread count badge (`9+` cap), dropdown updates, **Mark all as read**, empty state, navigation to request progress, and per-email `localStorage` persistence.
+- **Evidence & document uploader (`[P2-04]`, `#249`):** Drag-and-drop and file-picker uploader (`EvidenceUploader.jsx`) supporting `JPG`, `PNG`, and `PDF` (max `5 MB` per file, up to `5` files), client-side validation, previews, item removal before submission, and metadata tied to the request reference.
+- **Signup & routing fixes:** Password length guidance and confirmation field (`#242`), complete password requirements displayed during signup (`#255`), and requester workspace redirect fix (`#243`).
+- **Pending:** Third-party requester web workflow (`[P2-WEB-04]`, `#218`).
+
+## Mobile application (Flutter)
+
+The native cross-platform client is built with Flutter (beneficiary-focused scope; charity capacity and referral/outcome workflows remain on the web client):
+
+- **Phase 1 completed (`#153`–`#157`):**
+  - `[P1-MOB-05]` Beneficiary sign-in and session handling (`#153`).
+  - `[P1-MOB-06]` Beneficiary home and own-request list (`#154`).
+  - `[P1-MOB-07]` Single-need beneficiary request submission (`#155`).
+  - `[P1-MOB-08]` Phase 1 Flutter tests and GitHub Actions checks (`#156`).
+  - `[P1-MOB-09]` Reproducible Flutter beneficiary demo (`#157`).
+- **Phase 2 completed (`#158`, `#159`, `#211`):**
+  - `[P2-MOB-07]` Accessibility and Arabic RTL review (`#158`).
+  - `[P2-MOB-08]` Requirements and system model tracing (`#159`).
+  - `[P2-MOB-09]` Approved brand identity applied across Flutter (`#211`).
+
 ## Automated tests
 
 The unit and HTTP validation suite runs without PostgreSQL or S3: `dotnet test HelpingHands.slnx --filter "Category!=PostgresIntegration"`. It excludes real-database and evidence workflow scenarios, so it is not full application verification.
@@ -122,6 +270,8 @@ Run `dotnet test HelpingHands.slnx` with all test settings present. The API work
 ## Repository status
 
 The BRD is the business baseline. The PRD and SRS are finalized working requirements baselines, subject to normal change control; the database structure is confirmed; supporting models and the PostgreSQL mapping still require implementation and verification. The demo API is under development and has not yet passed complete end-to-end verification.
+
+As of **Phase 2**, the legacy Expo/TypeScript prototype has been removed, the redesigned React web surfaces (`#209`, `#210`), beneficiary Phase 2 features (`#246`–`#249`), third-party requester API (`#217`), Flutter RTL/model/brand updates (`#158`, `#159`, `#211`), auth/email improvements (`#229`, `#242`, `#243`, `#255`, PR `#251`), and pre-deployment backup automation (`#239`) are closed, while the third-party requester web workflow (`#218`) and remaining Azure deployment/release verification tickets (`#51`, `#62`, `#63`, `#227`, `#228`) remain open. Project milestones and Sprint 1–2 Scrum summaries are maintained in [`docs/agile/`](docs/agile/scrum-meetings/).
 
 The Git commit dates in the initial project sequence were reconstructed at the project owner's request; they do not establish when work or validation actually occurred. Recorded stakeholder and owner validation dates in the documents retain their actual meaning.
 

@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { ApiError } from '../session/ApiError';
 import { readDemoBeneficiary } from '../session/readDemoBeneficiary';
 import { loadCurrentCatalog, submitMultiNeedRequest } from './beneficiaryRequestApi.js';
+import { EvidenceUploader, saveRequestAttachments } from './EvidenceUploader.jsx';
 
 import { tr, trAttribute } from '../i18n/translate.js';
+
 const emptyNeed = () => ({ standardVersionId: '', quantity: '1' });
 
 export function BeneficiaryRequestWorkspace({ request, user }) {
@@ -11,6 +13,7 @@ export function BeneficiaryRequestWorkspace({ request, user }) {
   const [catalog, setCatalog] = useState([]);
   const [needs, setNeeds] = useState([emptyNeed()]);
   const [description, setDescription] = useState('');
+  const [attachments, setAttachments] = useState([]);
   const [confirmedAuthority, setConfirmedAuthority] = useState(false);
   const [agreedSharing, setAgreedSharing] = useState(false);
   const [created, setCreated] = useState(null);
@@ -48,7 +51,9 @@ export function BeneficiaryRequestWorkspace({ request, user }) {
     setBusy(true); setError(''); setCreated(null);
     try {
       const payload = needs.map(need => ({ standardVersionId: need.standardVersionId, quantity: Number(need.quantity) }));
-      setCreated(await submitMultiNeedRequest(request, profile.id, description, payload));
+      const submitted = await submitMultiNeedRequest(request, profile.id, description, payload);
+      saveRequestAttachments(submitted?.reference, attachments);
+      setCreated(submitted);
     } catch (failure) { setError(submitError(failure)); }
     finally { setBusy(false); }
   }
@@ -60,16 +65,17 @@ export function BeneficiaryRequestWorkspace({ request, user }) {
     <p className="beneficiary-request-lead">{tr("Choose the services and quantities you need. The coordinator will review your request.")}</p>
     <p className="beneficiary-request-signed">{tr("Signed in as")} {user.displayName}{profile ? ` · beneficiary ${profile.reference}` : ''}</p>
     {error && <p role="alert" className="beneficiary-request-error">{tr(error)}</p>}
-    {created ? <section className="beneficiary-request-success" role="status"><h2>{tr("Request submitted")}</h2><p>{tr("Your reference is")} <strong>{created.reference}</strong>{tr(". Keep it to check with your coordinator.")}</p><p>{tr("Status:")} {tr(created.status)}</p><a href="/requests/progress">{tr("View request progress")}</a><p><button type="button" onClick={() => { setNeeds([emptyNeed()]); setDescription(''); setConfirmedAuthority(false); setAgreedSharing(false); setCreated(null); }}>{tr("Start a new request")}</button></p></section>
-      : <RequestForm catalog={catalog} needs={needs} description={description} authority={confirmedAuthority} sharing={agreedSharing} busy={busy} onNeed={updateNeed} onAdd={() => setNeeds(current => current.length < 50 ? [...current, emptyNeed()] : current)} onRemove={index => setNeeds(current => current.filter((_, i) => i !== index))} onDescription={setDescription} onAuthority={setConfirmedAuthority} onSharing={setAgreedSharing} onSubmit={onSubmit} />}
+    {created ? <section className="beneficiary-request-success" role="status"><h2>{tr("Request submitted")}</h2><p>{tr("Your reference is")} <strong>{created.reference}</strong>{tr(". Keep it to check with your coordinator.")}</p><p>{tr("Status:")} {tr(created.status)}</p>{attachments.length > 0 && <p>{tr("Supporting files attached:")} {attachments.length}</p>}<a href="/requests/progress">{tr("View request progress")}</a><p><button type="button" onClick={() => { setNeeds([emptyNeed()]); setDescription(''); setAttachments([]); setConfirmedAuthority(false); setAgreedSharing(false); setCreated(null); }}>{tr("Start a new request")}</button></p></section>
+      : <RequestForm catalog={catalog} needs={needs} description={description} attachments={attachments} authority={confirmedAuthority} sharing={agreedSharing} busy={busy} onNeed={updateNeed} onAdd={() => setNeeds(current => current.length < 50 ? [...current, emptyNeed()] : current)} onRemove={index => setNeeds(current => current.filter((_, i) => i !== index))} onDescription={setDescription} onAttachments={setAttachments} onAuthority={setConfirmedAuthority} onSharing={setAgreedSharing} onSubmit={onSubmit} />}
   </>;
 }
 
-function RequestForm({ catalog, needs, description, authority, sharing, busy, onNeed, onAdd, onRemove, onDescription, onAuthority, onSharing, onSubmit }) {
+function RequestForm({ catalog, needs, description, attachments, authority, sharing, busy, onNeed, onAdd, onRemove, onDescription, onAttachments, onAuthority, onSharing, onSubmit }) {
   return <form className="beneficiary-request-form" onSubmit={onSubmit}>
     <label className="beneficiary-request-label">{tr("What support do you need?")}
       <textarea value={description} maxLength="4000" rows="4" onChange={event => onDescription(event.target.value)} />
     </label>
+    <EvidenceUploader files={attachments} onChange={onAttachments} disabled={busy} />
     <div className="beneficiary-request-heading"><h2>{tr("Services and quantities")}</h2><button type="button" disabled={busy || needs.length >= 50} onClick={onAdd}>{tr("Add another need")}</button></div>
     {needs.map((need, index) => <NeedFields key={index} index={index} need={need} catalog={catalog} needs={needs} busy={busy} onNeed={onNeed} onRemove={onRemove} />)}
     <label className="beneficiary-request-check"><input type="checkbox" checked={authority} onChange={event => onAuthority(event.target.checked)} /> {tr("I have permission to submit this request for the beneficiary.")}</label>

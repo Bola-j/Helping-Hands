@@ -5,6 +5,8 @@ import { getLocale } from '../i18n/translate.js';
 import { tr, trAttribute } from '../i18n/translate.js';
 import { BrandLink } from '../BrandLink.jsx';
 import { LanguageControl } from '../i18n/LanguageControl.jsx';
+import { NotificationCenter } from './NotificationCenter.jsx';
+
 const ANONYMOUS_SESSION_STATE = { status: 'anonymous' };
 
 export function workspaceLinks(roles = [], workspace = null) {
@@ -40,9 +42,11 @@ export function WorkspaceTopbar({ locale, onLocaleChange }) {
           const active = currentPath === href || currentPath.startsWith(`${href}/`);
           return <a href={href} key={href} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>{tr(label)}</a>;
         })}
+        {state.status === 'authenticated' && <NotificationCenter user={state.user} />}
         {state.status !== 'authenticated' && <a href="/login">{tr('Sign in')}</a>}
         <LanguageControl />
       </nav>
     </header>
   </>;
 }
+

@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: helping-hands-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    name: Verify release checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Check out release commit
+        uses: actions/checkout@v7.0.1
+      - name: Wait for software checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/wait-for-release-checks.sh

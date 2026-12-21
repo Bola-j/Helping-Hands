@@ -74,3 +74,10 @@ For Sprint 5, the candidate story is: *As a coordinator, I want to assign an acc
 Maintain one ordered product backlog with priority, story, acceptance criteria, dependencies and estimates chosen by the team. At sprint planning, select a feasible subset, agree a sprint goal and break stories into tasks. In short daily coordination each member shares progress, next work and blockers; track decisions and adjust tasks without pretending unfinished work is done. At sprint review demonstrate the increment to available stakeholders, record actual feedback and adapt the backlog. At retrospective select an owner and practical improvement for the next sprint. A story is done when its acceptance criteria and relevant automated checks pass, authorization and failure paths are reviewed, documentation is updated, and the behavior can be demonstrated with fictional data. Incomplete items return to the backlog; no sprint is automatically considered complete.
 
 A real operational launch requires validated participant procedures, hosting, identity and access administration, file safety and retention, backup and recovery, stakeholder input and appropriate local review. Payment handling, inventory, delivery logistics and charity accounting remain outside the documented first version. Future funding ideas are not validated product commitments.
+
+
+## Phase 2 planning update — 17 December 2026
+
+The current Phase 2 sequence is maintained in the linked delivery plan. Reconcile merged features before scheduling new work. Track each student’s two features with branch, commits, PR and test evidence. Record actual sprint meetings and decisions in the repository.
+
+See the [Phase 2 delivery and course readiness plan](phase2-delivery-plan.md) for current gates, evidence and remaining work.

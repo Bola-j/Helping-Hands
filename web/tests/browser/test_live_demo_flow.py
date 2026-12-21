@@ -34,17 +34,18 @@ class LiveDemoFlowTests(unittest.TestCase):
             # Register
             page.get_by_label('Display name').fill('Fictional Beneficiary')
             page.get_by_label('Email').fill(email)
-            page.get_by_label('Password').fill(password)
+            page.get_by_label('Password', exact=True).fill(password)
+            page.get_by_label('Confirm password').fill(password)
             auth_submit.click()
             expect(page.get_by_role('status')).to_contain_text('Registration complete')
 
             # Wrong password is rejected
-            page.get_by_label('Password').fill('IncorrectPassword1!')
+            page.get_by_label('Password', exact=True).fill('IncorrectPassword1!')
             auth_submit.click()
             expect(page.get_by_role('alert')).to_be_visible()
 
             # Correct sign-in
-            page.get_by_label('Password').fill(password)
+            page.get_by_label('Password', exact=True).fill(password)
             auth_submit.click()
             expect(page.get_by_role('heading', name='Welcome, Fictional Beneficiary')).to_be_visible()
 

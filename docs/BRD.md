@@ -216,3 +216,10 @@ The category **organizational referral** includes referrals to individuals as we
 | Prospective charity and users | Not recorded | No external operational validation is represented here. |
 
 Version 1.4 is the working business baseline for subsequent requirements and project work; the Phase 1 review was accepted by the Scrum Master; diagram reconciliation remains open. External feedback and launch readiness remain separate from the project owner's validation and delegation.
+
+
+## Phase 2 planning update — 17 December 2026
+
+Business acceptance for Phase 2 remains coordination of fictional requests and externally delivered assistance. Role separation, traceable referrals and reviewed outcomes remain the business rules. Public hosting supports the course demonstration and does not authorize real aid operations.
+
+See the [Phase 2 delivery and course readiness plan](phase2-delivery-plan.md) for current gates, evidence and remaining work.

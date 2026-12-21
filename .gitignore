@@ -1,6 +1,9 @@
 # Local environment
 .env
 .env.*
+*.env
+*.env.*
+!infra/docker/production.env.example
 .venv/
 venv/
 node_modules/

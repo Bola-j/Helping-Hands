@@ -31,11 +31,11 @@ export function Field({ id, label, hint, error, optional, multiline, type = 'tex
   );
 }
 
-export function PasswordField({ id, label, hint, error, value, onChange, autoComplete }) {
+export function PasswordField({ id, label, hint, error, value, onChange, autoComplete, required, showLength = true }) {
   const [shown, setShown] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
   const checkCapsLock = event => setCapsLock(Boolean(event.getModifierState?.('CapsLock')));
-  const remaining = autoComplete === 'new-password' && value ? PASSWORD_MIN - value.length : null;
+  const remaining = showLength && autoComplete === 'new-password' && value ? PASSWORD_MIN - value.length : null;
 
   let status = '';
   if (capsLock) status = tr('Caps Lock is on.');
@@ -53,6 +53,7 @@ export function PasswordField({ id, label, hint, error, value, onChange, autoCom
           type={shown ? 'text' : 'password'}
           value={value}
           autoComplete={autoComplete}
+          required={required}
           onChange={event => onChange(event.target.value)}
           onKeyDown={checkCapsLock}
           onKeyUp={checkCapsLock}

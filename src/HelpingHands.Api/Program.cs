@@ -1,5 +1,6 @@
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
+using HelpingHands.Api;
 using HelpingHands.Api.Auth;
 using HelpingHands.Api.Data;
 using HelpingHands.Api.Email;
@@ -13,6 +14,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+ProxyHeaders.Configure(builder.Services, builder.Configuration);
 var authLimit = builder.Configuration.GetValue("RateLimiting:AuthPermitLimit", 20);
 builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -38,6 +40,12 @@ builder.Services.AddRateLimiter(options => options.AddFixedWindowLimiter("auth",
     limiter.QueueLimit = 0;
 }));
 var app = builder.Build();
+app.UseForwardedHeaders();
+if (args.Contains("--seed-coordinator"))
+{
+    await AuthSetup.SeedCoordinatorAsync(app.Services, args.Contains("--allow-weak-coordinator-password"));
+    return;
+}
 if (args.Contains("--seed-demo"))
 {
     await AuthSetup.SeedDemoUsersAsync(app.Services);

@@ -2,7 +2,7 @@ import { AuthShell } from './AuthShell';
 import { CheckField, Field, FormAlert, PasswordField, SubmitButton } from './fields';
 import { ReferenceSlip } from './ReferenceSlip';
 import { useSignupForm } from './useSignupForm';
-import { PASSWORD_MIN, required, validEmail, validPassword, validPasswordConfirmation } from './validation';
+import { PASSWORD_HINT, required, validEmail, validPassword, validPasswordConfirmation } from './validation';
 import { registerBeneficiary } from '../session/registerBeneficiary';
 
 import { tr, trAttribute } from '../i18n/translate.js';
@@ -52,7 +52,7 @@ export function BeneficiarySignupPage() {
           <Field id="email" type="email" label={trAttribute("label", "Email")} autoComplete="email" required
             value={values.email} error={errors.email} onChange={v => setValue('email', v)} />
           <PasswordField id="password" label={trAttribute("label", "Password")} autoComplete="new-password"
-            hint={`At least ${PASSWORD_MIN} characters.`}
+            hint={PASSWORD_HINT}
             value={values.password} error={errors.password} onChange={v => setValue('password', v)} />
           <PasswordField id="confirmPassword" label={trAttribute("label", "Confirm password")} autoComplete="new-password"
             required showLength={false}

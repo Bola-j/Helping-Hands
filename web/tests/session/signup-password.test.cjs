@@ -10,10 +10,15 @@ globalThis.requestAnimationFrame ??= callback => callback();
 
 // Replace the network calls so each page's payload can be inspected.
 const sent = [];
+let failure = null;
 function stub(file, name) {
   const filename = require.resolve(`../../src/session/${file}`);
   require.cache[filename] = { id: filename, filename, loaded: true, exports: {
-    [name]: async input => { sent.push(input); return { reference: 'TEST-1' }; },
+    [name]: async input => {
+      sent.push(input);
+      if (failure) throw failure;
+      return { reference: 'TEST-1' };
+    },
   } };
 }
 stub('registerBeneficiary.ts', 'registerBeneficiary');
@@ -24,7 +29,8 @@ const shell = require.resolve('../../src/auth/AuthShell.jsx');
 require.cache[shell] = { id: shell, filename: shell, loaded: true,
   exports: { AuthShell: ({ children }) => children } };
 
-const { PASSWORD_MIN } = require('../../src/auth/validation.js');
+const { PASSWORD_MIN, PASSWORD_HINT } = require('../../src/auth/validation.js');
+const { ApiError } = require('../../src/session/ApiError.js');
 const pages = ['BeneficiarySignupPage', 'CharitySignupPage', 'ThirdPartyRequesterSignupPage'];
 
 test('frontend minimum matches the API password policy', () => {
@@ -46,13 +52,20 @@ for (const name of pages) {
     const text = () => JSON.stringify(view.toJSON());
     sent.length = 0;
 
-    assert.ok(text().includes(`At least ${PASSWORD_MIN} characters.`));
+    assert.ok(text().includes(PASSWORD_HINT));
     assert.equal(input('confirmPassword').props.required, true);
 
     for (const [id, value] of [['displayName', 'Person'], ['representativeDisplayName', 'Person'],
       ['email', 'person@example.test'], ['organizationName', 'Charity'], ['contactDetails', 'org@example.test']]) {
       if (view.root.findAllByProps({ id, name: id }).length) await type(id, value);
     }
+    await type('password', 'FictionalPassword123');
+    await type('confirmPassword', 'FictionalPassword123');
+    await submit();
+    assert.equal(sent.length, 0);
+    assert.ok(text().includes('Include a special character.'));
+    assert.equal(input('password').props['aria-invalid'], 'true');
+
     await type('password', 'FictionalPassword123!');
     await type('confirmPassword', 'FictionalPassword124!');
     await submit();
@@ -61,6 +74,14 @@ for (const name of pages) {
     assert.equal(input('confirmPassword').props['aria-invalid'], 'true');
 
     await type('confirmPassword', 'FictionalPassword123!');
+    failure = new ApiError('invalid', 400, Response.json({
+      errors: { PasswordRequiresNonAlphanumeric: ['Server password error'] },
+    }, { status: 400 }));
+    await submit();
+    assert.ok(text().includes('Include a special character.'));
+    assert.equal(input('password').props['aria-invalid'], 'true');
+    failure = null;
+    sent.length = 0;
     await submit();
     assert.equal(sent.length, 1);
     assert.equal(sent[0].password, 'FictionalPassword123!');

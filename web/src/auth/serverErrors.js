@@ -7,7 +7,7 @@ export async function readServerFieldErrors(error) {
     if (errors && typeof errors === 'object' && !Array.isArray(errors)) {
       for (const [key, value] of Object.entries(errors)) {
         const message = Array.isArray(value) ? value[0] : value;
-        if (typeof message === 'string') fields[fieldForError(key)] = message;
+        if (typeof message === 'string') fields[fieldForError(key)] ??= messageForError(key, message);
       }
     }
     const identityErrors = body && body.Errors;
@@ -15,13 +15,24 @@ export async function readServerFieldErrors(error) {
       for (const item of identityErrors) {
         if (typeof item?.Description !== 'string') continue;
         const field = fieldForError(item.Code);
-        fields[field] ??= item.Description;
+        fields[field] ??= messageForError(item.Code, item.Description);
       }
     }
   } catch {
     // No readable body: the form-level message is enough.
   }
   return fields;
+}
+
+function messageForError(code, fallback) {
+  const messages = {
+    PasswordTooShort: 'Use at least 12 characters.',
+    PasswordRequiresLower: 'Include a lowercase letter.',
+    PasswordRequiresUpper: 'Include an uppercase letter.',
+    PasswordRequiresDigit: 'Include a number.',
+    PasswordRequiresNonAlphanumeric: 'Include a special character.',
+  };
+  return messages[code] ?? fallback;
 }
 
 function fieldForError(code = '') {

@@ -26,7 +26,7 @@ test('demo registration blocks a mismatch and submits a match', async () => {
   const submit = async () => React.act(async () => view.root.findByType('form').props.onSubmit({ preventDefault() {} }));
   const text = () => JSON.stringify(view.toJSON());
 
-  assert.ok(text().includes('At least 12 characters.'));
+  assert.ok(text().includes('Use at least 12 characters, including uppercase and lowercase letters, a number, and a special character.'));
   await type(0, 'FictionalPassword123!');
   await type(1, 'FictionalPassword124!');
   await submit();

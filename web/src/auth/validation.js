@@ -1,6 +1,7 @@
 // Client-side checks. The server stays the source of truth: if it rejects
 // something these checks allowed, the form shows the server's message instead.
-export const PASSWORD_MIN = 8;
+// Must match options.Password.RequiredLength in the API (AuthSetup.Options.cs).
+export const PASSWORD_MIN = 12;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,4 +15,9 @@ export function validEmail(value) {
 export function validPassword(value) {
   if (!value) return 'Create a password.';
   return value.length >= PASSWORD_MIN ? '' : `Use at least ${PASSWORD_MIN} characters.`;
+}
+
+export function validPasswordConfirmation(password, confirmation) {
+  if (!confirmation) return 'Confirm your password.';
+  return confirmation === password ? '' : 'Passwords do not match.';
 }

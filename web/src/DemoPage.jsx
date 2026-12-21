@@ -3,6 +3,7 @@ import { useBeneficiaryDemo } from './session/useBeneficiaryDemo';
 import { BrandLink } from './BrandLink.jsx';
 import { LanguageControl } from './i18n/LanguageControl.jsx';
 
+import { PASSWORD_MIN, validPassword, validPasswordConfirmation } from './auth/validation.js';
 import { tr, trAttribute } from './i18n/translate.js';
 export function DemoPage() {
   const demo = useBeneficiaryDemo();
@@ -10,6 +11,9 @@ export function DemoPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [confirmError, setConfirmError] = useState('');
   const [description, setDescription] = useState('');
   const [authorityConfirmed, setAuthorityConfirmed] = useState(false);
   const [sharingAgreed, setSharingAgreed] = useState(false);
@@ -20,7 +24,12 @@ export function DemoPage() {
   function submitAuth(event) {
     event.preventDefault();
     if (mode === 'register') {
-      demo.register(name.trim(), email.trim(), password).then(created => { if (created) setMode('login'); });
+      const tooShort = validPassword(password);
+      const mismatch = validPasswordConfirmation(password, confirmPassword);
+      setPasswordError(tooShort);
+      setConfirmError(mismatch);
+      if (tooShort || mismatch) return;
+      demo.register(name.trim(), email.trim(), password).then(created => { if (created) { setConfirmPassword(''); setMode('login'); } });
     } else {
       demo.login(email.trim(), password);
     }
@@ -64,7 +73,15 @@ export function DemoPage() {
               <label>{tr("Display name")}<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" required /></label>
             )}
             <label>{tr("Email")}<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required /></label>
-            <label>{tr("Password")}<input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required /></label>
+            <label>{tr("Password")}<input type="password" value={password} onChange={e => { setPassword(e.target.value); setPasswordError(''); setConfirmError(''); }} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} aria-invalid={mode === 'register' && passwordError ? 'true' : undefined} aria-describedby={mode === 'register' ? 'demo-password-hint' : undefined} required /></label>
+            {mode === 'register' && (
+              <>
+                <small id="demo-password-hint">{tr(`At least ${PASSWORD_MIN} characters.`)}</small>
+                {passwordError && <p role="alert" className="demo-error">{tr(passwordError)}</p>}
+                <label>{tr("Confirm password")}<input type="password" value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setConfirmError(''); }} autoComplete="new-password" aria-invalid={confirmError ? 'true' : undefined} aria-describedby={confirmError ? 'demo-confirm-error' : undefined} required /></label>
+                {confirmError && <p id="demo-confirm-error" role="alert" className="demo-error">{tr(confirmError)}</p>}
+              </>
+            )}
             <button type="submit" disabled={demo.busy}>{mode === 'register' ? tr("Create beneficiary account") : tr("Sign in")}</button>
             <small>{tr("Use fictional details. Registration and sign-in are separate steps.")}</small>
           </form>

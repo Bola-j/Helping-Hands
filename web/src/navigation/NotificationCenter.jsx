@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr, trAttribute } from '../i18n/translate.js';
 
 function notificationsStorageKey(email) {
-  return `hh_notifications_read_${String(email ?? '').toLowerCase()}`;
+  return `hh_notifications_read_${String(email ?? '').trim().toLowerCase()}`;
 }
 
 function readReadIds(email) {
+  const normalized = String(email ?? '').trim().toLowerCase();
+  if (!normalized) return new Set();
   try {
-    const raw = window.localStorage.getItem(notificationsStorageKey(email));
+    const raw = window.localStorage.getItem(notificationsStorageKey(normalized));
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? new Set(parsed) : new Set();
@@ -17,58 +19,41 @@ function readReadIds(email) {
 }
 
 function writeReadIds(email, ids) {
+  const normalized = String(email ?? '').trim().toLowerCase();
+  if (!normalized) return;
   try {
-    window.localStorage.setItem(notificationsStorageKey(email), JSON.stringify(Array.from(ids)));
+    window.localStorage.setItem(notificationsStorageKey(normalized), JSON.stringify(Array.from(ids)));
   } catch {
     return;
   }
 }
 
-function buildDefaultNotifications(roles = []) {
-  if (roles.includes('Beneficiary')) {
-    return [
-      {
-        id: 'req-status-update',
-        title: 'Request status updated',
-        message: 'Your latest request is under coordinator review.',
-        time: '2h ago',
-        href: '/requests/progress',
-      },
-      {
-        id: 'req-clarification-note',
-        title: 'Coordinator message',
-        message: 'Please check your request progress for any follow-up questions.',
-        time: '1d ago',
-        href: '/requests/progress',
-      },
-    ];
-  }
-  if (roles.includes('ThirdPartyRequester')) {
-    return [
-      {
-        id: 'intake-review-update',
-        title: 'Submission received',
-        message: 'Your submitted intake is awaiting coordinator review.',
-        time: '3h ago',
-        href: '/requester/requests',
-      },
-    ];
-  }
-  return [];
-}
-
 export function NotificationCenter({ user, initialItems }) {
   const [open, setOpen] = useState(false);
-  const [readIds, setReadIds] = useState(() => readReadIds(user?.email));
+  const userEmail = String(user?.email ?? '').trim().toLowerCase();
+  const [readIds, setReadIds] = useState(() => readReadIds(userEmail));
   const containerRef = useRef(null);
 
+  useEffect(() => {
+    setReadIds(readReadIds(userEmail));
+    setOpen(false);
+  }, [userEmail]);
+
   const items = useMemo(() => {
-    const source = Array.isArray(initialItems) ? initialItems : buildDefaultNotifications(user?.roles ?? []);
-    return source.map(item => ({
-      ...item,
-      read: Boolean(item.read) || readIds.has(item.id),
-    }));
-  }, [initialItems, readIds, user?.roles]);
+    if (!userEmail || !Array.isArray(initialItems)) return [];
+    return initialItems
+      .filter(item => {
+        if (!item) return false;
+        if (item.recipientEmail) {
+          return String(item.recipientEmail).trim().toLowerCase() === userEmail;
+        }
+        return true;
+      })
+      .map(item => ({
+        ...item,
+        read: Boolean(item.read) || readIds.has(item.id),
+      }));
+  }, [initialItems, readIds, userEmail]);
 
   const unreadCount = items.filter(item => !item.read).length;
 
@@ -91,18 +76,20 @@ export function NotificationCenter({ user, initialItems }) {
   }, [open]);
 
   function markAsRead(id) {
+    if (!userEmail) return;
     setReadIds(previous => {
       const next = new Set(previous);
       next.add(id);
-      if (user?.email) writeReadIds(user.email, next);
+      writeReadIds(userEmail, next);
       return next;
     });
   }
 
   function markAllAsRead() {
+    if (!userEmail) return;
     const next = new Set(items.map(item => item.id));
     setReadIds(next);
-    if (user?.email) writeReadIds(user.email, next);
+    writeReadIds(userEmail, next);
   }
 
   return (

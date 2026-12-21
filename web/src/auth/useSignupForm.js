@@ -49,7 +49,7 @@ export function useSignupForm({ initial, validate, submit }) {
       if (error instanceof ApiError && error.kind === 'invalid') {
         const serverErrors = await readServerFieldErrors(error);
         setErrors(serverErrors);
-        if (serverErrors.registration) setFormError(serverErrors.registration);
+        if (serverErrors.registration || serverErrors.password) setFormError(serverErrors.registration || serverErrors.password);
         focusFirstInvalid(form);
       } else if (error instanceof ApiError && error.kind === 'conflict') {
         setErrors({ email: 'An account with this email may already exist.' });

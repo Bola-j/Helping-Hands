@@ -1,0 +1,196 @@
+{
+  "utc": "2026-12-21T18:39:23.381306+00:00",
+  "checks": [
+    {
+      "check": "direct /",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "refresh /",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "direct /login",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "refresh /login",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "direct /register/beneficiary",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "refresh /register/beneficiary",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "direct /register/requester",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "refresh /register/requester",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "direct /register/charity",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "refresh /register/charity",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "anonymous protected API",
+      "result": "pass",
+      "http": 401
+    },
+    {
+      "check": "/health",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "/ready",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "beneficiary UI registration",
+      "result": "pass",
+      "http": 201
+    },
+    {
+      "check": "beneficiary UI sign-in",
+      "result": "pass",
+      "http": 204,
+      "links": [
+        "Helping Hands",
+        "Request support",
+        "My request progress",
+        "Account",
+        "Start a request",
+        "Track progress"
+      ]
+    },
+    {
+      "check": "beneficiary /requests/new",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "beneficiary /requests/progress",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "CSRF missing token denied",
+      "result": "pass",
+      "http": 400
+    },
+    {
+      "check": "wrong-role workspace denied",
+      "result": "pass",
+      "workspace": "coordinator"
+    },
+    {
+      "check": "beneficiary request submission",
+      "result": "fail",
+      "error": "RuntimeError"
+    },
+    {
+      "check": "requester UI registration",
+      "result": "pass",
+      "http": 201
+    },
+    {
+      "check": "requester UI sign-in",
+      "result": "pass",
+      "http": 204,
+      "links": [
+        "Helping Hands",
+        "Requester intake",
+        "My requests",
+        "Account",
+        "Start an intake",
+        "View my requests"
+      ]
+    },
+    {
+      "check": "requester /requester/intakes/new",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "requester /requester/requests",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "charity UI registration",
+      "result": "pass",
+      "http": 201
+    },
+    {
+      "check": "charity UI sign-in",
+      "result": "pass",
+      "http": 204,
+      "links": [
+        "Helping Hands",
+        "Your application",
+        "Services and capacity",
+        "Assigned referrals",
+        "Account",
+        "Check application status",
+        "Update services",
+        "View referrals"
+      ]
+    },
+    {
+      "check": "charity /charity/application",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "coordinator UI sign-in",
+      "result": "pass",
+      "http": 204,
+      "links": [
+        "Helping Hands",
+        "Assistance requests",
+        "Match and refer",
+        "Follow-up and closure",
+        "Service standards",
+        "Charity applications",
+        "Account",
+        "Review requests",
+        "Find a charity",
+        "Close cases",
+        "Edit standards",
+        "Review applications"
+      ]
+    },
+    {
+      "check": "coordinator /coordinator/applications",
+      "result": "pass",
+      "http": 200
+    },
+    {
+      "check": "coordinator /coordinator/follow-up",
+      "result": "pass",
+      "http": 200
+    }
+  ],
+  "browser": "Chromium 149.0.7827.55"
+}

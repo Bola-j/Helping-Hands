@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-21T18:42:43.613392+00:00",
+  "checks": [
+    {
+      "check": "beneficiary UI registration",
+      "result": "pass",
+      "http": 201
+    },
+    {
+      "check": "beneficiary UI sign-in",
+      "result": "pass",
+      "http": 204,
+      "links": [
+        "Helping Hands",
+        "Request support",
+        "My request progress",
+        "Account",
+        "Start a request",
+        "Track progress"
+      ]
+    },
+    {
+      "check": "beneficiary catalog",
+      "result": "pass",
+      "options": 0,
+      "api": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "check": "beneficiary staff API denial",
+      "result": "pass",
+      "http": 403
+    },
+    {
+      "check": "beneficiary submission",
+      "result": "blocked",
+      "reason": "No published service standards in live catalog; a valid selection is required."
+    },
+    {
+      "check": "requester UI registration",
+      "result": "pass",
+      "http": 201
+    },
+    {
+      "check": "requester UI sign-in",
+      "result": "pass",
+      "http": 204,
+      "links": [
+        "Helping Hands",
+        "Requester intake",
+        "My requests",
+        "Account",
+        "Start an intake",
+        "View my requests"
+      ]
+    },
+    {
+      "check": "requester catalog",
+      "result": "pass",
+      "options": 0,
+      "api": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "check": "requester staff API denial",
+      "result": "pass",
+      "http": 403
+    },
+    {
+      "check": "requester submission",
+      "result": "blocked",
+      "reason": "No published service standards in live catalog; a valid selection is required."
+    }
+  ],
+  "browser": "Chromium 149.0.7827.55"
+}

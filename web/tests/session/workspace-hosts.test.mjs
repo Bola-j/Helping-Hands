@@ -41,3 +41,17 @@ test('constructs a placeholder host URL without changing its origin scheme or po
 test('requester entry sends people to the account-choice page', () => {
   assert.equal(WORKSPACES.requester.signUp, '/register');
 });
+
+test('a single-host deployment never invents a workspace hostname', () => {
+  for (const hostname of ['hh-live.belgiumcentral.cloudapp.azure.com', 'localhost', '127.0.0.1']) {
+    for (const workspace of Object.keys(WORKSPACES)) {
+      assert.equal(workspaceHostUrl(workspace, { protocol: 'https:', hostname, port: '' }), null);
+    }
+  }
+});
+
+test('rejects unknown redirect targets', () => {
+  const location = { protocol: 'https:', hostname: 'admin.example.test', port: '' };
+  assert.equal(workspaceHostUrl('evil.example', location), null);
+  assert.equal(workspaceHostUrl('__proto__', location), null);
+});

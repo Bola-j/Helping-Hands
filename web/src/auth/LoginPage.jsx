@@ -59,8 +59,11 @@ export function LoginPage() {
       const user = await login(email.trim(), password);
       const currentWorkspace = workspaceFromHostname(window.location.hostname);
       const destinationWorkspace = workspaceForRoles(user?.roles ?? [], currentWorkspace);
-      if (destinationWorkspace && destinationWorkspace !== currentWorkspace) {
-        const destination = new URL('/login', workspaceHostUrl(destinationWorkspace));
+      const hostUrl = destinationWorkspace && destinationWorkspace !== currentWorkspace
+        ? workspaceHostUrl(destinationWorkspace)
+        : null;
+      if (hostUrl) {
+        const destination = new URL('/login', hostUrl);
         destination.searchParams.set('workspaceRedirect', destinationWorkspace);
         window.location.assign(destination.href);
         return;

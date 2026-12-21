@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-21T18:40:55.250806+00:00",
+  "mode": "isolated local static build switch with read-only proxy to live API",
+  "builds": [
+    {
+      "label": "current",
+      "asset": "/assets/index--g19oo1o.js",
+      "pages": {
+        "/": 200,
+        "/login": 200,
+        "/register/beneficiary": 200,
+        "/register/requester": 200,
+        "/register/charity": 200
+      },
+      "api": [
+        [
+          "/ready",
+          200
+        ],
+        [
+          "/api/v1/auth/antiforgery",
+          200
+        ]
+      ]
+    },
+    {
+      "label": "previous",
+      "asset": "/assets/index-T5S8_V7g.js",
+      "pages": {
+        "/": 200,
+        "/login": 200,
+        "/register/beneficiary": 200,
+        "/register/requester": 200,
+        "/register/charity": 200
+      },
+      "api": [
+        [
+          "/ready",
+          200
+        ],
+        [
+          "/api/v1/auth/antiforgery",
+          200
+        ]
+      ]
+    }
+  ],
+  "browser": "149.0.7827.55"
+}

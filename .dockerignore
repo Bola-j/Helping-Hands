@@ -5,6 +5,9 @@
 **/dist
 **/.env
 **/.env.*
+**/*.env
+**/*.env.*
 docs
 
 .local
+demo-credentials.txt

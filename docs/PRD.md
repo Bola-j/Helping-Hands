@@ -190,3 +190,10 @@ The SRS maintains the detailed BRD → feature → user/system requirement → u
 
 Page references identify relevant course content; they do not imply instructor endorsement of project-specific design decisions.
 
+
+
+## Phase 2 planning update — 17 December 2026
+
+Phase 2 delivers responsive role workspaces, requester web and mobile intake and follow-up, beneficiary multi-need intake and progress, and a reproducible hosted demonstration. Acceptance includes role boundaries, failure handling, accessibility and release evidence. Track remaining work against the delivery plan.
+
+See the [Phase 2 delivery and course readiness plan](phase2-delivery-plan.md) for current gates, evidence and remaining work.

@@ -1,0 +1,124 @@
+name: helping-hands-production
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    networks:
+      default:
+        ipv4_address: 172.30.49.2
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - web
+  web:
+    image: ${WEB_IMAGE:?Set the web image}
+    restart: unless-stopped
+  api:
+    image: ${API_IMAGE:?Set the API image}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ReverseProxy__Address: "172.30.49.2"
+      ConnectionStrings__HelpingHands: Host=postgres;Port=5432;Database=helping_hands;Username=helping_hands;Password=${POSTGRES_PASSWORD:?}
+      EvidenceStorage__ServiceUrl: http://storage:8333
+      EvidenceStorage__Bucket: helping-hands-evidence
+      EvidenceStorage__AccessKey: ${S3_ACCESS_KEY:?}
+      EvidenceStorage__SecretKey: ${S3_SECRET_KEY:?}
+      Smtp__Host: ${SMTP_HOST:?}
+      Smtp__Port: "587"
+      Smtp__Username: ${SMTP_USER:?}
+      Smtp__Password: ${SMTP_PASSWORD:?}
+      Smtp__FromAddress: ${SMTP_FROM_ADDRESS:?}
+      Smtp__UseSsl: "true"
+    volumes:
+      - api_keys:/home/app/.aspnet/DataProtection-Keys
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+  migrate:
+    image: ${MIGRATOR_IMAGE:?Set the migration image}
+    profiles: ["release"]
+    environment:
+      ConnectionStrings__HelpingHands: Host=postgres;Port=5432;Database=helping_hands;Username=helping_hands;Password=${POSTGRES_PASSWORD:?}
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: helping_hands
+      POSTGRES_USER: helping_hands
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  storage:
+    image: chrislusf/seaweedfs:3.90
+    restart: unless-stopped
+    working_dir: /data
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        case "$$S3_ACCESS_KEY$$S3_SECRET_KEY" in
+          *[!a-zA-Z0-9]*) echo "S3 credentials must contain only letters and digits" >&2; exit 1 ;;
+        esac
+        printf '{"identities":[{"name":"client","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /run/storage/s3.json
+        exec weed server -dir=/data -s3 -s3.config=/run/storage/s3.json -volume.max=10
+    volumes:
+      - seaweed_data:/data
+    tmpfs:
+      - /run/storage
+  storage-init:
+    image: amazon/aws-cli:2.27.49
+    depends_on:
+      - storage
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?}
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_EC2_METADATA_DISABLED: "true"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        bucket=helping-hands-evidence
+        attempt=0
+        until aws --endpoint-url http://storage:8333 s3api head-bucket --bucket "$$bucket" >/dev/null 2>&1 || aws --endpoint-url http://storage:8333 s3api create-bucket --bucket "$$bucket" >/dev/null 2>&1; do
+          attempt=$$((attempt + 1))
+          if [ "$$attempt" -ge 60 ]; then echo "Storage bucket initialization failed" >&2; exit 1; fi
+          sleep 2
+        done
+        printf startup-check > /tmp/probe
+        key="__startup_probe/$$(date +%s)-$$$$"
+        aws --endpoint-url http://storage:8333 s3api put-object --bucket "$$bucket" --key "$$key" --body /tmp/probe >/dev/null
+        aws --endpoint-url http://storage:8333 s3api delete-object --bucket "$$bucket" --key "$$key" >/dev/null
+volumes:
+  postgres_data:
+  seaweed_data:
+  api_keys:
+  caddy_data:
+  caddy_config:
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.49.0/24
+          ip_range: 172.30.49.128/25

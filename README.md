@@ -1,5 +1,7 @@
 # Helping Hands
 
+[Live application](https://hh-live.belgiumcentral.cloudapp.azure.com) · [Phase 2 delivery plan](docs/phase2-delivery-plan.md)
+
 Helping Hands is a proposed platform that helps people request assistance and lets platform coordinators refer requests to approved charities or individual donors and contributors. It records who handles each referral, its progress, and evidence of reported delivery and receipt.
 
 The platform does not collect or hold money or goods, operate a warehouse, manage inventory or charity accounting, or take a share of contributions. The charity or contributor delivers assistance outside the platform.

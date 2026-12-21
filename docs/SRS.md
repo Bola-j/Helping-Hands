@@ -412,3 +412,10 @@ P1-56's isolated Docker exercise verified API liveness/readiness and retained Po
 ### P1-58 backend API rehearsal — 22 November 2026
 
 The clean-start API-client rehearsal exercised charity approval, two published standards and capacity, multi-need review, a split referral, private evidence, Coordinator review and per-need closure with isolated PostgreSQL, SeaweedFS S3 storage and Mailpit. Stale capacity and request versions, denied reviewer/evidence access, invalid closure, PostgreSQL outage and service restart persistence were observed. The detailed steps and results are in [P1-58 backend rehearsal evidence](p1-58-backend-rehearsal.md). This does not verify the web client, full browser flow, database backup restoration, an external mail provider or the P1-47/P1-48 gates.
+
+
+## Phase 2 planning update — 17 December 2026
+
+Phase 2 verification must cover server authorization by role and involvement, same-origin API access, antiforgery on writes, private evidence, responsive layouts and mobile workflows. Host selection does not grant permissions. Record actual browser, device and release results. Three-host deployment and restore remain subject to executed acceptance.
+
+See the [Phase 2 delivery and course readiness plan](phase2-delivery-plan.md) for current gates, evidence and remaining work.

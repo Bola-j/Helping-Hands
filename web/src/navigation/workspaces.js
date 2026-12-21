@@ -51,8 +51,11 @@ export function workspaceForRoles(roles = [], preferredWorkspace = null) {
 }
 
 export function workspaceHostUrl(workspace, location = window.location) {
-  const labels = location.hostname.split('.');
-  const domain = labels.length > 1 ? labels.slice(1).join('.') : location.hostname;
+  // Only a workspace host has sibling hosts. On a single-host deployment such as
+  // hh-live.<region>.cloudapp.azure.com, swapping the first label would produce a
+  // name that does not exist, so callers must stay on the current origin.
+  if (!Object.hasOwn(WORKSPACES, workspace) || !workspaceFromHostname(location.hostname)) return null;
+  const domain = location.hostname.split('.').slice(1).join('.');
   const port = location.port ? `:${location.port}` : '';
   return `${location.protocol}//${workspace}.${domain}${port}`;
 }

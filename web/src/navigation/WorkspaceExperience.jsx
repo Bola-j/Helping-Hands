@@ -26,7 +26,7 @@ const ENTRY_COPY = {
 };
 
 function WorkspaceLink({ workspace, path = '', children, className }) {
-  return <a className={className} href={`${workspaceHostUrl(workspace)}${path}`}>{children}</a>;
+  return <a className={className} href={`${workspaceHostUrl(workspace) ?? ''}${path}`}>{children}</a>;
 }
 
 function WorkspaceEntryHeader() {

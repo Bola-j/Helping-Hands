@@ -104,6 +104,11 @@ jobs:
           trap 'df -h /; docker system df' EXIT
           "$RUNNER_TEMP/dotnet-tools/dotnet-ef" migrations has-pending-model-changes --project src/HelpingHands.Api --configuration Release --no-build
           "$RUNNER_TEMP/dotnet-tools/dotnet-ef" database update --project src/HelpingHands.Api --configuration Release --no-build
+      - name: Rehearse migration and previous-version rollback
+        env:
+          EF_TOOL: ${{ runner.temp }}/dotnet-tools/dotnet-ef
+        run: bash .github/scripts/rehearse-release.sh
+
       - name: Verify PostgreSQL schema
         run: psql -v ON_ERROR_STOP=1 -f .github/scripts/verify-postgres-schema.sql
 

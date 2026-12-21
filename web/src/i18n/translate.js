@@ -1,4 +1,6 @@
 const ARABIC_COPY = {
+  'Charity': 'الجمعية', 'Representative emails': 'عناوين بريد الممثلين', 'No representative email available': 'لا يتوفر بريد إلكتروني للممثل',
+
   'Use at least 12 characters, including uppercase and lowercase letters, a number, and a special character.': 'استخدم 12 حرفاً على الأقل، تشمل حرفاً إنجليزياً كبيراً وآخر صغيراً ورقماً ورمزاً خاصاً.',
   'Include a lowercase letter.': 'أضف حرفاً إنجليزياً صغيراً.',
   'Include an uppercase letter.': 'أضف حرفاً إنجليزياً كبيراً.',

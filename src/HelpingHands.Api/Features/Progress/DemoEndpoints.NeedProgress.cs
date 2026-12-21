@@ -34,22 +34,25 @@ public static partial class DemoEndpoints
             group => (IReadOnlyList<OutcomeProgressView>)group.Select(item => new OutcomeProgressView(item.Id, item.Reference,
                 item.ReportedQuantity, item.Description, disputed.Contains(item.Id) ? "Disputed" : item.Status, item.SubmittedAt, item.Version,
                 evidenceByOutcome.GetValueOrDefault(item.Id) ?? [])).ToList());
+        var contacts = await AssignmentContactsAsync(database, referrals, includeEvidence, cancellationToken);
         var needs = request.IsMultiNeed ? await versions.GetRecordedNeedsAsync(request.Id, cancellationToken) : [];
         var view = needs.Select(item => BuildNeedProgressView(item.Id, item.ServiceName, item.StandardName, item.Quantity,
-            item.Status, referrals.Where(referral => referral.NeedId == item.Id), accepted, outcomesByReferral)).ToList();
+            item.Status, referrals.Where(referral => referral.NeedId == item.Id), accepted, outcomesByReferral, contacts)).ToList();
         if (!request.IsMultiNeed)
             view.Add(BuildNeedProgressView(null, request.Category, request.Unit, request.RequiredQuantity ?? 0m,
-                request.Status, referrals, accepted, outcomesByReferral));
+                request.Status, referrals, accepted, outcomesByReferral, contacts));
         return view;
     }
 
     private static NeedProgressView BuildNeedProgressView(Guid? needId, string? service, string? standard, decimal quantity,
         string status, IEnumerable<Referral> referralRows, IReadOnlyDictionary<Guid, decimal> accepted,
-        IReadOnlyDictionary<Guid, IReadOnlyList<OutcomeProgressView>> outcomes)
+        IReadOnlyDictionary<Guid, IReadOnlyList<OutcomeProgressView>> outcomes,
+        IReadOnlyDictionary<Guid, AssignmentContact> contacts)
     {
         var assignments = referralRows.Select(item => new AssignmentProgressView(item.Id, item.Reference, item.ScopeDescription,
             item.AssignedQuantity, accepted.GetValueOrDefault(item.Id), (outcomes.GetValueOrDefault(item.Id) ?? []).Any(outcome => outcome.Status == "Disputed") ? "Disputed" : item.Status,
-            outcomes.GetValueOrDefault(item.Id) ?? [])).ToList();
+            outcomes.GetValueOrDefault(item.Id) ?? [], contacts.GetValueOrDefault(item.RecipientId)?.Name,
+            contacts.GetValueOrDefault(item.RecipientId)?.Emails ?? [])).ToList();
         var assigned = assignments.Sum(item => item.AssignedQuantity);
         var fulfilled = assignments.Sum(item => item.AcceptedQuantity);
         return new NeedProgressView(needId, service, standard, quantity, status, assigned, fulfilled,

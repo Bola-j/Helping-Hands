@@ -30,3 +30,61 @@
   .workspace-entry-actions > * { flex: 1 1 100%; }
   .workspace-entry-header { align-items: flex-start; }
 }
+.account-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.account-card-header h2 {
+  margin: 0;
+}
+
+.account-edit-trigger {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.account-save-status {
+  margin: 0 0 0.75rem;
+  color: #1f6b45;
+  font-size: 0.9rem;
+}
+
+.account-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.account-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.account-edit-field input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d7cfc6;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.account-edit-field input:focus {
+  outline: 2px solid #c25737;
+  outline-offset: 1px;
+  border-color: #c25737;
+}
+
+.account-edit-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}

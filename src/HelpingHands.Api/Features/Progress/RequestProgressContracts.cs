@@ -8,7 +8,8 @@ public sealed record NeedProgressView(Guid? NeedId, string? Service, string? Sta
     IReadOnlyList<AssignmentProgressView> Assignments);
 
 public sealed record AssignmentProgressView(Guid Id, string Reference, string ScopeDescription,
-    decimal AssignedQuantity, decimal AcceptedQuantity, string Status, IReadOnlyList<OutcomeProgressView> Outcomes);
+    decimal AssignedQuantity, decimal AcceptedQuantity, string Status, IReadOnlyList<OutcomeProgressView> Outcomes,
+    string? CharityName, IReadOnlyList<string> RepresentativeEmails);
 
 public sealed record OutcomeProgressView(Guid Id, string Reference, decimal ReportedQuantity, string Description,
     string Status, DateTimeOffset? SubmittedAt, Guid Version, IReadOnlyList<EvidenceAttachmentProgressView> Evidence);

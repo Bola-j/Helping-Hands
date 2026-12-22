@@ -4,10 +4,10 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.4 |
-| Status | Working product baseline; Phase 1 review accepted by the Scrum Master; diagram reconciliation and external validation remain open |
+| Version | 1.5 |
+| Status | Working product baseline; Phase 1 and Phase 2 tracked issues closed; external validation and live three-host checks remain separate |
 | Authors | Bola Ghaly, Ziad Walid, Hussien Okely and ali fathy |
-| Business source | [Business Requirements Document v1.8](BRD.md), working baseline with owner delegation; Scrum Master review accepted |
+| Business source | [Business Requirements Document v1.9](BRD.md), working baseline with owner delegation; Scrum Master review accepted |
 | Related specification | [Software Requirements Specification](SRS.md); detailed system requirements and models are maintained there |
 
 | Version | Change |
@@ -18,6 +18,7 @@
 | 1.2 | Recorded the project decision for individual need review and the three final request review outcomes. |
 | 1.3 | Added a distinct backend readiness rehearsal and evidence gate ahead of full-app rehearsal and evaluation. |
 | 1.4 | Recorded P1-58's completed API-client rehearsal and retained separate full-app and evaluation gates. |
+| 1.5 | Reconciled Phase 2 status (2026-12-22): updated React JS and Flutter status (replacing the legacy Expo replacement note), recorded completed Phase 2 capabilities and closed backlog state (110/110 issues closed, 155 merged PRs), and kept live three-host and external validation limits explicit. |
 
 This working baseline applies the project owner’s request to finalize the requirements and delegation of remaining decisions. The owner validated an earlier BRD; this does not mean each product rule was individually approved. No instructor, charity, or other stakeholder approval, field validation, implementation, or test result is implied by this document.
 
@@ -128,7 +129,7 @@ Potential measures include requests awaiting review, review time, referrals awai
 
 **Assumptions:** Participants can arrange assistance externally and recipients can provide meaningful evidence (BRD A-01–A-02). These require practical validation. Service scopes can be defined independently when numerical quantities are inappropriate (BRule-14).
 
-**Constraints:** The course project uses fictional data, aligns with applicable university requirements, uses .NET 10, PostgreSQL, code-first development with EF Core migrations, Docker and one monolithic API. The browser website uses React with JavaScript and is not a PWA; the separate native mobile application uses Flutter. The current Expo browser client is planned for replacement. No real operational pilot is included. Client platform compatibility is a proposed support decision, not a universal promise; see SRS for technical evidence, support matrix and limitations.
+**Constraints:** The course project uses fictional data, aligns with applicable university requirements, uses .NET 10, PostgreSQL, code-first development with EF Core migrations, Docker and one monolithic API. The browser website uses React with JavaScript and is not a PWA; the separate native mobile application uses Flutter. The legacy Expo browser prototype has been replaced by the React JS website. No real operational pilot is included. Client platform compatibility is a proposed support decision, not a universal promise; see SRS for technical evidence, support matrix and limitations.
 
 **Dependencies:** Team and instructor clarification of course deliverables; identity and access design; a usable evidence storage approach; eventual review by prospective participants and local legal/operational experts before real operation (BRD D-01–D-03). No legal compliance or partner commitment is asserted.
 
@@ -197,3 +198,14 @@ Page references identify relevant course content; they do not imply instructor e
 Phase 2 delivers responsive role workspaces, requester web and mobile intake and follow-up, beneficiary multi-need intake and progress, and a reproducible hosted demonstration. Acceptance includes role boundaries, failure handling, accessibility and release evidence. Track remaining work against the delivery plan.
 
 See the [Phase 2 delivery and course readiness plan](phase2-delivery-plan.md) for current gates, evidence and remaining work.
+
+## Phase 2 delivery reconciliation — 22 December 2026
+
+All 110 tracked GitHub issues in `Bola-j/Helping-Hands` are closed (108 completed, 2 closed `NOT_PLANNED`: `#143`, `#144`), with 155 merged pull requests. Delivered Phase 2 capabilities include:
+
+- **Web client (React JS):** redesigned admin, charity and requester surfaces (`#209`/PR `#213`, `#210`/PR `#230`, PR `#237`), responsive layouts (`#141`/PR `#208`), third-party requester web journey (`#218`/PR `#232`), Arabic/RTL support, request progress search/filtering and layout (`#246`/PR `#250`, PR `#271`), editable profile details (`#247`/PR `#252`), isolated notification center (`#248`/PR `#253`, PR `#272`), supporting document uploads (`#249`/PR `#254`), signup password requirements and confirmation (`#242`/PR `#244`, `#255`/PR `#256`), and requester redirect fix (`#243`/PR `#245`).
+- **API and coordination:** third-party requester backend workflow (`#217`/PR `#222`), coordinator assignment charity contact emails (`#267`, `#269`, `#270`/PR `#268`), welcome email on signup and local Gmail SMTP override (`#229`, PR `#251`), and clearer transaction/conflict messages (PR `#275`).
+- **Mobile client (Flutter):** third-party requester flows (`#142`/PR `#223`), Arabic RTL/accessibility review (`#158`), requirements and model tracing (`#159`), and brand identity (`#211`).
+- **Deployment and docs:** hosting plan (`#49`/PR `#233`), automated backups (`#239`/PR `#240`, PR `#241`), release automation and rollback verification (`#51`/PR `#238`, PR `#262`), live web deployment verification (`#62`/PR `#264`), Azure single-host verification and closure with recorded limits (`#228`), and updated models/diagrams (PR `#274`).
+
+**Verification boundaries:** Closure of `#228` covers the Azure demo host (`https://hh-live.belgiumcentral.cloudapp.azure.com/`) and linked CI/rollback checks. Separate three-host DNS/TLS, full deployed browser/security matrix, physical mobile device checks, and instructor/stakeholder approvals remain distinct from closed backlog tickets. See [milestones](agile/scrum-meetings/milestones.md) and [Sprint 1 & 2 summaries](agile/scrum-meetings/).

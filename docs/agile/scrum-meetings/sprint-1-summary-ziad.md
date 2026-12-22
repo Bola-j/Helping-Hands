@@ -7,6 +7,7 @@
 ## Completed Items
 - **System Architecture & Governance:** Defined the overall platform architecture, operational workflows (goods, money, and organizational help), role boundaries (`Beneficiary`, `ThirdPartyRequester`, `RecipientRepresentative`, `Coordinator / Administrator`), and compliance alignment under Egyptian Law No. 149 of 2019.
 - **Database Design & Implementation:** Designed and implemented the full database schema, entities, relationships, and data integrity constraints to support all platform roles and request lifecycles.
+- **Reminder Scheduling Persistence:** Implemented daily reminder scheduling state and delivery attempt persistence (`#24`/PR `#102`).
 - **Core Foundation & Setup:** Contributed to the initial project setup (React, Vite, CSS variables, English/Arabic i18n with RTL/LTR support), authentication/session handling, and initial GitHub Actions CI pipeline.
 
 ## Blockers & Resolutions

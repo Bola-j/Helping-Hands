@@ -4,9 +4,9 @@
 
 | Field | Value |
 | --- | --- |
-| Version | 1.8 |
-| Updated | 2026-11-22 |
-| Status | Working business baseline; request review outcome decision recorded |
+| Version | 1.9 |
+| Updated | 2026-12-22 |
+| Status | Working business baseline; Phase 1 and Phase 2 tracked issues closed; external validation remains open |
 | Prepared by | Helping Hands project team |
 
 | Version | Change |
@@ -23,6 +23,7 @@
 | 1.6 | Recorded per-need review and fully accepted, partially accepted, or fully rejected request outcomes. |
 | 1.7 | Separated Phase 1 backend readiness evidence from the complete web application rehearsal and evaluation. |
 | 1.8 | Recorded the completed fictional-data backend API rehearsal and its limits; full browser rehearsal and final evaluation remain separate. |
+| 1.9 | Reconciled Phase 2 closure status (2026-12-22): all 110 tracked GitHub issues are closed (155 merged PRs), including third-party requester flows, coordinator assignment charity contacts, account/notification/evidence updates, and deployment automation. External validation and live three-host acceptance limits remain explicit. |
 
 The [original idea and business model](references/helping-hands-full-idea.md) is background. This document supersedes its direct inventory, finance, and organizational-help management model. The project owner validated the earlier BRD, requested finalization, and delegated the remaining decisions to practical business judgment. Version 1.3 adopted those decisions as the earlier baseline; version 1.4 records the later Phase 1 project direction; version 1.5 records the explicit identity-access decision; version 1.6 records the project direction for mixed-need review outcomes; version 1.7 separates backend readiness evidence from full-app evaluation; version 1.8 records the observed API rehearsal without extending its claims to browser or evaluation evidence. No instructor, charity, or other stakeholder approval is implied.
 
@@ -223,3 +224,9 @@ Version 1.4 is the working business baseline for subsequent requirements and pro
 Business acceptance for Phase 2 remains coordination of fictional requests and externally delivered assistance. Role separation, traceable referrals and reviewed outcomes remain the business rules. Public hosting supports the course demonstration and does not authorize real aid operations.
 
 See the [Phase 2 delivery and course readiness plan](phase2-delivery-plan.md) for current gates, evidence and remaining work.
+
+## Phase 2 closure update — 22 December 2026
+
+As of 22 December 2026, all 110 tracked GitHub issues in `Bola-j/Helping-Hands` are closed (108 completed, 2 closed `NOT_PLANNED` for out-of-scope charity workflows on Flutter: `#143`, `#144`), with 155 merged pull requests and 0 open issues or PRs. Key Phase 2 additions include the third-party requester API and web workflows (`#217`, `#218`), redesigned role surfaces (`#209`, `#210`), coordinator assignment charity contacts (`#267`, `#269`, `#270` via PR `#268`), request progress filtering, profile editing, isolated notifications and evidence uploads (`#246`–`#249`, PR `#272`), account welcome email and signup validation (`#229`, `#242`, `#255`, PR `#251`), and automated backup/release controls (`#239`, PR `#262`, PR `#264`).
+
+Closure of backlog issues does not imply instructor approval, external charity validation, independent proof of delivered aid, or completion of separate three-host DNS/TLS and full deployed browser/security matrix checks noted on `#228`. See [project milestones](agile/scrum-meetings/milestones.md) and [Sprint 1 & 2 summaries](agile/scrum-meetings/) for team records.

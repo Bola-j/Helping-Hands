@@ -38,7 +38,7 @@ The milestones below group the recorded work by phase. The team should confirm s
 
 **Review criteria** — Create a fictional account, sign in, submit one need with both confirmations, and find the returned reference in the account's request list. Show validation and explain how session and API failures differ from an empty list.
 
-**Evidence** — [Foundation](https://github.com/Bola-j/Helping-Hands/commit/7cf3017), [sessions](https://github.com/Bola-j/Helping-Hands/commit/e55a17f), [registration](https://github.com/Bola-j/Helping-Hands/commit/b5cca1d), [request submission](https://github.com/Bola-j/Helping-Hands/commit/682ff1b), [demo guide](../../../mobile/docs/phase-1-demo-guide.md) and [verification record](../../../mobile/docs/issue-156-verification.md).
+**Evidence** — [Foundation](https://github.com/Bola-j/Helping-Hands/commit/7cf3017), [native session #139](https://github.com/Bola-j/Helping-Hands/issues/139) ([PR #167](https://github.com/Bola-j/Helping-Hands/pull/167), [commit e55a17f](https://github.com/Bola-j/Helping-Hands/commit/e55a17f)), [registration #152](https://github.com/Bola-j/Helping-Hands/issues/152) ([commit b5cca1d](https://github.com/Bola-j/Helping-Hands/commit/b5cca1d)), [request submission #155](https://github.com/Bola-j/Helping-Hands/issues/155) ([commit 682ff1b](https://github.com/Bola-j/Helping-Hands/commit/682ff1b)), [demo guide](../../../mobile/docs/phase-1-demo-guide.md) and [verification record #156](../../../mobile/docs/issue-156-verification.md). Out-of-scope charity Flutter issues closed `NOT_PLANNED`: [#143](https://github.com/Bola-j/Helping-Hands/issues/143), [#144](https://github.com/Bola-j/Helping-Hands/issues/144).
 
 ## 3. Phase 2 — Expanded mobile workflows
 
@@ -56,7 +56,7 @@ The milestones below group the recorded work by phase. The team should confirm s
 
 **Review criteria** — Show a beneficiary selecting current standards and receiving a server reference. Show a requester submitting for another fictional person and viewing only their own submissions. Explain stale selections, expired sessions and uncertain writes.
 
-**Evidence** — [Brand](https://github.com/Bola-j/Helping-Hands/commit/103eb59), [multi-need](https://github.com/Bola-j/Helping-Hands/commit/0fd7c38), [progress](https://github.com/Bola-j/Helping-Hands/commit/1147464), [requester](https://github.com/Bola-j/Helping-Hands/commit/2ad57f2), [accessibility review](../../mobile-issue-158-accessibility-review.md).
+**Evidence** — [Brand #211](https://github.com/Bola-j/Helping-Hands/issues/211) ([commit 103eb59](https://github.com/Bola-j/Helping-Hands/commit/103eb59)), [multi-need #146](https://github.com/Bola-j/Helping-Hands/issues/146) ([commit 0fd7c38](https://github.com/Bola-j/Helping-Hands/commit/0fd7c38)), [progress #147](https://github.com/Bola-j/Helping-Hands/issues/147) ([commit 1147464](https://github.com/Bola-j/Helping-Hands/commit/1147464)), [requester #142](https://github.com/Bola-j/Helping-Hands/issues/142) ([PR #223](https://github.com/Bola-j/Helping-Hands/pull/223), [commit 2ad57f2](https://github.com/Bola-j/Helping-Hands/commit/2ad57f2)), [accessibility review #158](../../mobile-issue-158-accessibility-review.md), [models & tracing #159](https://github.com/Bola-j/Helping-Hands/issues/159).
 
 ## 4. Phase 2 — Verification and handoff
 

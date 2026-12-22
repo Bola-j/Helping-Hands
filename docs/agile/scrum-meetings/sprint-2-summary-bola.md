@@ -26,7 +26,13 @@ Idempotent intake retries reuse the same key and payload. Conflicts, unrelated r
 
 Aligned signup and login validation with the API policy and clarified password requirements in the client. Added a local Gmail SMTP configuration option for the agreed environment. Mail configuration requires protected credentials and a verified sender for live delivery.
 
-**Evidence** — [Email validation](https://github.com/Bola-j/Helping-Hands/commit/2d98313), [password guidance](https://github.com/Bola-j/Helping-Hands/pull/256), [SMTP override](https://github.com/Bola-j/Helping-Hands/pull/251), [deployment guide](../../azure-deployment-plan.md).
+**Evidence** — [Email validation](https://github.com/Bola-j/Helping-Hands/commit/2d98313), [password guidance #255](https://github.com/Bola-j/Helping-Hands/issues/255) ([PR #256](https://github.com/Bola-j/Helping-Hands/pull/256)), [SMTP override PR #251](https://github.com/Bola-j/Helping-Hands/pull/251), [deployment guide](../../azure-deployment-plan.md).
+
+### Coordinator assignment charity contacts
+
+Added assigned charity display name and active representative contact emails to coordinator follow-up progress responses and UI assignment cards, with English/Arabic labels, an empty state when unavailable, and focused PostgreSQL API and frontend rendering tests.
+
+**Evidence** — [PR #268](https://github.com/Bola-j/Helping-Hands/pull/268), [Issue #267](https://github.com/Bola-j/Helping-Hands/issues/267), [Issue #269](https://github.com/Bola-j/Helping-Hands/issues/269), [Issue #270](https://github.com/Bola-j/Helping-Hands/issues/270).
 
 ### Deployment and recovery
 
@@ -69,7 +75,7 @@ The hosting plan establishes a budget, protected access and a private network fo
 
 The release workflow promotes a known revision after required checks. It creates an encrypted paired backup before migration, checks readiness and records the release result. The deployment guide describes recovery, secret handling and teardown.
 
-**Acceptance evidence** — [Hosting plan #49](https://github.com/Bola-j/Helping-Hands/issues/49), [infrastructure #227](https://github.com/Bola-j/Helping-Hands/issues/227), [deployment #51](https://github.com/Bola-j/Helping-Hands/issues/51), [release automation PR #238](https://github.com/Bola-j/Helping-Hands/pull/238), [Azure guide](../../azure-deployment-plan.md).
+**Acceptance evidence** — [Hosting plan #49](https://github.com/Bola-j/Helping-Hands/issues/49), [infrastructure #227](https://github.com/Bola-j/Helping-Hands/issues/227), [deployment #51](https://github.com/Bola-j/Helping-Hands/issues/51), [automated backups #239](https://github.com/Bola-j/Helping-Hands/issues/239) ([PR #240](https://github.com/Bola-j/Helping-Hands/pull/240), [PR #241](https://github.com/Bola-j/Helping-Hands/pull/241)), [release automation PR #238](https://github.com/Bola-j/Helping-Hands/pull/238), [rollback verification PR #262](https://github.com/Bola-j/Helping-Hands/pull/262), [Azure guide](../../azure-deployment-plan.md).
 
 ## Three-host release review
 
@@ -81,4 +87,4 @@ The acceptance walkthrough covers registration and sign-in, charity capacity and
 
 ## Evidence boundary
 
-The deployment guide records the single-host HTTPS result and its revision. The three-host acceptance record requires actual DNS, TLS, session and browser results for the release being presented. Mail relay acceptance and inbox delivery are recorded separately. Review the linked run and restore evidence before presenting those checks as passed.
+The deployment guide records the single-host HTTPS result and its revision. Issue `#228` was closed with repository owner approval based on linked single-host Azure verification, API migration/rollback rehearsal, and web CI evidence (`#261`, `#262`, `#264`); three separate HTTPS hosts and the complete deployed browser/security matrix are not established by those links. Mail relay acceptance and inbox delivery are recorded separately. Review the linked run and restore evidence before presenting those checks as passed.

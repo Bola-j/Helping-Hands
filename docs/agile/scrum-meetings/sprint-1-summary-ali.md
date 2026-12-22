@@ -10,7 +10,7 @@ Build the React website foundation and connect the main beneficiary, charity and
 
 Established the React JavaScript client and browser demo, with registration and sign-in screens and role-specific navigation.
 
-**Evidence** — [Web client](https://github.com/Bola-j/Helping-Hands/pull/173), [account screens](https://github.com/Bola-j/Helping-Hands/pull/174), [navigation](https://github.com/Bola-j/Helping-Hands/pull/198).
+**Evidence** — [Web client #138](https://github.com/Bola-j/Helping-Hands/issues/138) ([PR #163](https://github.com/Bola-j/Helping-Hands/pull/163), [PR #168](https://github.com/Bola-j/Helping-Hands/pull/168), [PR #173](https://github.com/Bola-j/Helping-Hands/pull/173)), [account screens #11](https://github.com/Bola-j/Helping-Hands/issues/11) ([PR #174](https://github.com/Bola-j/Helping-Hands/pull/174), [PR #180](https://github.com/Bola-j/Helping-Hands/pull/180)), [navigation](https://github.com/Bola-j/Helping-Hands/pull/198).
 
 ### Assistance workflows
 

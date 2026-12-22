@@ -12,7 +12,7 @@ This summary groups the Phase 2 mobile work under Sprint 2 for review. Exact spr
 
 The Flutter theme, reusable components and platform launch assets were aligned with the approved Helping Hands identity. The app uses the approved colors, fonts and mark across its mobile surfaces.
 
-**Evidence** — [Brand implementation](https://github.com/Bola-j/Helping-Hands/commit/103eb59), [asset attribution](../../../mobile/docs/brand-asset-attribution.md) and [verification](../../../mobile/docs/issue-211-verification.md).
+**Evidence** — [Brand implementation #211](https://github.com/Bola-j/Helping-Hands/issues/211) ([commit 103eb59](https://github.com/Bola-j/Helping-Hands/commit/103eb59)), [asset attribution](../../../mobile/docs/brand-asset-attribution.md) and [verification](../../../mobile/docs/issue-211-verification.md).
 
 ### Multi-need requests
 
@@ -36,7 +36,7 @@ A requester has separate registration and sign-in entry points, submits for anot
 
 The requester screens use the existing mobile identity. The inspected beneficiary Figma exports did not contain dedicated requester frames, so the requester layout was adapted from the established components and API contract.
 
-**Evidence** — [Implementation](https://github.com/Bola-j/Helping-Hands/commit/2ad57f2), [API password-policy alignment](https://github.com/Bola-j/Helping-Hands/commit/d5e457c) and [contract review](../../../mobile/docs/issue-142-contract-and-design-review.md).
+**Evidence** — [Implementation #142](https://github.com/Bola-j/Helping-Hands/issues/142) ([PR #223](https://github.com/Bola-j/Helping-Hands/pull/223), [commit 2ad57f2](https://github.com/Bola-j/Helping-Hands/commit/2ad57f2)), [API password-policy alignment](https://github.com/Bola-j/Helping-Hands/commit/d5e457c) and [contract review](../../../mobile/docs/issue-142-contract-and-design-review.md).
 
 ### Accessibility and Arabic
 
@@ -50,7 +50,7 @@ The recorded visual review covered Welcome, Create Account and Sign In on iOS an
 
 The Flutter workflow runs formatting, analysis, tests and Android builds, plus an unsigned iOS build on macOS. The release guide records build outputs and explains safe configuration and signing requirements. Mobile models trace requirements to screens, API routes and tests.
 
-**Evidence** — [CI implementation](https://github.com/Bola-j/Helping-Hands/commit/d423123), [passing CI run 80](https://github.com/Bola-j/Helping-Hands/actions/runs/49782666511), [release guide](../../../mobile/docs/phase-2-release-guide.md) and [requirements and models](../../../mobile/docs/requirements-and-system-models.md).
+**Evidence** — [CI implementation](https://github.com/Bola-j/Helping-Hands/commit/d423123), [passing CI run 80](https://github.com/Bola-j/Helping-Hands/actions/runs/49782666511), [release guide](../../../mobile/docs/phase-2-release-guide.md) and [requirements and models #159](https://github.com/Bola-j/Helping-Hands/issues/159) ([doc](../../../mobile/docs/requirements-and-system-models.md)).
 
 ## Verification and acceptance evidence
 

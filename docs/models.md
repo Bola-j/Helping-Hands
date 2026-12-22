@@ -210,15 +210,15 @@ sequenceDiagram
  participant API as ASP.NET Core API
  participant DB as PostgreSQL
  C->>API: Assign quantity to approved recipient
- API->>DB: Begin transaction; lock request & capacity rows
+ API->>DB: Begin transaction and lock request & capacity rows
  API->>DB: Read need, accepted fulfillment and active assignments
  DB-->>API: Current totals
  alt Quantity is available
- API->>DB: Record referral and decision; commit
+ API->>DB: Record referral and decision, then commit
  API-->>C: Assignment recorded
  else Exceeds unassigned need or stale state
  API->>DB: Roll back
- API-->>C: Conflict; refresh current totals
+ API-->>C: Conflict - refresh current totals
  end
 ```
 
@@ -239,13 +239,12 @@ sequenceDiagram
  API->>DB: Record unresolved review and reason
  else Accept partial
  API->>DB: Record accepted quantity and partial status
- API-->>C: Referral incomplete; rest remains assigned until released
+ API-->>C: Referral incomplete - rest remains assigned until released
  else Accept report completing the assigned portion cumulatively
  API->>DB: Record accepted outcome and complete referral
  end
 ```
 
----
 
 ## 6. State Diagrams
 

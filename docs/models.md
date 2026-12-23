@@ -1,24 +1,27 @@
 # Helping Hands system models
 
-Status: supporting models for the [SRS](SRS.md). The Phase 1 roadmap takes priority over earlier delivery sequencing. Models describe target behavior, not proof of implementation; see the [capability assessment](SRS.md#appendix-phase-1-implementation-baseline-and-verification). State labels are proposed analysis states, not a final API contract. Mermaid diagrams are editable text; the proposed relationships and physical mappings are explained in [database design](database-design.md).
+**Version:** 1.6 (Phase 2 reconciled) | **Status:** Supporting models for [SRS v1.6](SRS.md). Diagrams describe system design and target behavior using editable Mermaid syntax; proposed database mappings and physical constraints are detailed in [database design](database-design.md).
 
-The [conceptual EER](diagrams/conceptual-eer.drawio) and [relational schema](diagrams/relational-schema.drawio) show the planned Phase 1 design on one canvas each. The physical mapping, fields and cardinalities remain proposals; see [database design](database-design.md) for rules and open decisions. The earlier full-product proposal is [archived](archive/database-proposal/).
+The [conceptual EER](diagrams/conceptual-eer.drawio) and [relational schema](diagrams/relational-schema.drawio) show the database design on one canvas each. The [P1-09 signup sequence](diagrams/registration-sequence.drawio) shows the beneficiary and charity registration flows.
 
-The [P1-09 signup sequence](diagrams/registration-sequence.drawio) shows the current beneficiary and charity account flows. Merged PR #82 adds the two routes and seeds the `Beneficiary` role. The diagram distinguishes account/profile creation from later login and coordinator approval.
+---
 
-## System context
+## 1. System Context
 
 ```mermaid
 flowchart LR
- B[Beneficiary] -->|request and updates| H[Helping Hands coordination platform]
- T[Third-party requester] -->|request and updates| H
+ B[Beneficiary] -->|requests, evidence & updates| H[Helping Hands Coordination Platform]
+ T[Third-party requester] -->|on-behalf requests & updates| H
  A[Platform administrator] -->|platform access administration| H
- C[Platform coordinator] -->|charity approval, review and referrals| H
- H <-->|assigned referrals and evidence| P[Approved charity or individual contributor]
- P -.->|goods money or services outside platform| B
+ C[Platform coordinator] -->|charity approval, review, matching & referrals| H
+ H <-->|capacity, assigned referrals & evidence| P[Approved charity or contributor]
+ H -->|welcome & reminder emails| M[Mailpit / Gmail SMTP]
+ P -.->|goods, money or services outside platform| B
 ```
 
-## Use case overview
+---
+
+## 2. Use Case Diagram
 
 ```mermaid
 flowchart LR
@@ -26,7 +29,7 @@ flowchart LR
  charity[Charity representative] --> charitySignup([UC-009 Charity signup and pending application])
  charitySignup --> charityReview([UC-001 Coordinator reviews application])
  coordinator[Coordinator] --> charityReview
- requester[Beneficiary / third-party requester] --> submit([UC-003 Submit and review request])
+ requester[Beneficiary / Third-party requester] --> submit([UC-003 Submit and review request])
  coordinator --> submit
  individual[Individual contributor applicant] --> contributor([UC-002 Review contributor registration])
  coordinator --> contributor
@@ -37,38 +40,146 @@ flowchart LR
  coordinator --> follow([UC-008 Follow up and close])
  requester --> progress([UC-007 View authorized progress])
  provider --> progress
+ beneficiary --> searchNotif([UC-010 Search/filter requests & Notification Center])
+ beneficiary --> profileUpload([UC-011 Edit profile & attach supporting files])
+ thirdParty[Third-party requester] --> thirdPartyReq([UC-012 On-behalf request workflow - API done / Web open])
 ```
 
-## Activity: registration and approval
+---
+
+## 3. UML Class Diagram (Domain Model)
+
+```mermaid
+classDiagram
+ class User {
+   +UUID id
+   +String displayName
+   +String email
+   +String passwordHash
+   +String role
+   +Boolean isActive
+ }
+ class BeneficiaryProfile {
+   +UUID id
+   +String referenceCode
+   +String contactDetails
+   +Boolean isFamily
+ }
+ class CharityApplication {
+   +UUID id
+   +String referenceCode
+   +String organizationName
+   +String organizationEmail
+   +String status
+   +String registrationInformation
+ }
+ class ServiceCategory {
+   +UUID id
+   +String name
+   +String currentVersion
+ }
+ class StandardVersion {
+   +UUID id
+   +String versionLabel
+   +String components
+   +Boolean isImmutable
+ }
+ class CharityCapacity {
+   +UUID id
+   +Int availableQuantity
+   +Date cairoDay
+   +Boolean isCurrent
+ }
+ class AssistanceRequest {
+   +UUID id
+   +String referenceCode
+   +String status
+   +Boolean authorityConfirmed
+   +DateTime submittedAt
+ }
+ class RequestNeed {
+   +UUID id
+   +String category
+   +Int quantity
+   +String reviewDecision
+   +String reason
+ }
+ class Referral {
+   +UUID id
+   +Int assignedQuantity
+   +String status
+   +DateTime assignedAt
+ }
+ class OutcomeReport {
+   +UUID id
+   +String description
+   +Int reportedQuantity
+   +String reviewStatus
+   +DateTime reviewedAt
+ }
+ class EvidenceAttachment {
+   +UUID id
+   +String fileName
+   +String contentType
+   +Long sizeBytes
+   +String storageKey
+ }
+ class DecisionHistory {
+   +UUID id
+   +String action
+   +String reason
+   +DateTime timestamp
+ }
+
+ User "1" -- "0..1" BeneficiaryProfile : owns
+ User "1" -- "0..*" CharityApplication : represents
+ BeneficiaryProfile "1" -- "0..*" AssistanceRequest : submits
+ AssistanceRequest "1" *-- "1..*" RequestNeed : contains
+ RequestNeed "*" --> "1" StandardVersion : references
+ ServiceCategory "1" *-- "1..*" StandardVersion : versions
+ CharityApplication "1" -- "0..*" CharityCapacity : reports
+ CharityCapacity "*" --> "1" StandardVersion : specifies
+ RequestNeed "1" -- "0..*" Referral : split into
+ CharityApplication "1" -- "0..*" Referral : assigned to
+ Referral "1" *-- "0..*" OutcomeReport : has
+ OutcomeReport "1" *-- "0..*" EvidenceAttachment : attaches
+ AssistanceRequest "1" *-- "0..*" EvidenceAttachment : supporting docs
+ AssistanceRequest "1" -- "0..*" DecisionHistory : audits
+ User "1" -- "0..*" DecisionHistory : records
+```
+
+---
+
+## 4. Activity Diagrams
+
+### 4.1 Registration and approval
 
 ```mermaid
 flowchart TD
  A[Charity representative uses charity signup] --> B[Create account, membership and pending application]
- B --> C[Application remains inactive]
+ B --> C[Application remains inactive & send welcome email]
  C --> D{Coordinator review in P1-16}
  D -->|Approve| E[Activate eligible charity]
- D -->|Reject| F[Record rejection]
+ D -->|Reject| F[Record rejection with reason]
  D -->|Leave pending| C
 ```
 
-Beneficiaries use a separate signup route that creates an account and linked beneficiary profile. Charity signup creates a pending application; it does not approve or activate the charity. The coordinator reviews charities in Phase 1 and individual contributors in the later full-app scope. Administration of accounts is not evidence of beneficiary verification. These signup routes are target behavior, not current implementation.
+Beneficiaries use a separate signup route (`/api/v1/auth/register/beneficiary`) that creates an account and linked beneficiary profile (`BEN` reference). Charity signup creates a pending application (`REC` reference); it does not approve or activate the charity. Both routes enforce password requirements, confirmation, and antiforgery protection (`#242`, `#255`), and trigger a welcome email (`#229`).
 
-## Activity: review, referral and follow-up
-
-This full-product view includes release, dispute and unresolved closure paths planned after Phase 1. The demo covers initial split allocations, acceptance and explicit closure when all needs are fulfilled; the exact mapping of separately tracked needs is still to be designed.
+### 4.2 Review, referral and follow-up
 
 ```mermaid
 flowchart TD
- A[Submit request] --> B[Coordinator reviews]
+ A[Submit request] --> B[Coordinator reviews each need]
  B -->|Clarification| A
  B -->|Decline with reason| Z[Record decision]
  B -->|Accept| C{Mixed needs?}
- C -->|Yes| D[Create linked categorized requests]
- C -->|No| E[Select categorized request]
+ C -->|Yes| D[Create linked categorized needs]
+ C -->|No| E[Select categorized need]
  D --> E
  E --> F[Assign available unassigned portion]
  F --> G[Recipient provides support outside platform]
- G --> H[Submit outcome and evidence]
+ G --> H[Submit outcome and private evidence]
  H --> I{Coordinator review}
  I -->|Clarification or dispute| H
  I -->|Accept partial| J[Record accepted portion; keep rest unresolved]
@@ -85,38 +196,40 @@ flowchart TD
  N -->|No| P
 ```
 
-If work stops with unmet need, the coordinator may close the request unresolved with a reason. A partial outcome cannot itself complete an entire referral. A released undelivered portion is available for another referral; the historical referral does not become fulfilled merely because it was released.
+If work stops with unmet need, the coordinator may close the request unresolved with a reason. A partial outcome cannot itself complete an entire referral. Late-dispute handling freezes allocation on the affected request pending coordinator resolution and audited correction.
 
-The proposed late-dispute handling also applies after an outcome has been accepted: a recorded disagreement is linked to the affected outcome, or to the request if the specific outcome is unclear; the affected request is flagged and its allocation is frozen pending coordinator resolution. A disputed child prevents its split ancestors from being displayed as completed. An audited correction preserves previous decisions and recomputes balances and ancestor outcomes. See the SRS and database design for the proposed rules and their test scenarios.
+---
 
-## Sequence: concurrent assignment (proposed)
+## 5. Sequence Diagrams
+
+### 5.1 Concurrent assignment (PostgreSQL locking)
 
 ```mermaid
 sequenceDiagram
  actor C as Coordinator
- participant API as API
+ participant API as ASP.NET Core API
  participant DB as PostgreSQL
  C->>API: Assign quantity to approved recipient
- API->>DB: Begin transaction; lock request allocation
+ API->>DB: Begin transaction and lock request & capacity rows
  API->>DB: Read need, accepted fulfillment and active assignments
  DB-->>API: Current totals
  alt Quantity is available
- API->>DB: Record referral and decision; commit
+ API->>DB: Record referral and decision, then commit
  API-->>C: Assignment recorded
  else Exceeds unassigned need or stale state
  API->>DB: Roll back
- API-->>C: Conflict; refresh current totals
+ API-->>C: Conflict - refresh current totals
  end
 ```
 
-## Sequence: evidence review and partial delivery
+### 5.2 Evidence review and partial delivery
 
 ```mermaid
 sequenceDiagram
  actor P as Referral recipient
  actor C as Coordinator
- participant API as API
- participant Files as Protected evidence storage
+ participant API as ASP.NET Core API
+ participant Files as SeaweedFS S3 (Private)
  participant DB as PostgreSQL
  P->>API: Submit reported portion and evidence
  API->>Files: Validate and store protected file
@@ -126,19 +239,16 @@ sequenceDiagram
  API->>DB: Record unresolved review and reason
  else Accept partial
  API->>DB: Record accepted quantity and partial status
- API-->>C: Referral incomplete; rest remains assigned until released
+ API-->>C: Referral incomplete - rest remains assigned until released
  else Accept report completing the assigned portion cumulatively
  API->>DB: Record accepted outcome and complete referral
  end
 ```
 
-File/database failures must not falsely mark an outcome complete; the design must handle cleanup and recovery of a file whose metadata operation fails. Evidence review records a judgment, not independent proof.
 
-## Conceptual domain / EER overview
+## 6. State Diagrams
 
-The [Phase 1 conceptual model](diagrams/conceptual-eer.drawio) is the single database-domain overview. It depicts beneficiary requests and needs, charity approval and capacity, versioned standards, referral portions, reports, evidence, review and closure. It is a proposal; see [database design](database-design.md) for constraints and unresolved mappings.
-
-## Request state model
+### 6.1 Request state model
 
 ```mermaid
 stateDiagram-v2
@@ -154,11 +264,7 @@ stateDiagram-v2
  InReview --> FullyRejected: every need rejected
 ```
 
-The request remains under review until each need has a final decision; each need separately records its classification and decision. A clarification response adds an explanation without changing the selected version or quantity. The three final review outcomes do not imply delivery or completion. Allocation, report review, and closure are later workflows; only accepted needs are eligible for future referral and demand must not be counted twice.
-
-## Referral state model
-
-This is a combined conceptual lifecycle: `Reported` and `ClarificationNeeded` describe outcome review, while the separate database proposal keeps those states on Outcome rather than Referral. Declined assignments retain their unresolved amount until explicitly released. The physical statuses and release history are specified in the database design.
+### 6.2 Referral state model
 
 ```mermaid
 stateDiagram-v2
@@ -175,23 +281,25 @@ stateDiagram-v2
  Reported --> Completed: assigned portion fulfilled and accepted cumulatively
 ```
 
-Released and declined referrals remain historical records; release does not mean fulfillment. After partial fulfillment, the referral remains historically partially fulfilled even when its entire undelivered balance is released; its released balance is no longer assigned, and the history records the release. Partial acceptance does not complete the referral. The aggregate request can remain open while its unresolved need is assigned or unassigned.
+---
 
-## Monolithic component design
+## 7. Architecture & Deployment Diagram (Phase 2)
 
 ```mermaid
 flowchart LR
- Web[React JS browser website] -->|HTTPS JSON| API
- Mobile[Flutter mobile app] -->|HTTPS JSON| API
- subgraph API[One ASP.NET Core API application]
- Auth[Authentication and authorization]
- Cases[Requests and referrals]
- Registry[Participant approval]
- Evidence[Evidence and outcome review]
- Audit[Decision history and logging]
+ Web[React JS Web App\nAdmin / Charity / Requester] -->|HTTPS JSON + Antiforgery| API
+ Mobile[Flutter Mobile App\nBeneficiary RTL/LTR] -->|HTTPS JSON| API
+ subgraph API[ASP.NET Core .NET 10 Monolith API]
+ Auth[Auth, RBAC & Rate Limiting]
+ Cases[Requests, Needs & Referrals]
+ Registry[Charity Approval & Capacity]
+ Evidence[Evidence & Outcome Review]
+ Reminders[Daily Cairo Reminders & Welcome Email]
+ Audit[Decision History & Logging]
  end
- API --> SQL[(PostgreSQL - future)]
- API --> Files[Protected file storage - future]
+ API --> SQL[(PostgreSQL 17)]
+ API --> Files[(SeaweedFS Private S3)]
+ API --> SMTP[Mailpit Local / Gmail SMTP TLS]
 ```
 
-API source includes business workflow and dependency integrations. The current browser client is Expo-based and provides a limited beneficiary demo; the React JavaScript website replacement and Flutter mobile app remain planned. The complete Phase 1 workflow also remains in progress. See [architecture and compatibility](architecture.md) and the [capability assessment](SRS.md#appendix-phase-1-implementation-baseline-and-verification) for verification limits.
+> **Note:** The legacy Expo prototype has been removed. The React JavaScript web client (`#209`, `#210`) and Flutter mobile app (`#158`, `#159`, `#211`) connect to the single ASP.NET Core .NET 10 API. Live fictional demo is hosted at `https://hh-live.belgiumcentral.cloudapp.azure.com` (automated three-host deployment remains tracked under `#51`, `#62`, `#63`, `#227`, `#228`).

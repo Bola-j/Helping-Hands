@@ -22,7 +22,7 @@ The app uses Dio to call the shared API. It retains the session cookie in memory
 
 The session work distinguishes invalid credentials, an expired session, denied access and an unavailable API. Native checks used a disposable API and fictional accounts.
 
-**Evidence** — [Session implementation](https://github.com/Bola-j/Helping-Hands/commit/e55a17f), [Android session check](https://github.com/Bola-j/Helping-Hands/commit/92eba6c) and [native session record](../../../mobile/docs/native-session-spike.md).
+**Evidence** — [Session implementation #139](https://github.com/Bola-j/Helping-Hands/issues/139) ([PR #167](https://github.com/Bola-j/Helping-Hands/pull/167), [commit e55a17f](https://github.com/Bola-j/Helping-Hands/commit/e55a17f)), [Android session check](https://github.com/Bola-j/Helping-Hands/commit/92eba6c) and [native session record](../../../mobile/docs/native-session-spike.md).
 
 ### Account creation and sign-in
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AssignmentContact } from './AssignmentContact.jsx';
 import { ApiError } from '../session/ApiError';
 
 import { formatLocalizedDateTime, formatLocalizedNumber, tr, trAttribute } from '../i18n/translate.js';
@@ -137,6 +138,7 @@ function NeedFollowUp({ need, requestStatus, isMultiNeed, busy, onReview }) {
     {!need.assignments?.length && <p className="follow-up-help">{tr("No charity assignment is recorded for this need.")}</p>}
     {need.assignments?.map(assignment => <article className="follow-up-assignment" key={assignment.id}>
       <div className="follow-up-heading"><strong>{assignment.reference}</strong><span className="follow-up-pill">{tr(assignment.status)}</span></div>
+      <AssignmentContact assignment={assignment} />
       <p>{assignment.scopeDescription || 'No assignment description provided.'}</p>
       <p><strong>{tr("Assigned:")}</strong> {formatQuantity(assignment.assignedQuantity)} · <strong>{tr("Accepted:")}</strong> {formatQuantity(assignment.acceptedQuantity)}</p>
       {!assignment.outcomes?.length && <p className="follow-up-help">{tr("No delivery report has been submitted for this assignment.")}</p>}

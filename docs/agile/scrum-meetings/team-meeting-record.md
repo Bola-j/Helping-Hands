@@ -19,7 +19,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 01 — ISO week 45 (02 Nov–08 Nov 2026)
 
 **Ticket activity:** 63 issues entered GitHub and 0 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
@@ -104,7 +104,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 02 — ISO week 46 (09 Nov–15 Nov 2026)
 
 **Ticket activity:** 0 issues entered GitHub and 17 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket closure / acceptance review**
@@ -143,7 +143,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 03 — ISO week 47 (16 Nov–22 Nov 2026)
 
 **Ticket activity:** 3 issues entered GitHub and 27 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
@@ -198,7 +198,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 04 — ISO week 48 (23 Nov–29 Nov 2026)
 
 **Ticket activity:** 22 issues entered GitHub and 27 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
@@ -272,7 +272,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 05 — ISO week 49 (30 Nov–06 Dec 2026)
 
 **Ticket activity:** 3 issues entered GitHub and 7 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
@@ -307,7 +307,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 06 — ISO week 50 (07 Dec–13 Dec 2026)
 
 **Ticket activity:** 3 issues entered GitHub and 5 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
@@ -340,7 +340,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 07 — ISO week 51 (14 Dec–20 Dec 2026)
 
 **Ticket activity:** 6 issues entered GitHub and 10 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
@@ -381,7 +381,7 @@ At the start-of-work checkpoint, refine newly opened tickets, acceptance and dep
 ### Meeting 08 — ISO week 52 (21 Dec–27 Dec 2026)
 
 **Ticket activity:** 10 issues entered GitHub and 17 issues closed during this week.
-**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting day/time/platform are not recorded.
+**Placement:** use the beginning-of-week discussion for ticket kickoff/refinement, and the end-of-week discussion for ticket closure and acceptance. The source provides the work window only; exact meeting SAT/10:00PM/Discord.
 **Participants listed in the shared Sprint 1/Sprint 2 records:** Bola Ghaly, Ziad Waleed, Ali Fathy and Hussien Okely. **Meeting format:** online, as requested. The source records are sprint-level and do not preserve a separate roll call for this week.
 
 **Ticket kickoff / work entering the tracker**
